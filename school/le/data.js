@@ -467,8 +467,12 @@ schoolRegister({"id": "le", "name": "Lengua", "emoji": "📖", "book": "Lengua C
 "au": "au/f96d8d4c2521a541.mp3"
 }
 ],
-"min": 13,
-"pay": 0.11,
+"film": {
+"src": "films/ch11-describir-un-lugar-v1.mp4",
+"dur": 110.7
+},
+"min": 15,
+"pay": 0.12,
 "subjectShort": "Mates"
 },
 {
@@ -827,8 +831,12 @@ schoolRegister({"id": "le", "name": "Lengua", "emoji": "📖", "book": "Lengua C
 "a": 0
 }
 ],
-"min": 15,
-"pay": 0.12,
+"film": {
+"src": "films/ch12-la-conversaci-n-y-el-blog-v1.mp4",
+"dur": 106.6
+},
+"min": 17,
+"pay": 0.14,
 "subjectShort": "Mates"
 },
 {
@@ -1226,8 +1234,12 @@ schoolRegister({"id": "le", "name": "Lengua", "emoji": "📖", "book": "Lengua C
 "au": "au/e0a497b34024de31.mp3"
 }
 ],
-"min": 13,
-"pay": 0.11,
+"film": {
+"src": "films/ch13-hitos-y-s-labas-v1.mp4",
+"dur": 109.3
+},
+"min": 15,
+"pay": 0.12,
 "subjectShort": "Mates"
 },
 {
@@ -1586,8 +1598,12 @@ schoolRegister({"id": "le", "name": "Lengua", "emoji": "📖", "book": "Lengua C
 "au": "au/3c5ba82c7a1af986.mp3"
 }
 ],
-"min": 12,
-"pay": 0.1,
+"film": {
+"src": "films/ch14-el-campo-sem-ntico-v1.mp4",
+"dur": 94.4
+},
+"min": 14,
+"pay": 0.12,
 "subjectShort": "Mates"
 },
 {
@@ -1950,8 +1966,12 @@ schoolRegister({"id": "le", "name": "Lengua", "emoji": "📖", "book": "Lengua C
 "au": "au/7a05089001dfcbbd.mp3"
 }
 ],
-"min": 12,
-"pay": 0.1,
+"film": {
+"src": "films/ch15-los-elementos-de-la-comunicaci-n-v1.mp4",
+"dur": 108.7
+},
+"min": 14,
+"pay": 0.12,
 "subjectShort": "Mates"
 },
 {
@@ -2326,8 +2346,12 @@ schoolRegister({"id": "le", "name": "Lengua", "emoji": "📖", "book": "Lengua C
 "au": "au/7e9821565c60aeb5.mp3"
 }
 ],
-"min": 11,
-"pay": 0.09,
+"film": {
+"src": "films/ch16-repaso-de-la-unidad-1-v1.mp4",
+"dur": 105.2
+},
+"min": 13,
+"pay": 0.11,
 "subjectShort": "Mates"
 },
 {
