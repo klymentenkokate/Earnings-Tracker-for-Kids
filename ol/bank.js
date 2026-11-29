@@ -2456,5 +2456,25 @@ window.OL_BANK = [
     { say: 'Y la suma es trece más catorce más quince: cuarenta y dos.', show: [{ t: 'eq', k: 'e', x: '13 × 14 × 15 = 182 × 15 = **2730** ✓' }, { t: 'eq', k: 'f', x: '13 + 14 + 15 = **42**' }, { t: 'ans', x: '42' }] },
     { clear: true, say: 'La idea clave: estima primero, para saber dónde buscar. Y después, comprueba.', show: [{ t: 'ans', x: '42' }, { t: 'idea', x: '**Estima primero** (10 × 10 × 10 = 1000) para saber dónde buscar, y luego comprueba.' }] },
   ] },
+
+{ id: 'sietes', level: 4, emoji: '🎰', title: 'Buscando el siete', cat: 'Contar lo contrario',
+  q: 'Los números de **3 cifras** van del **100** al **999**.\n\n¿En **cuántos** de ellos aparece la cifra **7** al menos una vez? (Por ejemplo, 172, 707 y 777 cuentan; 345 no.)',
+  qSay: 'Los números de tres cifras van del cien al novecientos noventa y nueve. ¿En cuántos de ellos aparece la cifra siete al menos una vez? Por ejemplo, ciento setenta y dos, setecientos siete y setecientos setenta y siete cuentan; trescientos cuarenta y cinco no.',
+  ask: '¿Cuántos números?', ph: 'Un número', ans: { num: 252, also: [900, 648, 8, 9, 100, 999, 72, 81, 3] },
+  traps: [{ v: 648, m: 'Esos son los que **no** tienen ningún 7. ¿Y los que **sí**?' }, { v: 300, m: 'Si cuentas 100 con el 7 en cada sitio, números como el 177 o el 777 salen **repetidos**. Prueba al revés: ¿cuántos **no** tienen ningún 7?' }, { v: 280, m: 'Has contado algunos **dos veces** (como el 770 o el 177). Prueba al revés: ¿cuántos **no** tienen ningún 7?' }, { v: 271, m: '¿Has contado números como el 7 o el 70? No tienen **3 cifras**: empieza en el 100.' }, { v: 180, m: '¿Has contado los que tienen el 7 en las **centenas** (del 700 al 799)?' }, { v: 190, m: 'Te faltan algunos. ¿Has mirado las **tres** posiciones? Prueba al revés: ¿cuántos **no** tienen ningún 7?' }, { v: 171, m: 'Repasa las **centenas**: no pueden ser 0, y del 700 al 799 **todos** cuentan.' }, { v: 729, m: '9 × 9 × 9 cuenta también números que empiezan por 0. Las **centenas** no pueden ser 0 (ni 7).' }],
+  why: '¿En cuántos aparece el 7 **exactamente una** vez?',
+  hints: ['Hay 900 números de 3 cifras. Contar los que tienen un 7 es lioso… ¿y los que **no** tienen ninguno?',
+    'Sin 7, la cifra de las **centenas** puede ser 1, 2, 3, 4, 5, 6, 8 o 9. ¿Cuántas opciones?',
+    'Para las decenas y las unidades (sin 7) hay 9 opciones cada una (el 0 sí vale). Como con los lápices del cuaderno: multiplica.',
+    '8 × 9 × 9 = 648 números no tienen ningún 7. ¿Cuántos quedan de los 900?'],
+  answer: '252 números', idea: '**Cuenta lo contrario**: a veces es más fácil contar los que **no** cumplen, y restarlos del total.',
+  steps: ['Del 100 al 999 hay **900** números.', 'Sin ningún 7: centenas 8 opciones, decenas 9, unidades 9 → 8 × 9 × 9 = **648**.', 'Con algún 7: 900 − 648 = **252**.', 'Si cuentas por posiciones (7 en las centenas, en las decenas, en las unidades), números como el 177 o el 777 salen **repetidos**.'],
+  film: [
+    { clear: true, say: 'Del cien al novecientos noventa y nueve hay novecientos números. Contar los que tienen algún siete es lioso: el setecientos setenta y siete tiene tres. ¡Mejor contamos al revés: los que no tienen ninguno!', show: [{ t: 'eq', k: 'e', x: '100 → 999: **900** números' }] },
+    { say: 'Sin ningún siete, para las centenas hay ocho opciones: del uno al nueve, sin el siete. Para las decenas, nueve: del cero al nueve, sin el siete. Y para las unidades, otras nueve.', show: [{ t: 'eq', k: 'e', x: '100 → 999: **900** números' }, { t: 'tbl', k: 't', head: true, rows: [['Centenas', 'Decenas', 'Unidades'], ['1 2 3 4 5 6 8 9', '0 1 2 3 4 5 6 8 9', '0 1 2 3 4 5 6 8 9'], ['!8', '!9', '!9']] }] },
+    { say: 'Ocho por nueve por nueve: seiscientos cuarenta y ocho números sin ningún siete.', show: [{ t: 'eq', k: 'e', x: '100 → 999: **900** números' }, { t: 'eq', k: 'f', x: 'Sin ningún 7: 8 × 9 × 9 = **648**' }] },
+    { say: 'Todos los demás tienen al menos un siete: novecientos menos seiscientos cuarenta y ocho, doscientos cincuenta y dos.', show: [{ t: 'eq', k: 'e', x: '100 → 999: **900** números' }, { t: 'eq', k: 'f', x: 'Sin ningún 7: 8 × 9 × 9 = **648**' }, { t: 'eq', k: 'g', x: 'Con algún 7: 900 − 648 = **252**' }, { t: 'ans', x: '252 números' }] },
+    { clear: true, say: 'La idea clave: cuenta lo contrario. A veces es más fácil contar los que no cumplen, y restarlos del total.', show: [{ t: 'ans', x: '252 números' }, { t: 'idea', x: '**Cuenta lo contrario**: cuenta los que **no** cumplen y réstalos del total.' }] },
+  ] },
 ];
 })();
