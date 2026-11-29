@@ -2376,5 +2376,25 @@ window.OL_BANK = [
     { clear: true, say: 'Doce por trece: ciento cincuenta y seis. No pueden ser doce y medio y doce y medio, porque tienen que ser números enteros.', show: [{ t: 'svg', k: 's', vb: '0 0 600 270', h: '46%', x: estrella('25', '12', '13', '156') }, { t: 'eq', k: 'e', x: '12 × 13 = **156**' }, { t: 'ans', x: '156' }] },
     { clear: true, say: 'La idea clave: prueba con orden y mira cómo cambia el resultado. El producto es mayor cuanto más parecidos son los dos números.', show: [{ t: 'ans', x: '156' }, { t: 'idea', x: '**Prueba con orden**: el producto es mayor cuanto más **parecidos** son los dos números.' }] },
   ] },
+
+{ id: 'abcabc', level: 3, emoji: '🔁', title: 'El número repetido', cat: 'Deshacer las divisiones',
+  q: 'Lola escribe un número de **3 cifras** dos veces seguidas y forma uno de **6 cifras** (por ejemplo, con 254 formaría **254254**).\nDespués lo divide **entre 7**, el resultado **entre 11**, y ese resultado **entre 13**. ¡Todas las divisiones son exactas! Al final le sale **382**.\n\n¿Qué número de 6 cifras escribió Lola?',
+  qSay: 'Lola escribe un número de tres cifras dos veces seguidas y forma uno de seis cifras. Por ejemplo, con doscientos cincuenta y cuatro formaría doscientos cincuenta y cuatro mil doscientos cincuenta y cuatro. Después lo divide entre siete, el resultado entre once, y ese resultado entre trece. Todas las divisiones son exactas. Al final le sale trescientos ochenta y dos. ¿Qué número de seis cifras escribió Lola?',
+  ask: '¿Qué número?', ph: 'Un número de 6 cifras', ans: { num: 382382, also: [7, 11, 13, 1001, 382, 4966, 54626, 77, 1000] },
+  traps: [{ v: 382000, m: 'Comprueba: ¿382 000 : 7 es exacta? ¿Entre qué número ha dividido Lola **en total**?' }, { v: 382, m: 'Ese es el resultado **final**. ¿Qué número había **antes** de dividir?' }, { v: 4966, m: '382 × 13 = 4966, ¡vas bien! Sigue deshaciendo las otras divisiones.' }, { v: 54626, m: '¡Casi! Te falta deshacer **una** división más.' }, { v: 254254, m: 'Ese es el **ejemplo**. Busca el número de Lola: al final le sale 382.' }, { v: 1001, m: '¡Has descubierto el truco: 7 × 11 × 13 = 1001! Ahora, ¿qué número entre 1001 da 382?' }],
+  why: '¿Cómo puedes **comprobar** tu respuesta?',
+  hints: ['Piensa hacia atrás: si al dividir entre 13 sale 382, ¿qué número había antes?',
+    'Deshacer una división es **multiplicar**: 382 × 13, luego × 11, luego × 7.',
+    'O todo de golpe: calcula primero 7 × 11 × 13.',
+    '7 × 11 × 13 = 1001, y 382 × 1001 = 382 × 1000 + 382.'],
+  answer: '382382', idea: '**Deshaz las divisiones** multiplicando… y descubre el truco: 7 × 11 × 13 = 1001, y multiplicar por 1001 **repite** el número.',
+  steps: ['Hacia atrás: 382 × 13 = **4966** · 4966 × 11 = **54 626** · 54 626 × 7 = **382 382**.', 'El truco: 7 × 11 × 13 = **1001**, así que Lola ha dividido entre 1001.', '382 × 1001 = 382 000 + 382 = **382 382**.', 'Por eso funciona con cualquier número: abc × 1001 = abcabc.'],
+  film: [
+    { clear: true, say: 'Lola divide entre siete, luego entre once y luego entre trece, y le sale trescientos ochenta y dos. Vamos hacia atrás: cada división se deshace multiplicando.', show: [{ t: 'tbl', k: 'r', head: true, rows: [['Paso', 'Número'], ['Lola escribe', '?'], [': 7', '?'], [': 11', '?'], [': 13', '!382']] }] },
+    { say: 'Trescientos ochenta y dos por trece: cuatro mil novecientos sesenta y seis. Por once: cincuenta y cuatro mil seiscientos veintiséis. Y por siete: trescientos ochenta y dos mil trescientos ochenta y dos.', show: [{ t: 'tbl', k: 'r', head: true, rows: [['Paso', 'Número'], ['Lola escribe', '!382 382'], [': 7', '!54 626'], [': 11', '!4966'], [': 13', '382']] }] },
+    { say: '¡Es el trescientos ochenta y dos escrito dos veces! ¿Por qué? Porque dividir entre siete, entre once y entre trece es lo mismo que dividir entre siete por once por trece, que da mil uno.', show: [{ t: 'eq', k: 'e', x: '7 × 11 × 13 = **1001**' }] },
+    { say: 'Y multiplicar por mil uno es multiplicar por mil y sumar el número otra vez: trescientos ochenta y dos mil, más trescientos ochenta y dos. ¡El número se repite!', show: [{ t: 'eq', k: 'e', x: '382 × 1001 = 382 000 + 382 = **382 382**' }, { t: 'ans', x: '382 382' }] },
+    { clear: true, say: 'La idea clave: deshaz las divisiones multiplicando, y busca el truco. Siete por once por trece es mil uno, y multiplicar por mil uno repite cualquier número de tres cifras.', show: [{ t: 'ans', x: '382 382' }, { t: 'idea', x: '**Deshaz las divisiones** y busca el truco: 7 × 11 × 13 = 1001, y × 1001 **repite** el número.' }] },
+  ] },
 ];
 })();
