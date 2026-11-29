@@ -5327,8 +5327,12 @@ schoolRegister({"id": "le", "name": "Lengua", "emoji": "📖", "book": "Lengua C
 "au": "au/a196cf87f8fd5f22.mp3"
 }
 ],
-"min": 13,
-"pay": 0.11,
+"film": {
+"src": "films/ch31-verso-estrofa-y-rima-v1.mp4",
+"dur": 107.6
+},
+"min": 16,
+"pay": 0.13,
 "subjectShort": "Mates"
 },
 {
@@ -5702,8 +5706,12 @@ schoolRegister({"id": "le", "name": "Lengua", "emoji": "📖", "book": "Lengua C
 "au": "au/880413c97989ac99.mp3"
 }
 ],
-"min": 12,
-"pay": 0.1,
+"film": {
+"src": "films/ch32-escribir-y-recitar-v1.mp4",
+"dur": 105.7
+},
+"min": 14,
+"pay": 0.12,
 "subjectShort": "Mates"
 },
 {
@@ -6141,8 +6149,12 @@ schoolRegister({"id": "le", "name": "Lengua", "emoji": "📖", "book": "Lengua C
 "au": "au/6c9a70c8eed8751d.mp3"
 }
 ],
-"min": 20,
-"pay": 0.17,
+"film": {
+"src": "films/ch33-las-lenguas-y-dos-poemas-v1.mp4",
+"dur": 106.7
+},
+"min": 22,
+"pay": 0.18,
 "subjectShort": "Mates"
 },
 {
@@ -6594,8 +6606,12 @@ schoolRegister({"id": "le", "name": "Lengua", "emoji": "📖", "book": "Lengua C
 "why": "Lo viste en la unidad 2: sin tilde, «ia» sería un diptongo. La tilde **rompe** el diptongo: a-le-grí-a."
 }
 ],
-"min": 13,
-"pay": 0.11,
+"film": {
+"src": "films/ch34-la-s-laba-t-nica-v1.mp4",
+"dur": 102.9
+},
+"min": 15,
+"pay": 0.12,
 "subjectShort": "Mates"
 },
 {
@@ -6992,8 +7008,12 @@ schoolRegister({"id": "le", "name": "Lengua", "emoji": "📖", "book": "Lengua C
 "keep": true
 }
 ],
-"min": 14,
-"pay": 0.12,
+"film": {
+"src": "films/ch35-familias-y-sujetos-v1.mp4",
+"dur": 106.9
+},
+"min": 16,
+"pay": 0.13,
 "subjectShort": "Mates"
 },
 {
@@ -7370,8 +7390,12 @@ schoolRegister({"id": "le", "name": "Lengua", "emoji": "📖", "book": "Lengua C
 "why": "¿Quién salta? **Mi perro**, detrás del verbo."
 }
 ],
-"min": 12,
-"pay": 0.1,
+"film": {
+"src": "films/ch36-repaso-de-la-unidad-3-v1.mp4",
+"dur": 109.5
+},
+"min": 14,
+"pay": 0.12,
 "subjectShort": "Mates"
 },
 {
