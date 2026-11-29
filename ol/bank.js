@@ -2396,5 +2396,25 @@ window.OL_BANK = [
     { say: 'Y multiplicar por mil uno es multiplicar por mil y sumar el número otra vez: trescientos ochenta y dos mil, más trescientos ochenta y dos. ¡El número se repite!', show: [{ t: 'eq', k: 'e', x: '382 × 1001 = 382 000 + 382 = **382 382**' }, { t: 'ans', x: '382 382' }] },
     { clear: true, say: 'La idea clave: deshaz las divisiones multiplicando, y busca el truco. Siete por once por trece es mil uno, y multiplicar por mil uno repite cualquier número de tres cifras.', show: [{ t: 'ans', x: '382 382' }, { t: 'idea', x: '**Deshaz las divisiones** y busca el truco: 7 × 11 × 13 = 1001, y × 1001 **repite** el número.' }] },
   ] },
+
+{ id: 'resto', level: 3, emoji: '➗', title: 'Cociente y resto gemelos', cat: 'Mirar el resto más grande',
+  q: 'Divides un número **entre 9** y te fijas en el **cociente** y en el **resto**: ¡son **iguales**! (Por ejemplo, 30 : 9 da cociente **3** y resto **3**.)\n\n¿Cuál es el **mayor** número con el que puede pasar esto?',
+  qSay: 'Divides un número entre nueve y te fijas en el cociente y en el resto: ¡son iguales! Por ejemplo, treinta entre nueve da cociente tres y resto tres. ¿Cuál es el mayor número con el que puede pasar esto?',
+  ask: '¿El mayor número?', ph: 'Un número', ans: { num: 80, also: [9, 8, 72, 10, 3, 30] },
+  traps: [reT(90), reT(89), reT(99), reT(81), reT(72), reT(70), reT(60), reT(88), reT(98), reT(100), reT(79), reT(71), reT(63), reT(8), reT(9), reT(50), reT(40)],
+  why: '¿Y si divides **entre 5**? ¿Cuál sería el mayor?',
+  hints: ['Prueba otros: 20 : 9, 40 : 9… ¿Cociente y resto iguales?',
+    'Mira los que funcionan: 10, 20, 30, 40… ¿Por qué todos son de la tabla del 10?',
+    'El **resto** siempre es **menor** que el divisor. ¿Cuál es el resto más grande al dividir entre 9?',
+    'El resto más grande es 8. Si el cociente también es 8: 9 × 8 + 8.'],
+  answer: '80', idea: '**Mira el resto más grande**: al dividir entre 9, el resto nunca pasa de 8.',
+  steps: ['La **prueba de la división**: dividendo = divisor × cociente + resto.', 'Si cociente = resto: número = 9 × c + c = **10 × c** → 10, 20, 30…', 'El resto tiene que ser **menor que 9**, así que c es como mucho **8**.', '9 × 8 + 8 = **80**. Comprobación: 80 : 9 = 8, resto 8 ✓.'],
+  film: [
+    { clear: true, say: 'Dividimos entre nueve y queremos que el cociente y el resto sean iguales. Recuerda la prueba de la división: el dividendo es el divisor por el cociente, más el resto.', show: [{ t: 'eq', k: 'e', x: 'Dividendo = 9 × cociente + resto' }] },
+    { say: 'Si el cociente y el resto son el mismo número, tenemos nueve veces ese número, y una vez más: ¡diez veces! Por eso salen diez, veinte, treinta…', show: [{ t: 'eq', k: 'e', x: '9 × c + c = **10 × c**' }, { t: 'tbl', k: 't', head: true, rows: [['Cociente = resto', '1', '2', '3', '…'], ['Número', '10', '20', '30', '…']] }] },
+    { say: 'Pero ojo: el resto siempre es más pequeño que el divisor. Al dividir entre nueve, el resto es como mucho ocho. Un resto de nueve ¡sería otro nueve más en el cociente!', show: [{ t: 'eq', k: 'e', x: '9 × c + c = **10 × c**' }, { t: 'tbl', k: 't', head: true, rows: [['Cociente = resto', '…', '7', '8', '9'], ['Número', '…', '70', '!80', '✗']] }] },
+    { say: 'Así que el mayor es ochenta. Comprobamos: ochenta entre nueve da ocho, y sobran ocho. ¡Iguales!', show: [{ t: 'eq', k: 'e', x: '80 : 9 = 8, resto **8** ✓' }, { t: 'ans', x: '80' }] },
+    { clear: true, say: 'La idea clave: el resto nunca puede ser tan grande como el divisor. Al dividir entre nueve, el resto más grande es ocho.', show: [{ t: 'ans', x: '80' }, { t: 'idea', x: '**Mira el resto más grande**: al dividir entre 9, el resto nunca pasa de 8.' }] },
+  ] },
 ];
 })();
