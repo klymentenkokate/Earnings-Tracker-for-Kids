@@ -1590,7 +1590,7 @@
 
     <!-- Tax Rate -->
     <div class="hh-section-label">🏛️ Household Tax</div>
-    <div style="font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:8px;line-height:1.5;">% taken from each kid's balance at month end — their share of household running costs.</div>
+    <div style="font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:8px;line-height:1.5;">% of what each kid earns in a month, taken on the 1st of the next month — their share of household running costs. Savings and interest are not taxed.</div>
     <div style="position:relative;max-width:160px;margin-bottom:18px;">
       <input id="hh-tax-rate" type="number" min="0" max="50" step="0.1" placeholder="0" style="width:100%;padding:8px 28px 8px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--soft);color:var(--text);font-family:'Nunito',sans-serif;font-size:.85rem;font-weight:700;outline:none;" onfocus="this.style.borderColor='#ef4444'" onblur="this.style.borderColor='var(--border)'">
       <span style="position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:800;font-size:.8rem;pointer-events:none;">%</span>
@@ -2128,18 +2128,41 @@ function monthKey(d) { return `${d.getFullYear()}-${pad(d.getMonth()+1)}`; }
 // ─────────────────────────────────────────────────────────────
 // TAX
 // ─────────────────────────────────────────────────────────────
-function applyTaxNow(silent) {
-  const rate = (appData.taxRate || 0) / 100;
-  if (rate <= 0 || !state || state.balance <= 0) return false;
-  const prev = JSON.parse(JSON.stringify(appData));
-  const taxAmt = +(state.balance * rate).toFixed(4);
+// Household tax works like income tax (29 Nov 2026): the rate applies to what the kid EARNED in a month,
+// never to the savings balance. Interest, withdrawals and tax itself are not income. Every tax entry records the
+// month it is for (forMonth), so a month is never taxed twice: due = rate × that month's income − tax already paid for it.
+// Tax entries from before this change have no forMonth and are left as they are.
+const TAX_NOT_INCOME = new Set(['interest', 'withdrawal', 'tax']);
+function monthIncome(k, mk) {
+  return (k.sessions || []).filter(s => !TAX_NOT_INCOME.has(s.type) && s.earned > 0 && String(s.date || '').slice(0, 7) === mk).reduce((a, s) => a + s.earned, 0);
+}
+function monthTaxPaid(k, mk) {
+  return (k.sessions || []).filter(s => s.type === 'tax' && s.forMonth === mk).reduce((a, s) => a + Math.abs(s.earned), 0);
+}
+function taxDue(k, mk, rate) {
+  return Math.max(0, +(monthIncome(k, mk) * rate / 100 - monthTaxPaid(k, mk)).toFixed(4));
+}
+function monthName(mk) { const [y, m] = mk.split('-').map(Number); return new Date(y, m - 1, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }); }
+function chargeTax(mk, date, auto) {   // charges what is still due for month mk; returns the amount taken
+  const rate = appData.taxRate || 0;
+  const amt = Math.min(taxDue(state, mk, rate), Math.max(0, state.balance));
+  if (amt <= 0) return 0;
+  const taxAmt = +amt.toFixed(4);
   state.taxApplied = +((state.taxApplied || 0) + taxAmt).toFixed(4);
   state.balance = Math.max(0, +(state.balance - taxAmt).toFixed(4));
-  state.lastTaxMonth = monthKey(new Date());
-  state.sessions.push({id:uid(),type:'tax',date:todayStr(),minutes:0,earned:-taxAmt,manual:false,doneBy:currentUserRef()});
+  state.sessions.push({ id: uid(), type: 'tax', date, forMonth: mk, minutes: 0, earned: -taxAmt, manual: false, ...(auto ? { auto: true, doneBy: { userId: null, alias: 'Auto' } } : { doneBy: currentUserRef() }) });
+  return taxAmt;
+}
+
+function applyTaxNow(silent) {   // tax on this month's earnings so far
+  const rate = appData.taxRate || 0;
+  if (rate <= 0 || !state) return false;
+  const prev = JSON.parse(JSON.stringify(appData)), mk = monthKey(new Date());
+  const taxAmt = chargeTax(mk, todayStr(), false);
+  if (!taxAmt) return false;
   save();
-  writeAuditLog('tax', `${currentMember?.alias||'Auto'} applied ${appData.taxRate}% household tax (-${fmtAmt(taxAmt)}) for ${kid()}`, prev);
-  if (!silent) { renderAll(); alert(`🏛️ -${fmtAmt(taxAmt)} household tax applied for ${kid()}!\nNew balance: ${fmtAmt(state.balance)}`); }
+  writeAuditLog('tax', `${currentMember?.alias||'Auto'} applied ${rate}% household tax on ${monthName(mk)} earnings (-${fmtAmt(taxAmt)}) for ${kid()}`, prev);
+  if (!silent) { renderAll(); alert(`🏛️ -${fmtAmt(taxAmt)} household tax on ${kid()}'s ${monthName(mk)} earnings!\nNew balance: ${fmtAmt(state.balance)}`); }
   return true;
 }
 
@@ -2148,18 +2171,16 @@ function applyTax() {
   if (!can('applyTax')) { alert('Only admins can apply tax.'); return; }
   const rate = appData.taxRate || 0;
   if (rate <= 0) { alert('No household tax rate set.\nConfigure it in ⚙️ Household Settings.'); return; }
-  const mk = monthKey(new Date());
-  if (state.lastTaxMonth === mk) { alert('Tax already applied for this month! 📅'); return; }
-  if (state.balance <= 0) { alert('No balance yet!'); return; }
-  const taxAmt = state.balance * rate / 100;
-  if (!confirm(`Apply ${rate}% household tax to ${fmtAmt(state.balance)}?\nThis removes ${fmtAmt(taxAmt)} for shared household expenses.`)) return;
+  const mk = monthKey(new Date()), income = monthIncome(state, mk), due = taxDue(state, mk, rate);
+  if (due <= 0) { alert(income > 0 ? `Tax on ${monthName(mk)} earnings is already paid! 📅` : `No earnings in ${monthName(mk)} yet, so no tax to pay.`); return; }
+  if (!confirm(`Apply ${rate}% household tax on ${kid()}'s ${monthName(mk)} earnings (${fmtAmt(income)})?\nThis removes ${fmtAmt(Math.min(due, state.balance))} for shared household expenses. Savings from earlier months are not taxed.`)) return;
   applyTaxNow(false);
 }
 
-function checkAutoTax() {
+function checkAutoTax() {   // on the first visit of a new month: tax each finished month's earnings, dated the 1st of the next month
   if (!state) return;
   const rate = appData.taxRate || 0;
-  if (rate <= 0 || state.balance <= 0) return;
+  if (rate <= 0) return;
   const now = new Date();
   const currentMK = monthKey(now);
   if (!state.lastTaxMonth) { state.lastTaxMonth = currentMK; save(); return; }
@@ -2168,20 +2189,18 @@ function checkAutoTax() {
   const [cy, cm] = [now.getFullYear(), now.getMonth()+1];
   let monthsMissed = (cy - ly) * 12 + (cm - lm);
   if (monthsMissed <= 0) return;
-  let totalTaken = 0;
+  let totalTaken = 0; const taxed = [];
   for (let i = 0; i < monthsMissed; i++) {
-    const d = new Date(ly, lm-1+i, 1);
-    const taxAmt = +(state.balance * rate / 100).toFixed(4);
-    state.taxApplied = +((state.taxApplied||0)+taxAmt).toFixed(4);
-    state.balance = Math.max(0, +(state.balance - taxAmt).toFixed(4));
-    totalTaken += taxAmt;
-    state.sessions.push({id:uid(),type:'tax',date:`${d.getFullYear()}-${pad(d.getMonth()+1)}-01`,minutes:0,earned:-taxAmt,manual:false,auto:true,doneBy:{userId:null,alias:'Auto'}});
+    const d = new Date(ly, lm-1+i, 1), mk = monthKey(d), next = new Date(ly, lm+i, 1);
+    const amt = chargeTax(mk, `${next.getFullYear()}-${pad(next.getMonth()+1)}-01`, true);
+    if (amt) { totalTaken += amt; taxed.push(monthName(mk)); }
   }
   state.lastTaxMonth = currentMK;
   save();
-  const msg = monthsMissed === 1
-    ? `🏛️ Household tax applied automatically: -${fmtAmt(totalTaken)}!\nNew balance: ${fmtAmt(state.balance)}`
-    : `🏛️ ${monthsMissed} months of tax applied: -${fmtAmt(totalTaken)} total!\nNew balance: ${fmtAmt(state.balance)}`;
+  if (!totalTaken) return;
+  const msg = taxed.length === 1
+    ? `🏛️ Household tax on ${taxed[0]} earnings: -${fmtAmt(totalTaken)}!\nNew balance: ${fmtAmt(state.balance)}`
+    : `🏛️ Household tax on ${taxed.length} months of earnings (${taxed.join(', ')}): -${fmtAmt(totalTaken)} total!\nNew balance: ${fmtAmt(state.balance)}`;
   setTimeout(()=>alert(msg), 400);
 }
 
@@ -4930,14 +4949,15 @@ function buildHouseholdSummary() {
   const totalInterest = kids.reduce((a, k) => a + (k.interestApplied || 0), 0);
   const totalTaxCollected = kids.reduce((a, k) => a + k.sessions.filter(s => s.type === 'tax').reduce((b, s) => b + Math.abs(s.earned), 0), 0);
   const taxRate = appData.taxRate || 0;
-  const expectedTax = taxRate > 0 ? kids.reduce((a, k) => a + (k.balance * taxRate / 100), 0) : 0;
+  const nowMK = monthKey(new Date());
+  const expectedTax = taxRate > 0 ? kids.reduce((a, k) => a + taxDue(k, nowMK, taxRate), 0) : 0;
 
   let budgetHtml = '';
   if (taxRate > 0 || totalTaxCollected > 0) {
     const kidRows = kids.map(k => {
       const gross = k.sessions.filter(s => s.type !== 'interest' && s.type !== 'withdrawal' && s.type !== 'tax' && s.type !== 'chest_bonus').reduce((a, s) => a + s.earned, 0);
       const taxPaid = k.sessions.filter(s => s.type === 'tax').reduce((a, s) => a + Math.abs(s.earned), 0);
-      const exp = taxRate > 0 ? +(k.balance * taxRate / 100).toFixed(2) : 0;
+      const exp = taxRate > 0 ? +taxDue(k, nowMK, taxRate).toFixed(2) : 0;
       return `<div class="hh-budget-kid-row">
         <span style="color:${k.color};font-weight:800;">${k.avatar} ${esc(k.name)}</span>
         <span>Gross ${fmtAmt(gross)} · Net ${fmtAmt(k.balance)} · Tax paid ${fmtAmt(taxPaid)}${taxRate > 0 ? ` · Due ${fmtAmt(exp)}` : ''}</span>
