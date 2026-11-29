@@ -2476,5 +2476,25 @@ window.OL_BANK = [
     { say: 'Todos los demás tienen al menos un siete: novecientos menos seiscientos cuarenta y ocho, doscientos cincuenta y dos.', show: [{ t: 'eq', k: 'e', x: '100 → 999: **900** números' }, { t: 'eq', k: 'f', x: 'Sin ningún 7: 8 × 9 × 9 = **648**' }, { t: 'eq', k: 'g', x: 'Con algún 7: 900 − 648 = **252**' }, { t: 'ans', x: '252 números' }] },
     { clear: true, say: 'La idea clave: cuenta lo contrario. A veces es más fácil contar los que no cumplen, y restarlos del total.', show: [{ t: 'ans', x: '252 números' }, { t: 'idea', x: '**Cuenta lo contrario**: cuenta los que **no** cumplen y réstalos del total.' }] },
   ] },
+
+{ id: 'cifras7', level: 4, emoji: '🧩', title: 'Siete cifras que suman 3', cat: 'Contar por casos',
+  q: '¿Cuántos números de **7 cifras** (del 1 000 000 al 9 999 999) tienen cifras que **suman 3**?\n\n(Por ejemplo, el **1 020 000** cuenta: 1 + 0 + 2 + 0 + 0 + 0 + 0 = 3.)',
+  qSay: '¿Cuántos números de siete cifras, del millón al nueve millones novecientos noventa y nueve mil novecientos noventa y nueve, tienen cifras que suman tres? Por ejemplo, el número un millón veinte mil cuenta: uno más cero más dos más ceros da tres.',
+  ask: '¿Cuántos números?', ph: 'Un número', ans: { num: 28, also: [1, 2, 3, 6, 15, 21, 5, 30] },
+  traps: [{ v: 21, m: '¡Bien los que empiezan por **1**! ¿Y los que empiezan por **2** o por **3**?' }, { v: 27, m: '¿Has contado el **3 000 000**?' }, { v: 22, m: 'Te faltan **6**. Repasa cada caso: ¿empieza por 3, por 2, por 1 con un 2, por 1 con dos 1?' }, { v: 7, m: 'Cuenta también números como el **1 100 001**: las cifras pueden ser 1 + 1 + 1.' }, { v: 13, m: 'Cuenta también números como el **1 100 001**: las cifras pueden ser 1 + 1 + 1.' }, { v: 84, m: 'Cuidado: la **primera** cifra no puede ser 0, o no sería de 7 cifras.' }, { v: 56, m: 'Cuidado: la **primera** cifra no puede ser 0, o no sería de 7 cifras.' }, { v: 43, m: 'Al poner dos 1 en 6 sitios, ¿has contado cada pareja **dos veces**? El 1 100 000 es el mismo lo cuentes como lo cuentes.' }, { v: 31, m: 'Repasa los casos: empieza por 3, por 2 y por 1. ¿Has contado alguno dos veces?' }],
+  why: '¿Y cuántos números de 7 cifras tienen cifras que suman **2**?',
+  hints: ['La **primera** cifra no puede ser 0. ¿Qué puede ser? Haz un caso para cada una.',
+    'Si empieza por **3**, ¿cuántos hay? ¿Y si empieza por **2**?',
+    'Si empieza por **1**, las otras 6 cifras suman 2: o hay **un 2**, o hay **dos 1**.',
+    'Dos 1 en 6 sitios: es como elegir parejas, igual que los apretones de manos (6 × 5 : 2).'],
+  answer: '28 números', idea: '**Cuenta por casos**: separa según la primera cifra y cuenta cada caso con orden.',
+  steps: ['Empieza por 3: solo el **3 000 000** → 1.', 'Empieza por 2: el otro 1 va en uno de 6 sitios → **6**.', 'Empieza por 1: un 2 en 6 sitios → **6**; o dos 1 en 6 sitios → 6 × 5 : 2 = **15**.', '1 + 6 + 6 + 15 = **28**.'],
+  film: [
+    { clear: true, say: 'Números de siete cifras cuyas cifras suman tres. La primera cifra no puede ser cero, así que separamos por casos según la primera cifra: tres, dos o uno.', show: [{ t: 'tbl', k: 't', head: true, rows: [['Empieza por', 'Ejemplo', '¿Cuántos?'], ['3', '3 000 000', '?'], ['2', '2 000 100', '?'], ['1', '1 020 000 · 1 100 001', '?']] }] },
+    { say: 'Si empieza por tres, todas las demás son cero: solo el tres millones. Si empieza por dos, falta un uno, que puede ir en cualquiera de los seis sitios: seis números.', show: [{ t: 'tbl', k: 't', head: true, rows: [['Empieza por', 'Ejemplo', '¿Cuántos?'], ['3', '3 000 000', '!1'], ['2', '2 000 100', '!6'], ['1', '1 020 000 · 1 100 001', '?']] }] },
+    { say: 'Si empieza por uno, faltan dos. O ponemos un dos en uno de los seis sitios: seis números. O ponemos dos unos en dos sitios distintos: como los apretones de manos, seis por cinco entre dos, quince.', show: [{ t: 'tbl', k: 't', head: true, rows: [['Empieza por', 'Ejemplo', '¿Cuántos?'], ['3', '3 000 000', '1'], ['2', '2 000 100', '6'], ['1', '1 020 000 · 1 100 001', '!6 + 15']] }, { t: 'eq', k: 'e', x: 'Dos 1 en 6 sitios: 6 × 5 : 2 = **15**' }] },
+    { say: 'En total: uno, más seis, más seis, más quince: veintiocho números.', show: [{ t: 'eq', k: 'e', x: '1 + 6 + 6 + 15 = **28**' }, { t: 'ans', x: '28 números' }] },
+    { clear: true, say: 'La idea clave: cuenta por casos. Separa según la primera cifra y cuenta cada caso con orden, sin repetir.', show: [{ t: 'ans', x: '28 números' }, { t: 'idea', x: '**Cuenta por casos**: separa según la primera cifra y cuenta cada caso con orden.' }] },
+  ] },
 ];
 })();
