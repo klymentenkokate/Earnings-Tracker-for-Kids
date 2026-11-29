@@ -7714,8 +7714,12 @@ schoolRegister({"id": "le", "name": "Lengua", "emoji": "📖", "book": "Lengua C
 "a": 0
 }
 ],
-"min": 10,
-"pay": 0.08,
+"film": {
+"src": "films/ch41-mil-y-una-tradiciones-v1.mp4",
+"dur": 112.0
+},
+"min": 12,
+"pay": 0.1,
 "subjectShort": "Mates"
 },
 {
@@ -8075,8 +8079,12 @@ schoolRegister({"id": "le", "name": "Lengua", "emoji": "📖", "book": "Lengua C
 "why": "sa-**té**-li-te es **esdrújula**, y las esdrújulas llevan tilde siempre."
 }
 ],
-"min": 10,
-"pay": 0.08,
+"film": {
+"src": "films/ch42-escucha-nessie-v1.mp4",
+"dur": 106.1
+},
+"min": 12,
+"pay": 0.1,
 "subjectShort": "Mates"
 },
 {
@@ -8519,8 +8527,12 @@ schoolRegister({"id": "le", "name": "Lengua", "emoji": "📖", "book": "Lengua C
 "why": "Expresa sentimientos e imágenes (*cueva dormida*, *el polvo bailaba*): es **subjetiva**. Las otras muestran la realidad tal como es."
 }
 ],
-"min": 10,
-"pay": 0.08,
+"film": {
+"src": "films/ch43-el-drag-n-y-el-desv-n-v1.mp4",
+"dur": 111.5
+},
+"min": 13,
+"pay": 0.11,
 "subjectShort": "Mates"
 },
 {
@@ -8971,8 +8983,12 @@ schoolRegister({"id": "le", "name": "Lengua", "emoji": "📖", "book": "Lengua C
 "why": "En la comunicación escrita, el mensaje llega a través del **papel** (o de una pantalla)."
 }
 ],
-"min": 11,
-"pay": 0.09,
+"film": {
+"src": "films/ch44-repaso-del-trimestre-v1.mp4",
+"dur": 111.2
+},
+"min": 13,
+"pay": 0.11,
 "subjectShort": "Mates"
 }
 ]);
