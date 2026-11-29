@@ -2355,5 +2355,26 @@ window.OL_BANK = [
     { say: 'Y si metemos el seis mil ciento setenta y cuatro en la máquina: siete mil seiscientos cuarenta y uno menos mil cuatrocientos sesenta y siete… ¡otra vez seis mil ciento setenta y cuatro! Ya no cambia nunca.', show: [{ t: 'tbl', k: 't', head: true, rows: [['Número', 'Mayor', 'Menor', 'Resta'], ['4176', '7641', '1467', '6174'], ['!6174', '7641', '1467', '!6174']] }, { t: 'ans', x: '6174' }] },
     { clear: true, say: 'La idea clave: repite la máquina con calma y apunta cada paso. Con cualquier número de cuatro cifras que no sean todas iguales, si escribes siempre cuatro cifras, acabas en seis mil ciento setenta y cuatro. Se llama la constante de Kaprekar, como el cuatrocientos noventa y cinco del cuaderno.', show: [{ t: 'ans', x: '6174' }, { t: 'idea', x: '**Repite la máquina** con calma y apunta cada paso: hay números que siempre acaban en el mismo sitio.' }] },
   ] },
+
+{ id: 'estrella', level: 3, emoji: '⭐', title: 'La estrella del producto', cat: 'Probar con orden',
+  q: 'En la **estrella** del cuaderno, en medio van **dos números**; **arriba** va su **suma** y **abajo** su **producto**.\n\nArriba pone **25**. Los dos números son **enteros** (sin coma). ¿Cuál es el **mayor número** que puede salir **abajo**?',
+  qSay: 'En la estrella del cuaderno, en medio van dos números; arriba va su suma y abajo su producto. Arriba pone veinticinco. Los dos números son enteros, sin coma. ¿Cuál es el mayor número que puede salir abajo?',
+  pic: `<svg viewBox="0 0 600 270">${estrella('25', '?', '?', '?')}</svg>`,
+  ask: '¿El mayor producto?', ph: 'Un número', ans: { num: 156, also: [12, 13, 25, 1, 24, 5, 20, 10, 15, 150, 11, 14, 154] },
+  traps: [{ v: 144, m: 'Ojo: 12 + 12 = 24, no 25.' }, { v: 169, m: 'Ojo: 13 + 13 = 26, no 25.' }, { v: 24, m: '1 × 24 da un producto muy **pequeño**. Busca el más **grande**.' }, { v: 150, m: '10 × 15 = 150, ¡bien! ¿Y si los dos números están **más cerca** el uno del otro?' }, { v: 154, m: '11 × 14 = 154, ¡muy cerca! ¿Se pueden acercar todavía más?' }, { v: 625, m: '25 × 25: así arriba saldría 50. Los dos números tienen que **sumar** 25.' }, { v: 13, m: '12 y 13 son los números de **en medio**, ¡bien! ¿Qué número sale **abajo**?' }, { v: 12, m: '¿Qué dos números van en medio? ¿Y qué número sale **abajo**?' }],
+  why: '¿Y si arriba pusiera **26**? ¿Cuál sería el mayor número de abajo?',
+  hints: ['Prueba algunos pares que sumen 25: 1 y 24, 5 y 20, 10 y 15… ¿Cuánto da cada producto?',
+    'Hazlo con orden y mira si el producto **sube** o **baja**.',
+    'El producto crece mientras los dos números se **acercan**.',
+    'Los dos números enteros más cercanos que suman 25 son 12 y 13.'],
+  answer: '156', idea: '**Prueba con orden** y mira cómo cambia: el producto es mayor cuanto más **parecidos** son los dos números.',
+  steps: ['1 × 24 = 24 · 5 × 20 = 100 · 10 × 15 = 150.', 'Cuanto más cerca están los dos números, mayor es el producto.', 'Los más cercanos que suman 25: **12 y 13**.', '12 × 13 = **156**.'],
+  film: [
+    { clear: true, say: 'En la estrella, arriba va la suma y abajo el producto. Arriba pone veinticinco. ¿Qué dos números ponemos en medio para que abajo salga lo más grande posible?', show: [{ t: 'svg', k: 's', vb: '0 0 600 270', h: '46%', x: estrella('25', '?', '?', '?') }] },
+    { say: 'Probamos con orden. Uno y veinticuatro: veinticuatro. Cinco y veinte: cien. Diez y quince: ciento cincuenta. ¡Va subiendo!', show: [{ t: 'svg', k: 's', vb: '0 0 600 270', h: '46%', x: estrella('25', '10', '15', '150') }, { t: 'tbl', k: 't', head: true, rows: [['1 y 24', '5 y 20', '10 y 15'], ['24', '100', '150']] }] },
+    { say: 'Cuanto más cerca están los dos números, más grande es el producto. Once y catorce, ciento cincuenta y cuatro. Y los más cercanos de todos son doce y trece.', show: [{ t: 'svg', k: 's', vb: '0 0 600 270', h: '46%', x: estrella('25', '12', '13', '156') }, { t: 'tbl', k: 't', head: true, rows: [['1 y 24', '5 y 20', '10 y 15', '11 y 14', '12 y 13'], ['24', '100', '150', '154', '!156']] }] },
+    { clear: true, say: 'Doce por trece: ciento cincuenta y seis. No pueden ser doce y medio y doce y medio, porque tienen que ser números enteros.', show: [{ t: 'svg', k: 's', vb: '0 0 600 270', h: '46%', x: estrella('25', '12', '13', '156') }, { t: 'eq', k: 'e', x: '12 × 13 = **156**' }, { t: 'ans', x: '156' }] },
+    { clear: true, say: 'La idea clave: prueba con orden y mira cómo cambia el resultado. El producto es mayor cuanto más parecidos son los dos números.', show: [{ t: 'ans', x: '156' }, { t: 'idea', x: '**Prueba con orden**: el producto es mayor cuanto más **parecidos** son los dos números.' }] },
+  ] },
 ];
 })();
