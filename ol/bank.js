@@ -382,6 +382,16 @@ function platos(per, extra, miss) { // 3 plates with `per` cookies each; `extra`
 }
 const huT = v => ({ v, m: `Comprueba: empieza con ${v} €, gasta **la mitad** y luego **4 €**. ¿Te quedan justo 6 €?` });
 const gaT = v => ({ v, m: `Comprueba con ${v} galletas: al dar 3 a cada nieto, ¿sobran justo 2? Y al dar 4, ¿falta justo 1?` });
+// --- batch 8 helpers (29 Nov 2026) ---
+function estrella(top, l, r, bot) {   // the Mates p. 13 star: sum on top, the two numbers in the middle, product at the bottom (viewBox 0 0 600 270)
+  const pts = R(0, 9).map(i => { const a = -Math.PI / 2 + i * Math.PI / 5, d = i % 2 ? 52 : 118; return `${(300 + d * Math.cos(a)).toFixed(1)},${(140 + d * Math.sin(a)).toFixed(1)}`; }).join(' ');
+  const box = (x, y, v, c, lab) => `<circle cx="${x}" cy="${y}" r="31" fill="#fff" stroke="${c}" stroke-width="4"/><text x="${x}" y="${y + 9}" font-size="${String(v).length > 2 ? 22 : 27}" font-weight="900" text-anchor="middle" fill="#1d1442">${v}</text>` +
+    (lab ? `<text x="${x + 42}" y="${y + 7}" font-size="17" font-weight="800" fill="${c}">${lab}</text>` : '');
+  return `<polygon points="${pts}" fill="#ffe066" stroke="#f08c00" stroke-width="4"/>` +
+    box(300, 36, top, '#2b8a3e', 'suma') + box(232, 150, l, '#1971c2') + box(368, 150, r, '#1971c2') + box(300, 236, bot, '#e8590c', 'producto');
+}
+const reT = v => { const c = Math.floor(v / 9), s = v % 9; return { v, m: `${v} : 9 da cociente **${c}** y resto **${s}**. ` + (c === s ? '¡Son iguales! Pero ¿hay alguno **mayor**?' : '¿Son iguales?') }; };
+const tsT = s => { const m = s / 3; return { v: s, m: `Si suman ${s}, los números serían ${m - 1}, ${m} y ${m + 1}. ¿Su producto da 2730?` }; };
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -2324,6 +2334,26 @@ window.OL_BANK = [
     { say: 'Así que dar una galleta más a cada nieto necesita tres galletas: las dos que sobraban y la que falta. Una por nieto: ¡hay tres nietos!', show: [{ t: 'eq', k: 'e', x: '2 que sobran + 1 que falta = **3** → **3 nietos**' }] },
     { say: 'Tres nietos con tres galletas, nueve, más las dos que sobran: once galletas. Comprobamos: para dar cuatro a cada uno harían falta doce, y falta una. ¡Correcto!', show: [{ t: 'eq', k: 'e', x: '3 × 3 + 2 = **11** · 3 × 4 = 12 → falta 1 ✓' }, { t: 'ans', x: '11 galletas' }] },
     { clear: true, say: 'La idea clave: compara los dos repartos. Lo que sobra más lo que falta te dice cuántos nietos hay.', show: [{ t: 'ans', x: '11 galletas' }, { t: 'idea', x: '**Compara los dos repartos**: 2 que sobran + 1 que falta = **3 nietos**.' }] },
+  ] },
+
+{ id: 'kaprekar', level: 3, emoji: '🌀', title: 'La máquina de 4 cifras', cat: 'Repetir hasta que se pare',
+  q: 'En el cuaderno, María hizo su máquina con números de 3 cifras. Ahora hazla con **4 cifras**, empezando por **1268**:\n• Ordena sus cifras de **mayor a menor** (8621) y de **menor a mayor** (1268).\n• **Resta** el grande menos el pequeño.\n• Con el resultado, **repite** lo mismo.\n\nLlega un momento en que el número **ya no cambia**. ¿Qué número es?',
+  qSay: 'En el cuaderno, María hizo su máquina con números de tres cifras. Ahora hazla con cuatro cifras, empezando por mil doscientos sesenta y ocho. Ordena sus cifras de mayor a menor, ocho mil seiscientos veintiuno, y de menor a mayor, mil doscientos sesenta y ocho. Resta el grande menos el pequeño. Con el resultado, repite lo mismo. Llega un momento en que el número ya no cambia. ¿Qué número es?',
+  ask: '¿Qué número?', ph: 'Un número', ans: { num: 6174, also: [1268, 8621, 7353, 7533, 3357, 4176, 7641, 1467] },
+  traps: [{ v: 7353, m: 'Ese es solo el **primer** paso. ¡Mete el 7353 en la máquina!' }, { v: 4176, m: '¡Vas bien! Haz **un paso más** con 4176.' }, { v: 495, m: 'Eso pasa con números de **3** cifras, como en el cuaderno. Aquí la máquina usa **4** cifras: empieza por 1268.' }, { v: 3816, m: 'Ojo: no basta con darle la vuelta al número. **Ordena** sus cifras: de mayor a menor y de menor a mayor.' }, { v: 7533, m: 'Ese es el número ordenado de mayor a menor. ¿Cuánto da la **resta**?' }, { v: 7641, m: 'Ese es el número ordenado de mayor a menor. ¿Cuánto da la **resta**?' }],
+  why: '¿Qué pasa si empiezas con **3524**?',
+  hints: ['Haz el primer paso: 8621 − 1268.',
+    'Con 7353: de mayor a menor es 7533, de menor a mayor 3357. Réstalos.',
+    'Apunta cada resultado en una lista y no te saltes ningún paso.',
+    'Los resultados van 7353, 4176… Haz un paso más y comprueba que ya no cambia.'],
+  answer: '6174', idea: '**Repite la máquina** con calma y apunta cada paso: hay números que siempre acaban en el mismo sitio.',
+  steps: ['8621 − 1268 = **7353**.', '7533 − 3357 = **4176**.', '7641 − 1467 = **6174**.', 'Con 6174 otra vez: 7641 − 1467 = 6174. ¡Ya no cambia! (Es la **constante de Kaprekar**, como el 495 con 3 cifras.)'],
+  film: [
+    { clear: true, say: 'La máquina de María, ahora con cuatro cifras. Empezamos con mil doscientos sesenta y ocho: ocho mil seiscientos veintiuno menos mil doscientos sesenta y ocho, siete mil trescientos cincuenta y tres.', show: [{ t: 'tbl', k: 't', head: true, rows: [['Número', 'Mayor', 'Menor', 'Resta'], ['1268', '8621', '1268', '!7353']] }] },
+    { say: 'Repetimos con siete mil trescientos cincuenta y tres: siete mil quinientos treinta y tres menos tres mil trescientos cincuenta y siete, cuatro mil ciento setenta y seis.', show: [{ t: 'tbl', k: 't', head: true, rows: [['Número', 'Mayor', 'Menor', 'Resta'], ['1268', '8621', '1268', '7353'], ['7353', '7533', '3357', '!4176']] }] },
+    { say: 'Con cuatro mil ciento setenta y seis: siete mil seiscientos cuarenta y uno menos mil cuatrocientos sesenta y siete, ¡seis mil ciento setenta y cuatro!', show: [{ t: 'tbl', k: 't', head: true, rows: [['Número', 'Mayor', 'Menor', 'Resta'], ['1268', '8621', '1268', '7353'], ['7353', '7533', '3357', '4176'], ['4176', '7641', '1467', '!6174']] }] },
+    { say: 'Y si metemos el seis mil ciento setenta y cuatro en la máquina: siete mil seiscientos cuarenta y uno menos mil cuatrocientos sesenta y siete… ¡otra vez seis mil ciento setenta y cuatro! Ya no cambia nunca.', show: [{ t: 'tbl', k: 't', head: true, rows: [['Número', 'Mayor', 'Menor', 'Resta'], ['4176', '7641', '1467', '6174'], ['!6174', '7641', '1467', '!6174']] }, { t: 'ans', x: '6174' }] },
+    { clear: true, say: 'La idea clave: repite la máquina con calma y apunta cada paso. Con cualquier número de cuatro cifras que no sean todas iguales, si escribes siempre cuatro cifras, acabas en seis mil ciento setenta y cuatro. Se llama la constante de Kaprekar, como el cuatrocientos noventa y cinco del cuaderno.', show: [{ t: 'ans', x: '6174' }, { t: 'idea', x: '**Repite la máquina** con calma y apunta cada paso: hay números que siempre acaban en el mismo sitio.' }] },
   ] },
 ];
 })();
