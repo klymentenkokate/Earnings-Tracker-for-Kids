@@ -2416,5 +2416,25 @@ window.OL_BANK = [
     { say: 'Así que el mayor es ochenta. Comprobamos: ochenta entre nueve da ocho, y sobran ocho. ¡Iguales!', show: [{ t: 'eq', k: 'e', x: '80 : 9 = 8, resto **8** ✓' }, { t: 'ans', x: '80' }] },
     { clear: true, say: 'La idea clave: el resto nunca puede ser tan grande como el divisor. Al dividir entre nueve, el resto más grande es ocho.', show: [{ t: 'ans', x: '80' }, { t: 'idea', x: '**Mira el resto más grande**: al dividir entre 9, el resto nunca pasa de 8.' }] },
   ] },
+
+{ id: 'unos', level: 4, emoji: '🪜', title: 'La escalera de unos', cat: 'Buscar el patrón',
+  q: 'En el cuaderno viste que **11² = 121**, **111² = 12 321** y **1111² = 1 234 321**.\n\nAhora piensa en **111 111 111²** (el 1 escrito **nueve** veces). ¿Cuánto suman **todas las cifras** del resultado?',
+  qSay: 'En el cuaderno viste que once al cuadrado es ciento veintiuno, ciento once al cuadrado es doce mil trescientos veintiuno, y mil ciento once al cuadrado es un millón doscientos treinta y cuatro mil trescientos veintiuno. Ahora piensa en el número uno escrito nueve veces, al cuadrado. ¿Cuánto suman todas las cifras del resultado?',
+  ask: '¿Cuánto suman?', ph: 'Un número', ans: { num: 81, also: [9, 2, 36, 45, 72] },
+  traps: [{ v: 45, m: 'Esa es la suma de 1 a 9: ¡solo la **subida**! ¿Y la bajada?' }, { v: 90, m: '¿Has contado el 9 del medio **dos veces**? Solo hay **un** 9.' }, { v: 72, m: '¿Te has olvidado del **9** del medio?' }, { v: 18, m: 'Escribe el resultado entero: sube de 1 a 9 y vuelve a bajar.' }, { v: 12345678987654321, m: '¡Ese es el cuadrado, bien! Ahora **suma** sus cifras.' }, { v: 9, m: 'Eso es cuántos unos hay. Te preguntan por las cifras del **cuadrado**.' }, { v: 100, m: 'Escribe el resultado entero: sube de 1 a 9 y vuelve a bajar. ¿Hay algún 10?' }],
+  why: '¿Funcionaría igual el patrón con **diez** unos?',
+  hints: ['Mira el patrón: 121, 12 321, 1 234 321. ¿Cómo sería con **cuatro** unos? ¿Y con **cinco**?',
+    'Las cifras **suben** desde 1 hasta el número de unos, y luego **bajan**.',
+    'Con nueve unos: 12 345 678 987 654 321.',
+    'Suma: (1 + 2 + … + 8) dos veces, más el 9 del medio.'],
+  answer: '81', idea: '**Busca el patrón** en los casos pequeños y síguelo hasta el grande.',
+  steps: ['11² = 121 · 111² = 12 321 · 1111² = 1 234 321: las cifras suben y bajan.', 'Con nueve unos: **12 345 678 987 654 321**.', '1 + 2 + … + 8 = 36, dos veces = 72, más el 9 del medio = **81**.', 'Fíjate: 121 → 4 = 2² · 12 321 → 9 = 3² · nueve unos → 9² = **81**.'],
+  film: [
+    { clear: true, say: 'Once al cuadrado, ciento veintiuno. Ciento once al cuadrado, doce mil trescientos veintiuno. ¡Las cifras suben y bajan, como una escalera!', show: [{ t: 'tbl', k: 't', head: true, rows: [['Número', 'Al cuadrado'], ['11', '121'], ['111', '12 321'], ['1111', '1 234 321']] }] },
+    { say: 'Con cinco unos, la escalera sube hasta el cinco. Y con nueve unos, ¡sube hasta el nueve y vuelve a bajar!', show: [{ t: 'tbl', k: 't', head: true, rows: [['Número', 'Al cuadrado'], ['11', '121'], ['111', '12 321'], ['1111', '1 234 321'], ['11 111', '123 454 321'], ['111 111 111', '!12 345 678 987 654 321']] }] },
+    { say: 'Sumamos las cifras. De uno a ocho son treinta y seis, en la subida y otra vez en la bajada: setenta y dos. Más el nueve del medio: ochenta y uno.', show: [{ t: 'eq', k: 'e', x: '12 345 678 **9** 87 654 321' }, { t: 'eq', k: 'f', x: '36 + **9** + 36 = **81**' }] },
+    { say: 'Y mira qué bonito: las cifras de ciento veintiuno suman cuatro, que es dos al cuadrado. Las de doce mil trescientos veintiuno suman nueve, tres al cuadrado. Y con nueve unos: nueve al cuadrado, ochenta y uno.', show: [{ t: 'tbl', k: 't', head: true, rows: [['Unos', '2', '3', '4', '9'], ['Suma de cifras', '4 = 2²', '9 = 3²', '16 = 4²', '!81 = 9²']] }, { t: 'ans', x: '81' }] },
+    { clear: true, say: 'La idea clave: busca el patrón en los casos pequeños, y síguelo hasta el caso grande.', show: [{ t: 'ans', x: '81' }, { t: 'idea', x: '**Busca el patrón** en los casos pequeños y síguelo hasta el grande.' }] },
+  ] },
 ];
 })();
