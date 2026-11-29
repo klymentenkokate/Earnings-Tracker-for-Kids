@@ -31,6 +31,12 @@ function olSolvedIds(level) {   // problems of this level solved by anyone in th
   Object.values(olState().log).forEach(p => Object.entries(p).forEach(([id, r]) => { if (r.ok) ids.add(id); }));
   return OL_BANK.filter(q => q.level === level && ids.has(q.id)).map(q => q.id);
 }
+function olMetIds() {          // every problem this kid profile has met: shown in a game, or answered by any player
+  const st = olState(), ids = new Set(st.seen || []);
+  Object.values(st.log || {}).forEach(p => Object.keys(p).forEach(id => ids.add(id)));
+  return ids;
+}
+function olFreshCount(level) { const met = olMetIds(); return OL_BANK.filter(q => q.level === level && !met.has(q.id)).length; }
 function olOpenLevel() {        // highest playable level: all four open (her call, 21 Nov 2026)
   return 4;
   let open = 1;
@@ -101,11 +107,11 @@ function openOl() {
   const open = olOpenLevel();
   if (st.level > open) st.level = open;
   const lv = OL_LEVELS.map(L => {
-    const all = OL_BANK.filter(q => q.level === L.n), done = olSolvedIds(L.n).length, locked = L.n > open;
+    const all = OL_BANK.filter(q => q.level === L.n), done = olSolvedIds(L.n).length, locked = L.n > open, fresh = olFreshCount(L.n);
     return `<button class="ol-lv ${st.level === L.n ? 'on' : ''} ${locked ? 'locked' : ''}" style="--lc:${L.color}" ${locked ? '' : `onclick="olPickLevel(${L.n})"`}>
       <span class="ol-lv-e">${locked ? '🔒' : L.emoji}</span><span class="ol-lv-n">Nivel ${L.n}</span><span class="ol-lv-name">${L.name}</span>
       <span class="ol-lv-d">${locked ? `Resuelve ${OL_UNLOCK} del nivel ${L.n - 1} para abrirlo` : L.desc}</span>
-      <span class="ol-lv-bar"><span style="width:${done / all.length * 100}%"></span></span><span class="ol-lv-c">${done} / ${all.length} resueltos</span></button>`;
+      <span class="ol-lv-bar"><span style="width:${done / all.length * 100}%"></span></span><span class="ol-lv-c">${done} / ${all.length} resueltos · ${fresh ? `🆕 ${fresh} sin jugar` : '🔁 todos jugados: vuelven los antiguos'}</span></button>`;
   }).join('');
   olShow(`<div class="ol-card ol-lobby">
     <div class="ol-logo">🔎 OLIMPIADA MATEMÁTICA</div>
@@ -158,19 +164,26 @@ function olResume() {
   olProblem();
 }
 
-// ---------- choosing the next problem: unseen first, from the chosen level ----------
+// ---------- choosing the next problem, from the chosen level ----------
+// New (never met on this kid profile) first, at random. Only when the level has none left do old ones come back,
+// the one met longest ago first, so the whole level cycles before anything repeats. `seen` is kept in the order the
+// problems were last shown (a replay moves the id to the end).
 function olNext() {
   const g = olG(), st = olState();
   if (g.n >= g.per) return olFinal();
+  if (!st.seen) st.seen = [];
   const pool = OL_BANK.filter(q => q.level === g.level);
-  const played = new Set(g.ids || []);
-  let left = pool.filter(q => !st.seen.includes(q.id) && !played.has(q.id));
-  if (!left.length) left = pool.filter(q => !played.has(q.id));
+  const played = new Set(g.ids || []), met = olMetIds();
+  let left = pool.filter(q => !met.has(q.id) && !played.has(q.id));
+  if (!left.length) {
+    const age = id => st.seen.indexOf(id);   // -1 = answered but never logged as shown -> oldest
+    left = pool.filter(q => !played.has(q.id)).sort((a, b) => age(a.id) - age(b.id)).slice(0, 1);
+  }
   if (!left.length) return olFinal();
   const q = left[Math.floor(Math.random() * left.length)];
   g.ids = [...(g.ids || []), q.id]; g.cur = q.id; g.n++; g.phase = 'q';
   g.turns = g.players.map(() => ({ hints: 0, tries: [], done: false, ok: false, pts: 0, why: '' }));
-  if (!st.seen.includes(q.id)) st.seen.push(q.id);
+  st.seen = st.seen.filter(x => x !== q.id); st.seen.push(q.id);
   save();
   olSound('pop');
   olProblem();
