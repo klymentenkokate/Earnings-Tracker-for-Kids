@@ -61,7 +61,7 @@ function olClose() {
   olStopAudio(); clearTimeout(olFilmT);
   const r = document.getElementById('ol-root'); if (r) { r.style.display = 'none'; r.innerHTML = ''; }
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-  if (typeof openSchoolSubject === 'function' && document.getElementById('school-root')) openSchoolSubject('ma');
+  if (typeof buildCategoryScreen === 'function') buildCategoryScreen();   // refresh the counts on the Quizzes card
 }
 function olStopAudio() {
   if (olAudioEl) { olAudioEl.onended = null; olAudioEl.pause(); olAudioEl = null; }
@@ -92,12 +92,17 @@ function olReadProblem() {
   const q = olQ(olG().cur); olSay(q.id + ':q', q.qSay || q.q, null);
 }
 
-// Tile on the Mates page (called from school.js).
-function olTile() {
+// Card on the Quizzes category screen (called from index.html buildCategoryScreen; moved from the Mates page 29 Nov 2026).
+function olCard() {
   const solved = new Set(); Object.values(olState().log).forEach(p => Object.entries(p).forEach(([id, r]) => r.ok && solved.add(id)));
-  const g = olG();
-  return `<button class="sch-ol" onclick="openOl()"><span class="e">🔎</span><span><b>Problemas difíciles · Olimpiada Matemática</b>
-    <span>${g ? '⏸️ Partida a medias · ' : ''}Retos para pensar en familia. ${solved.size} / ${OL_BANK.length} resueltos.</span></span></button>`;
+  const g = olG(), met = olMetIds(), fresh = OL_BANK.filter(q => !met.has(q.id)).length;
+  return `<button class="quiz-category-card ol-qcard" onclick="openOl()">
+    <div class="quiz-category-emoji">🔎</div>
+    <div class="quiz-category-info">
+      <div class="quiz-category-name">Olimpiada Matemática</div>
+      <div class="quiz-category-desc">Problemas difíciles: retos para pensar en familia.</div>
+      <div class="quiz-category-count">${g ? '⏸️ Partida a medias · ' : ''}${solved.size} / ${OL_BANK.length} resueltos · 🆕 ${fresh} sin jugar</div>
+    </div><div style="font-size:1.4rem;opacity:.7;">›</div></button>`;
 }
 
 // ---------- lobby ----------
@@ -595,9 +600,8 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.g
   @keyframes olIn{from{opacity:0;transform:translateY(1.2cqw)}to{opacity:1;transform:none}}
   @keyframes olPop{0%{opacity:0;transform:scale(.4)}70%{transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
   @keyframes olDraw{to{stroke-dashoffset:0}}
-  .sch-ol{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 14px;padding:16px 18px;border:0;border-radius:18px;cursor:pointer;
-    background:linear-gradient(135deg,#3b2a7a,#1d1442);color:#fff;font-family:'Nunito',sans-serif;text-align:left;box-shadow:0 4px 0 #ffd43b;}
-  .sch-ol .e{font-size:2.2rem;} .sch-ol b{display:block;font-size:1.1rem;color:#ffd43b;font-weight:900;} .sch-ol span{font-size:.88rem;opacity:.9;}
+  .ol-qcard{background:linear-gradient(110deg,#1d1442,#5f3dc4)!important;border-color:#b197fc!important}
+  .ol-qcard .quiz-category-name{color:#d0bfff}.ol-qcard .quiz-category-desc{color:#e5dbff}.ol-qcard .quiz-category-count{color:#ffd43b}.ol-qcard>div:last-child{color:#d0bfff}
   @media (max-width:600px){ #ol-root{padding:56px 14px 40px;} .ol-pl{min-width:110px;padding:8px 14px;} }
   `;
   const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);

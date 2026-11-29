@@ -66,7 +66,7 @@ function renderSchool() {
       ? `<div class="sch-subject soon"><span class="sch-subj-emoji">${s.emoji}</span><span class="sch-subj-name">${schEsc(s.name)}</span><span class="sch-subj-sub">Pronto ✨</span></div>`
       : `<button class="sch-subject" onclick="openSchoolSubject('${s.id}')"><span class="sch-subj-emoji">${s.emoji}</span>
       <span class="sch-subj-name">${schEsc(s.name)}</span><span class="sch-subj-sub">${done} / ${packs.length} superadas</span></button>`;
-  }).join('') + `</div>` + (typeof openQi === 'function' ? `<button class="sch-qi" onclick="openQi()"><span class="e">📢</span><span><b>Klaxon Quiz · juego en grupo</b><span>Preguntas trampa para jugar con amigos en la tele. ${qiLeft().length} sin ver.</span></span></button>` : ''));
+  }).join('') + `</div>`);   // Klaxon Quiz moved to the Quizzes tab (29 Nov 2026)
 }
 
 function openSchoolSubject(id) {
@@ -96,7 +96,6 @@ function openSchoolSubject(id) {
     <div class="oz-reward-card"><div class="oz-reward-title">${passed} / ${all.length} prácticas superadas · ${schMoney(earned)} de ${schMoney(total)}</div>
       <div class="oz-reward-sub">Cada práctica se paga una vez, cuando aciertas el 80 % o más. Busca la página de tu cuaderno 📒</div>
       <div class="oz-reward-track"><div class="oz-reward-fill" style="width:${all.length ? passed / all.length * 100 : 0}%"></div></div></div>
-    ${id === 'ma' && typeof olTile === 'function' ? olTile() : ''}
     ${units}`);
 }
 function schoolToggleUnit(id, n) {

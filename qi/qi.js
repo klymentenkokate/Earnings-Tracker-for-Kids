@@ -29,6 +29,17 @@ function qiClose() {
   const r = document.getElementById('qi-root'); if (r) { r.style.display = 'none'; r.innerHTML = ''; }
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   qiG = null;
+  if (typeof buildCategoryScreen === 'function') buildCategoryScreen();   // refresh the count on the Quizzes card
+}
+// Card on the Quizzes category screen (called from index.html buildCategoryScreen; moved from the School tab 29 Nov 2026).
+function qiCard() {
+  return `<button class="quiz-category-card qi-qcard" onclick="openQi()">
+    <div class="quiz-category-emoji">📢</div>
+    <div class="quiz-category-info">
+      <div class="quiz-category-name">Klaxon Quiz</div>
+      <div class="quiz-category-desc">Preguntas trampa para jugar en grupo en la tele.</div>
+      <div class="quiz-category-count">${QI_BANK.length} preguntas · ${qiLeft().length} sin ver</div>
+    </div><div style="font-size:1.4rem;opacity:.7;">›</div></button>`;
 }
 function qiStopMedia() { document.querySelectorAll('#qi-root video').forEach(v => v.pause()); }
 let qiAudio = {};
@@ -221,6 +232,8 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.g
   #qi-root.klax{animation:qiFlash .22s steps(1) 6;background:#E03131;}
   @keyframes qiFlash{50%{background:#7a0d0d;}}
   #qi-root.truth{background:#0B6E4F;}
+  .qi-qcard{background:linear-gradient(110deg,#7a1010,#e03131)!important;border-color:#ffc9c9!important}
+  .qi-qcard .quiz-category-name{color:#fff}.qi-qcard .quiz-category-desc{color:#ffe3e3}.qi-qcard .quiz-category-count{color:#ffd8a8}.qi-qcard>div:last-child{color:#fff}
   #qi-root.film{background:#000;}
   #qi-root .qi-x{position:fixed;top:12px;right:16px;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer;z-index:2;}
   #qi-root > div{width:100%;max-width:1400px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:min(2.2vh,18px);}

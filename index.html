@@ -1684,12 +1684,12 @@
 <script src="garden/quiz-data.js?v=1"></script>
 <script src="peter/quiz-data.js?v=1"></script>
 <script src="prince/quiz-data.js?v=1"></script>
-<script src="school/school.js?v=10"></script>
+<script src="school/school.js?v=11"></script>
 <script src="qi/bank.js?v=422"></script>
-<script src="qi/qi.js?v=1"></script>
+<script src="qi/qi.js?v=2"></script>
 <script src="ol/bank.js?v=15"></script>
 <script src="ol/voice.js?v=15"></script>
-<script src="ol/ol.js?v=15"></script>
+<script src="ol/ol.js?v=16"></script>
 <script src="mi/bank.js?v=20"></script>
 <script src="mi/voice.js?v=20"></script>
 <script src="mi/mi.js?v=20"></script>
@@ -6447,7 +6447,7 @@ function buildCategoryScreen() {
   buildQuizHistory();
   const grid = document.getElementById('quiz-category-grid');
   if (!grid) return;
-  grid.innerHTML = (typeof miCard === 'function' ? miCard() : '') + QUIZ_CATEGORIES.map(cat => {
+  grid.innerHTML = (typeof miCard === 'function' ? miCard() : '') + (typeof qiCard === 'function' ? qiCard() : '') + (typeof olCard === 'function' ? olCard() : '') + QUIZ_CATEGORIES.map(cat => {
     const quizzes = QUIZ_BANK.filter(q => q.section === cat.key);
     const totalQ = quizzes.reduce((sum, q) => sum + q.pairs.length, 0);
     const totalPlayed = quizzes.reduce((sum, q) => {
