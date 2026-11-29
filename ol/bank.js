@@ -2436,5 +2436,25 @@ window.OL_BANK = [
     { say: 'Y mira qué bonito: las cifras de ciento veintiuno suman cuatro, que es dos al cuadrado. Las de doce mil trescientos veintiuno suman nueve, tres al cuadrado. Y con nueve unos: nueve al cuadrado, ochenta y uno.', show: [{ t: 'tbl', k: 't', head: true, rows: [['Unos', '2', '3', '4', '9'], ['Suma de cifras', '4 = 2²', '9 = 3²', '16 = 4²', '!81 = 9²']] }, { t: 'ans', x: '81' }] },
     { clear: true, say: 'La idea clave: busca el patrón en los casos pequeños, y síguelo hasta el caso grande.', show: [{ t: 'ans', x: '81' }, { t: 'idea', x: '**Busca el patrón** en los casos pequeños y síguelo hasta el grande.' }] },
   ] },
+
+{ id: 'tresseguidos', level: 4, emoji: '🔗', title: 'Tres números seguidos', cat: 'Estimar primero',
+  q: 'Multiplicas **tres números seguidos** (como 4 × 5 × 6) y te sale **2730**.\n\n¿Cuánto **suman** esos tres números?',
+  qSay: 'Multiplicas tres números seguidos, como cuatro por cinco por seis, y te sale dos mil setecientos treinta. ¿Cuánto suman esos tres números?',
+  ask: '¿Cuánto suman?', ph: 'Un número', ans: { num: 42, also: [13, 14, 15, 2730, 182, 210, 195, 10, 20, 1000, 8000, 4, 5, 6, 120] },
+  traps: [{ v: 2730, m: '2730 es el **producto**. Te preguntan cuánto **suman** los tres números.' }, { v: 14, m: 'Ese es el número del **medio**. Te preguntan la **suma** de los tres.' }, { v: 15, m: 'Ese es uno de los números. Te preguntan la **suma** de los tres.' }, { v: 13, m: 'Ese es uno de los números. Te preguntan la **suma** de los tres.' }, tsT(36), tsT(39), tsT(45), tsT(48), tsT(33), tsT(30), tsT(51), tsT(27)],
+  why: '¿Cómo sabes que **no** hay otros tres números seguidos que den 2730?',
+  hints: ['Estima: 10 × 10 × 10 = 1000 y 20 × 20 × 20 = 8000. ¿Entre cuáles está 2730?',
+    'Los tres números son un poco más grandes que 10.',
+    '2730 termina en **0**: uno de los tres números tiene que ser de la tabla del **5**.',
+    'Prueba 13 × 14 × 15.'],
+  answer: '42', idea: '**Estima primero** (10 × 10 × 10 = 1000) para saber dónde buscar, y luego comprueba.',
+  steps: ['10 × 10 × 10 = 1000 y 20 × 20 × 20 = 8000: los números están **entre 10 y 20**, más cerca de 10.', '2730 termina en 0: uno de ellos es de la tabla del 5 → probamos con el **15**.', '13 × 14 × 15 = 182 × 15 = **2730** ✓.', '13 + 14 + 15 = **42**.'],
+  film: [
+    { clear: true, say: 'Tres números seguidos multiplicados dan dos mil setecientos treinta. Primero estimamos: diez por diez por diez es mil, y veinte por veinte por veinte, ocho mil.', show: [{ t: 'tbl', k: 't', head: true, rows: [['10 × 10 × 10', '¿?', '20 × 20 × 20'], ['1000', '!2730', '8000']] }] },
+    { say: 'Dos mil setecientos treinta está entre los dos, más cerca de mil: los números son un poco más grandes que diez. Y como termina en cero, uno de ellos tiene que ser de la tabla del cinco. ¡Probamos con el quince!', show: [{ t: 'tbl', k: 't', head: true, rows: [['10 × 10 × 10', '¿?', '20 × 20 × 20'], ['1000', '!2730', '8000']] }, { t: 'eq', k: 'e', x: 'Entre 10 y 20 · termina en 0 → ¿el **15**?' }] },
+    { say: 'Trece por catorce, ciento ochenta y dos. Por quince: dos mil setecientos treinta. ¡Justo!', show: [{ t: 'eq', k: 'e', x: '13 × 14 × 15 = 182 × 15 = **2730** ✓' }] },
+    { say: 'Y la suma es trece más catorce más quince: cuarenta y dos.', show: [{ t: 'eq', k: 'e', x: '13 × 14 × 15 = 182 × 15 = **2730** ✓' }, { t: 'eq', k: 'f', x: '13 + 14 + 15 = **42**' }, { t: 'ans', x: '42' }] },
+    { clear: true, say: 'La idea clave: estima primero, para saber dónde buscar. Y después, comprueba.', show: [{ t: 'ans', x: '42' }, { t: 'idea', x: '**Estima primero** (10 × 10 × 10 = 1000) para saber dónde buscar, y luego comprueba.' }] },
+  ] },
 ];
 })();
