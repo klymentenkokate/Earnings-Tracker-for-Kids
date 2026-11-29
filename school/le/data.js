@@ -2760,8 +2760,12 @@ schoolRegister({"id": "le", "name": "Lengua", "emoji": "📖", "book": "Lengua C
 "au": "au/b0b99aff09c4e9a4.mp3"
 }
 ],
-"min": 12,
-"pay": 0.1,
+"film": {
+"src": "films/ch21-cuenta-nueve-estrellas-v1.mp4",
+"dur": 110.8
+},
+"min": 14,
+"pay": 0.12,
 "subjectShort": "Mates"
 },
 {
@@ -3178,8 +3182,12 @@ schoolRegister({"id": "le", "name": "Lengua", "emoji": "📖", "book": "Lengua C
 "au": "au/6d7397aed1a232dd.mp3"
 }
 ],
-"min": 12,
-"pay": 0.1,
+"film": {
+"src": "films/ch22-el-c-mic-v1.mp4",
+"dur": 108.6
+},
+"min": 14,
+"pay": 0.12,
 "subjectShort": "Mates"
 },
 {
@@ -3595,8 +3603,12 @@ schoolRegister({"id": "le", "name": "Lengua", "emoji": "📖", "book": "Lengua C
 "au": "au/4ab6b7f5bafb6072.mp3"
 }
 ],
-"min": 12,
-"pay": 0.1,
+"film": {
+"src": "films/ch23-el-texto-y-el-castellano-v1.mp4",
+"dur": 112.5
+},
+"min": 15,
+"pay": 0.12,
 "subjectShort": "Mates"
 },
 {
@@ -4020,8 +4032,12 @@ schoolRegister({"id": "le", "name": "Lengua", "emoji": "📖", "book": "Lengua C
 "au": "au/b4e573e60a6a4c1a.mp3"
 }
 ],
-"min": 13,
-"pay": 0.11,
+"film": {
+"src": "films/ch24-diptongos-e-hiatos-v1.mp4",
+"dur": 109.5
+},
+"min": 16,
+"pay": 0.13,
 "subjectShort": "Mates"
 },
 {
@@ -4499,8 +4515,12 @@ schoolRegister({"id": "le", "name": "Lengua", "emoji": "📖", "book": "Lengua C
 "au": "au/eff90b51dbeb3012.mp3"
 }
 ],
-"min": 12,
-"pay": 0.1,
+"film": {
+"src": "films/ch25-palabras-y-oraciones-v1.mp4",
+"dur": 107.5
+},
+"min": 14,
+"pay": 0.12,
 "subjectShort": "Mates"
 },
 {
@@ -4878,8 +4898,12 @@ schoolRegister({"id": "le", "name": "Lengua", "emoji": "📖", "book": "Lengua C
 "au": "au/6d47108d4b4adeee.mp3"
 }
 ],
-"min": 12,
-"pay": 0.1,
+"film": {
+"src": "films/ch26-repaso-de-la-unidad-2-v1.mp4",
+"dur": 101.1
+},
+"min": 14,
+"pay": 0.12,
 "subjectShort": "Mates"
 },
 {
