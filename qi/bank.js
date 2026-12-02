@@ -861,8 +861,8 @@ const QI_BANK = [
     q: 'Is a firefly\'s glow hot, like a light bulb?', qes: '¿La luz de una luciérnaga quema, como una bombilla?',
     trap: 'Yes - all lights get hot', trapEs: 'Sí, todas las luces calientan',
     answer: 'No - it\'s cold light!', answerEs: '¡No, es luz fría!',
-    fact: 'A firefly makes light with a chemical reaction inside its tail, and almost all the energy turns into light, not heat - so it\'s called \'cold light\'. An old-style light bulb turns most of its energy into heat instead. Fireflies flash in patterns to find each other, and fireflies are actually beetles, not flies.',
-    factEs: 'La luciérnaga hace luz con una reacción química en la cola, y casi toda la energía se vuelve luz, no calor: por eso se llama \'luz fría\'. Una bombilla antigua convierte casi toda su energía en calor. Las luciérnagas parpadean en patrones para encontrarse, y en realidad son escarabajos, no moscas.' },
+    fact: 'A firefly makes light with a chemical reaction inside its tail that gives off almost no heat - so it\'s called \'cold light\'. An old-style light bulb turns most of its energy into heat instead. Fireflies flash in patterns to find each other, and fireflies are actually beetles, not flies.',
+    factEs: 'La luciérnaga hace luz con una reacción química en la cola que casi no da calor: por eso se llama \'luz fría\'. Una bombilla antigua convierte casi toda su energía en calor. Las luciérnagas parpadean en patrones para encontrarse, y en realidad son escarabajos, no moscas.' },
   // Set AA (pipeline, one question at a time)
   { id: 'aa1', set: 'AA', emoji: '⚡', topic: 'Electric eels',
     q: 'What kind of eel is an electric eel?', qes: '¿Qué tipo de anguila es la anguila eléctrica?',
