@@ -892,8 +892,8 @@ const QI_BANK = [
     q: 'Which way do bananas grow on the plant?', qes: '¿Hacia dónde crecen los plátanos en la planta?',
     trap: 'Hanging down', trapEs: 'Colgando hacia abajo',
     answer: 'Curving up towards the sky!', answerEs: '¡Curvándose hacia el cielo!',
-    fact: 'Bananas start off pointing down, then curve upwards as they grow, reaching for the light - that\'s what gives them their bend. A whole bunch, called a hand, grows from one giant flower stalk. The banana plant isn\'t really a tree either: its \'trunk\' is made of tightly rolled leaves.',
-    factEs: 'Los plátanos empiezan apuntando hacia abajo y luego se curvan hacia arriba al crecer, buscando la luz: por eso están doblados. Cada racimo crece de un tallo de flor gigante. Y la planta del plátano no es un árbol: su \'tronco\' son hojas muy enrolladas.' },
+    fact: 'Bananas start off pointing down, then curve upwards as they grow, away from gravity and towards the light - that\'s what gives them their bend. The whole bunch grows from one giant flower stalk, in rows called hands. The banana plant isn\'t really a tree either: its \'trunk\' is made of tightly rolled leaves.',
+    factEs: 'Los plátanos empiezan apuntando hacia abajo y luego se curvan hacia arriba al crecer, alejándose de la gravedad y buscando la luz: por eso están doblados. Todo el racimo crece de un tallo de flor gigante, en filas llamadas manos. Y la planta del plátano no es un árbol: su \'tronco\' son hojas muy enrolladas.' },
   // Set AB (pipeline, one question at a time)
   { id: 'ab1', set: 'AB', emoji: '🪱', topic: 'Earthworm hearts',
     q: 'If you cut an earthworm in half, do you get two worms?', qes: 'Si cortas una lombriz por la mitad, ¿salen dos lombrices?',
