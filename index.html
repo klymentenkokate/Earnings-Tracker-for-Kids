@@ -3541,7 +3541,7 @@ function buildQuestsTab() {
   let html = '';
 
   // ── Pending queue — admin only ──────────────────────────────
-  if (isAdmin() && pendingQuests.length) {
+  if (isQuestAdmin() && pendingQuests.length) {
     html += `<div class="pending-section-label">⏳ Pending Approval (${pendingQuests.length})</div>`;
     html += pendingQuests.map(q => {
       const by = q.createdBy?.alias ? `by ${q.createdBy.alias}` : '';
@@ -3583,7 +3583,7 @@ function buildQuestsTab() {
     const renderQuestCard = (q, forceExpired) => {
       const expired = forceExpired || isQuestExpired(q);
       const canDo = !expired && canComplete && canCompleteQuest(q);
-      const editBtns = isAdmin()
+      const editBtns = isQuestAdmin()
         ? `<button class="quest-edit-btn" onclick="openQuestModal('${q.id}')">✏️ Edit</button>
            <button class="quest-delete-btn" onclick="deleteQuest('${q.id}')">✕</button>`
         : '';
@@ -3750,13 +3750,13 @@ function saveQuest() {
   if (editId) {
     const q = appData.quests.find(x => x.id === editId);
     if (!q) return;
-    if (!isAdmin() && q.status === 'approved') { alert('Only an admin can edit an approved quest.'); return; }
+    if (!isQuestAdmin() && q.status === 'approved') { alert('Only an admin can edit an approved quest.'); return; }
     q.title = title; q.description = desc; q.reward = reward; q.frequency = freq; q.kidIds = kidIds; q.expiresAt = expiresAt;
     // If admin edits a pending quest, auto-approve it
-    if (isAdmin() && q.status === 'pending') q.status = 'approved';
+    if (isQuestAdmin() && q.status === 'pending') q.status = 'approved';
   } else {
     // New quest — check daily cap for non-admins
-    if (!isAdmin()) {
+    if (!isQuestAdmin()) {
       const cap = isChampion() ? CHAMPION_DAILY_CAP : EDITOR_DAILY_CAP;
       const used = countMyActionsToday('quest');
       if (used >= cap) {
@@ -3764,13 +3764,13 @@ function saveQuest() {
         return;
       }
     }
-    const status = isAdmin() ? 'approved' : 'pending';
+    const status = isQuestAdmin() ? 'approved' : 'pending';
     appData.quests.push({ id: uid(), title, description: desc, reward, frequency: freq, kidIds, expiresAt, active: true, status, createdBy: currentUserRef(), createdAt: todayStr() });
   }
 
   save();
   closeQuestModal();
-  if (!isAdmin()) showChestToast('⚔️', 'Quest submitted! Waiting for admin approval.');
+  if (!isQuestAdmin()) showChestToast('⚔️', 'Quest submitted! Waiting for admin approval.');
   if (activeDashTab === 'quests') buildQuestsTab();
 }
 
@@ -4149,6 +4149,9 @@ let householdNames  = {};   // cache: { household_id: name }
 let pendingInvite   = null; // invite being accepted from URL param
 
 function isAdmin()    { return currentMember && currentMember.role === 'admin'; }
+// Quest approval: in local mode (not signed in, no household) there are no roles, so the device
+// owner approves. Otherwise their quests went "pending" with nobody able to see the approval list.
+function isQuestAdmin() { return isAdmin() || (!currentMember && !authSession); }
 function isEditor()   { return currentMember && currentMember.role === 'editor'; }
 function isChampion() { return currentMember && currentMember.role === 'champion'; }
 
