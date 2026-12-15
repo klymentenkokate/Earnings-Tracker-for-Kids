@@ -35,19 +35,19 @@ export default {
     const total = SIZES[decodeURIComponent(new URL(req.url).pathname).slice(1)] || Number(res.headers.get('Content-Length')) || 0;
     const m = /^bytes=(\\d*)-(\\d*)$/.exec((req.headers.get('Range') || '').trim());
     if (!res.ok || !m || !total || (m[1] === '' && m[2] === '')) {
-      if (req.method === 'HEAD') { if (res.body) res.body.cancel(); return new Response(null, { status: res.status, headers: h }); }
+      if (req.method === 'HEAD') { return new Response(null, { status: res.status, headers: h }); }
       return new Response(res.body, { status: res.status, headers: h });
     }
     let start, end;
     if (m[1] === '') { start = Math.max(0, total - Number(m[2])); end = total - 1; }
     else { start = Number(m[1]); end = m[2] === '' ? total - 1 : Math.min(Number(m[2]), total - 1); }
     if (start > end || start >= total) {
-      if (res.body) res.body.cancel(); h.set('Content-Range', `bytes */${total}`);
+      h.set('Content-Range', `bytes */${total}`);
       return new Response(null, { status: 416, headers: h });
     }
     const len = end - start + 1;
     h.set('Content-Range', `bytes ${start}-${end}/${total}`); h.set('Content-Length', String(len));
-    if (req.method === 'HEAD') { res.body.cancel(); return new Response(null, { status: 206, headers: h }); }
+    if (req.method === 'HEAD') { return new Response(null, { status: 206, headers: h }); }
     let pos = 0;
     const cut = new TransformStream({
       transform(chunk, ctl) {
