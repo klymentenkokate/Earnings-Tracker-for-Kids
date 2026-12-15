@@ -44,7 +44,7 @@ function qiCard() {
 function qiStopMedia() { document.querySelectorAll('#qi-root video').forEach(v => v.pause()); }
 let qiAudio = {};
 function qiSound(name) {
-  try { const a = qiAudio[name] || (qiAudio[name] = new Audio(`qi/au/${name}.mp3`)); a.currentTime = 0; a.play().catch(() => {}); } catch (e) {}
+  try { const a = qiAudio[name] || (qiAudio[name] = new Audio(`${MEDIA_BASE}qi/au/${name}.mp3`)); a.currentTime = 0; a.play().catch(() => {}); } catch (e) {}
 }
 const qiE = s => schEsc(s);
 
@@ -183,7 +183,7 @@ function qiTruthPlayers() {
 // ---------- the explainer film ----------
 function qiFilm() {
   const q = qiG.cur;
-  qiShow(`<div class="qi-film"><video id="qi-vid" src="qi/films/${QI_FILMS[q.id]}" controls autoplay playsinline></video>
+  qiShow(`<div class="qi-film"><video id="qi-vid" src="${MEDIA_BASE}qi/films/${QI_FILMS[q.id]}" controls autoplay playsinline></video>
     <button class="qi-btn big" onclick="qiBoard()">Marcador →</button></div>`, 'film');
   const v = document.getElementById('qi-vid'); if (v) { v.play().catch(() => {}); v.onended = () => qiBoard(); }
 }

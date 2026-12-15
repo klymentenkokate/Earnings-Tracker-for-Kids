@@ -58,7 +58,7 @@ function miSay(key, text, done) {
   if (miMute) { done && miLater(done, 600); return; }
   const f = window.MI_VOICE && MI_VOICE[key];
   if (f) {
-    const a = new Audio(`mi/au/${f}`); miAudio = a;
+    const a = new Audio(`${MEDIA_BASE}mi/au/${f}`); miAudio = a;
     a.onended = () => { if (miAudio === a) { miAudio = null; done && done(); } };
     a.play().catch(() => { if (miAudio === a) done && miLater(done, 1200); });
     return;

@@ -1678,21 +1678,23 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>// films + audio live on Cloudflare (GitHub Pages allows 1 GB); see media_sync.py
+const MEDIA_BASE = 'https://kid-films.pages.dev/';</script>
 <script src="oz/quiz-data.js?v=1"></script>
 <script src="alice/quiz-data.js?v=1"></script>
 <script src="looking/quiz-data.js?v=1"></script>
 <script src="garden/quiz-data.js?v=1"></script>
 <script src="peter/quiz-data.js?v=1"></script>
 <script src="prince/quiz-data.js?v=1"></script>
-<script src="school/school.js?v=11"></script>
+<script src="school/school.js?v=12"></script>
 <script src="qi/bank.js?v=470"></script>
-<script src="qi/qi.js?v=2"></script>
-<script src="ol/bank.js?v=23"></script>
-<script src="ol/voice.js?v=23"></script>
-<script src="ol/ol.js?v=23"></script>
-<script src="mi/bank.js?v=20"></script>
-<script src="mi/voice.js?v=20"></script>
-<script src="mi/mi.js?v=20"></script>
+<script src="qi/qi.js?v=3"></script>
+<script src="ol/bank.js?v=24"></script>
+<script src="ol/voice.js?v=24"></script>
+<script src="ol/ol.js?v=24"></script>
+<script src="mi/bank.js?v=21"></script>
+<script src="mi/voice.js?v=21"></script>
+<script src="mi/mi.js?v=21"></script>
 <script src="school/fr/data.js?v=7"></script>
 <script src="school/ma/data.js?v=7"></script>
 <script src="school/en/data.js?v=13"></script>
@@ -6938,7 +6940,7 @@ function openOzChapter(n) {
   document.getElementById('oz-play').style.display = 'none';
   document.getElementById('oz-done').style.display = 'none';
   const vid = document.getElementById('oz-vid');
-  vid.src = ozBook().dir + ch.video;
+  vid.src = MEDIA_BASE + ozBook().dir + ch.video;
   const watched = !!ozState().watched[n];
   document.getElementById('oz-start').disabled = !watched;
   document.getElementById('oz-hint').textContent = watched

@@ -1,0 +1,8 @@
+# films + audio live on Cloudflare Pages (kid-films), uploaded by media_sync.py
+*.mp4
+*.webm
+*.mp3
+*.m4a
+*.wav
+*.ogg
+.deploy.lock

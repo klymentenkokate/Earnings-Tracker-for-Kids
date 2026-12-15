@@ -199,7 +199,7 @@ function schoolItem() {
 let schoolAudio = null;
 function schoolPlay(src) {
   if (schoolAudio) schoolAudio.pause();
-  schoolAudio = new Audio(`school/${schoolCur.pack ? schoolCur.pack.subject : 'fr'}/${src}`);
+  schoolAudio = new Audio(`${MEDIA_BASE}school/${schoolCur.pack ? schoolCur.pack.subject : 'fr'}/${src}`);
   schoolAudio.play().catch(() => {});
 }
 function schoolStopMedia() {

@@ -68,7 +68,7 @@ function olStopAudio() {
   if (window.speechSynthesis) speechSynthesis.cancel();
 }
 function olSound(name) {   // reuses the Klaxon quiz sound effects
-  try { const a = new Audio(`qi/au/${name}.mp3`); a.volume = .6; a.play().catch(() => {}); } catch (e) {}
+  try { const a = new Audio(`${MEDIA_BASE}qi/au/${name}.mp3`); a.volume = .6; a.play().catch(() => {}); } catch (e) {}
 }
 // Speak one line: the recorded neural voice if we have it, else the browser's Spanish voice, else just wait.
 function olSay(key, text, done) {
@@ -76,7 +76,7 @@ function olSay(key, text, done) {
   const file = window.OL_VOICE && OL_VOICE[key];
   const fallbackWait = () => { olFilmT = setTimeout(() => done && done(), Math.max(2500, text.length * 65)); };
   if (file) {
-    const a = new Audio(`ol/au/${file}`); olAudioEl = a;
+    const a = new Audio(`${MEDIA_BASE}ol/au/${file}`); olAudioEl = a;
     a.onended = () => { if (olAudioEl === a) done && done(); };
     a.play().catch(() => { if (olAudioEl === a) fallbackWait(); });
     return;

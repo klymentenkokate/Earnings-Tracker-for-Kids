@@ -40,7 +40,7 @@ try:
         bank_p.write_text(bank, encoding="utf-8")
     subprocess.run([sys.executable, str(ROOT / "qi" / "publish_films.py")], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
     git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, check=True, capture_output=True, text=True)
-    git("add", "qi/bank.js", "qi/films", "index.html")
+    git("add", "qi/bank.js", "index.html")
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode:
         git("commit", "-q", "-m", f"Klaxon Quiz: {qid} {B['topic']} (question + film)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>")
     print(f"{time.strftime('%H:%M')} COMMITTED {qid} {B['topic']}", flush=True)
