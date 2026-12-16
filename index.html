@@ -3543,9 +3543,12 @@ function buildQuestsTab() {
   let html = '';
 
   // ── Pending queue — admin only ──────────────────────────────
-  if (isQuestAdmin() && pendingQuests.length) {
-    html += `<div class="pending-section-label">⏳ Pending Approval (${pendingQuests.length})</div>`;
-    html += pendingQuests.map(q => {
+  // Admins see every pending quest; anyone else sees the ones they suggested (so they don't vanish)
+  const myUid = authSession && authSession.user ? authSession.user.id : null;
+  const shownPending = isQuestAdmin() ? pendingQuests : pendingQuests.filter(q => myUid && q.createdBy && q.createdBy.userId === myUid);
+  if (shownPending.length) {
+    html += `<div class="pending-section-label">⏳ ${isQuestAdmin() ? 'Pending Approval' : 'Waiting for an admin to approve'} (${shownPending.length})</div>`;
+    html += shownPending.map(q => {
       const by = q.createdBy?.alias ? `by ${q.createdBy.alias}` : '';
       const assignedNames = (() => {
         const ids = q.kidIds || ['all'];
@@ -3565,8 +3568,8 @@ function buildQuestsTab() {
         <div style="font-size:.65rem;color:var(--muted);font-weight:700;">For: ${assignedNames} ${by ? '· Suggested ' + by : ''}</div>
         <div class="pending-actions">
           <button class="btn-edit-quest" onclick="openQuestModal('${q.id}')">✏️ Edit</button>
-          <button class="btn-approve-quest" onclick="approveQuest('${q.id}')">✓ Approve</button>
-          <button class="btn-reject-quest" onclick="rejectQuest('${q.id}')">✕ Reject</button>
+          ${isQuestAdmin() ? `<button class="btn-approve-quest" onclick="approveQuest('${q.id}')">✓ Approve</button>
+          <button class="btn-reject-quest" onclick="rejectQuest('${q.id}')">✕ Reject</button>` : `<button class="btn-reject-quest" onclick="rejectQuest('${q.id}')">✕ Withdraw</button>`}
         </div>
       </div>`;
     }).join('');
