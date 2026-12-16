@@ -1419,8 +1419,8 @@ const QI_BANK = [
     q: 'If you swallow a watermelon seed, will a watermelon grow in your tummy?', qes: 'Si te tragas una pepita de sandía, ¿te crecerá una sandía en la barriga?',
     trap: 'Yes - it\'ll sprout inside!', trapEs: '¡Sí, brotará dentro!',
     answer: 'No - it just passes through!', answerEs: '¡No, simplemente sale!',
-    fact: 'A seed needs soil, light and air to sprout, and your tummy is a dark place full of strong acid - no good for growing plants! A swallowed watermelon seed simply travels through your body and comes out the other end in a day or two. Watermelon seeds are actually safe to eat - some people even roast them as a crunchy snack.',
-    factEs: 'Una semilla necesita tierra, luz y aire para brotar, y tu barriga es un lugar oscuro lleno de ácido fuerte: ¡nada bueno para las plantas! Una pepita de sandía que te tragas viaja por tu cuerpo y sale por el otro lado en uno o dos días. Las pepitas de sandía se pueden comer sin problema; hay quien incluso las tuesta como aperitivo crujiente.' },
+    fact: 'To sprout, a seed needs water, air and the right warmth for days on end - and your tummy has no air, is full of strong acid, and keeps everything moving! A swallowed watermelon seed simply travels through your body and comes out the other end in a day or two. Watermelon seeds are actually safe to eat - some people even roast them as a crunchy snack.',
+    factEs: 'Para brotar, una semilla necesita agua, aire y el calor adecuado durante días, y tu barriga no tiene aire, está llena de ácido fuerte y no deja de mover todo hacia delante. Una pepita de sandía que te tragas viaja por tu cuerpo y sale por el otro lado en uno o dos días. Las pepitas de sandía se pueden comer sin problema; hay quien incluso las tuesta como aperitivo crujiente.' },
   // Set AS (pipeline, one question at a time)
   { id: 'as1', set: 'AS', emoji: '🏜️', topic: 'Sandy deserts',
     q: 'Are most deserts covered in sand dunes?', qes: '¿La mayoría de los desiertos están cubiertos de dunas de arena?',
