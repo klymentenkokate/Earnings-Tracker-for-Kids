@@ -2167,5 +2167,229 @@ schoolRegister({"id": "cm", "name": "Conocimiento del medio", "emoji": "🌍", "
 "min": 9,
 "pay": 0.07,
 "subjectShort": "Medio"
+},
+{
+"id": "cm-u2-l3",
+"unit": 2,
+"label": "Lección 3",
+"title": "La higiene",
+"pages": "",
+"icon": "🧼",
+"intro": "**¿Por qué hay que lavarse con jabón?**\n\n- La suciedad y los microbios van pegados a la **grasa** de la piel, y el agua sola no la quita.\n- El **jabón** atrapa la grasa y rompe la envoltura de muchos virus.\n- Manos: **20 segundos** · dientes: **2 minutos, 2 veces al día**.\n\n**Truco del día:** canta dos veces «Cumpleaños feliz» mientras te lavas las manos 🎂.",
+"sections": [
+{
+"title": "Agua y jabón",
+"icon": "🫧",
+"from": 0,
+"n": 4
+},
+{
+"title": "Lavarse las manos",
+"icon": "🖐️",
+"from": 4,
+"n": 4
+},
+{
+"title": "Los dientes",
+"icon": "🦷",
+"from": 8,
+"n": 6
+},
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 14,
+"n": 3
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "¿Por qué el agua sola no limpia bien las manos?",
+"opts": [
+"Porque la suciedad va pegada a la grasa, y el agua y la grasa no se mezclan.",
+"Porque el agua está demasiado fría.",
+"Porque el agua tiene microbios."
+],
+"a": 0
+},
+{
+"t": "match",
+"q": "Une cada parte de la molécula de jabón con lo que le gusta:",
+"pairs": [
+[
+"la cabeza",
+"el agua"
+],
+[
+"la cola",
+"la grasa"
+]
+]
+},
+{
+"t": "choice",
+"q": "El jabón puede romper la envoltura de grasa de muchos virus, como el de la gripe.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿Qué pasa con la grasa atrapada por el jabón?",
+"opts": [
+"El agua se la lleva por el desagüe.",
+"Se queda en la mano.",
+"Se convierte en jabón."
+],
+"a": 0
+},
+{
+"t": "num",
+"q": "¿Cuántos segundos hay que frotarse las manos con jabón, como mínimo?",
+"a": [
+20
+]
+},
+{
+"t": "order",
+"q": "Ordena los pasos para lavarte las manos:",
+"words": [
+"mojarte las manos",
+"echarte jabón",
+"frotar 20 segundos",
+"aclarar con agua",
+"secarte con una toalla limpia"
+],
+"a": [
+"mojarte las manos echarte jabón frotar 20 segundos aclarar con agua secarte con una toalla limpia"
+]
+},
+{
+"t": "choice",
+"q": "¿Dónde se esconden más microbios en las manos?",
+"opts": [
+"debajo de las uñas",
+"en la palma",
+"en la muñeca"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Cuándo **no** hace falta lavarse las manos?",
+"opts": [
+"después de lavarte las manos",
+"antes de comer",
+"después de ir al baño",
+"al volver del parque"
+],
+"a": 0
+},
+{
+"t": "type",
+"q": "¿Cómo se llama la capa pegajosa de bacterias que se forma en los dientes?",
+"a": [
+"placa",
+"la placa",
+"placa dental"
+]
+},
+{
+"t": "order",
+"q": "Ordena cómo se forma una caries:",
+"words": [
+"queda azúcar en la boca",
+"las bacterias de la placa se lo comen",
+"fabrican ácido",
+"el ácido agujerea el diente"
+],
+"a": [
+"queda azúcar en la boca las bacterias de la placa se lo comen fabrican ácido el ácido agujerea el diente"
+]
+},
+{
+"t": "choice",
+"q": "¿Qué es lo más duro de todo el cuerpo?",
+"opts": [
+"el esmalte de los dientes",
+"los huesos de la pierna",
+"las uñas"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Si el esmalte se rompe, vuelve a crecer como la piel.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "El esmalte **no se regenera**: por eso hay que cuidarlo."
+},
+{
+"t": "choice",
+"q": "¿Cuánto tiempo hay que cepillarse los dientes?",
+"opts": [
+"2 minutos",
+"10 segundos",
+"media hora"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Para qué sirve el flúor de la pasta de dientes?",
+"opts": [
+"para hacer el esmalte más fuerte",
+"para que sepa a menta",
+"para blanquear la lengua"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Dónde se inventaron los primeros cepillos de dientes con cerdas?",
+"opts": [
+"en China",
+"en España",
+"en Egipto"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿De qué eran las cerdas de aquellos cepillos?",
+"opts": [
+"pelos de cerdo",
+"plumas de gallina",
+"plástico"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Escucha y responde: ¿lo ha hecho bien?",
+"opts": [
+"sí, muy bien",
+"no, le ha faltado algo"
+],
+"a": 1,
+"au": "au/0cff82f7b741cc16.mp3"
+}
+],
+"pagesLabel": "Tema 2",
+"film": {
+"src": "films/ch23-la-higiene-v1.mp4",
+"dur": 144.7
+},
+"min": 9,
+"pay": 0.07,
+"subjectShort": "Medio"
 }
 ]);
