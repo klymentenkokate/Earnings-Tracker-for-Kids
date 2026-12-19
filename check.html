@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Film check</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#fff;color:#111;margin:0;padding:24px;font-size:22px;line-height:1.4}
+h1{font-size:28px;margin:0 0 16px}
+.row{padding:14px 16px;border-radius:12px;margin:10px 0;background:#f2f2f2}
+.ok{background:#dff5e3}.bad{background:#fde2e2}
+video{width:100%;max-width:640px;margin-top:16px;background:#000;border-radius:12px}
+small{color:#555;font-size:15px;word-break:break-all}
+</style></head><body>
+<h1>Film check</h1>
+<div id="out"></div>
+<video id="v" controls playsinline muted preload="metadata"></video>
+<p><small id="ua"></small></p>
+<script>
+const BASE = 'https://kid-films.pages.dev/';
+const FILM = 'qi/films/a1-octopus-legs.mp4';
+const out = document.getElementById('out');
+document.getElementById('ua').textContent = navigator.userAgent;
+function row(id, text, cls) {
+  let el = document.getElementById(id);
+  if (!el) { el = document.createElement('div'); el.id = id; out.appendChild(el); }
+  el.className = 'row ' + (cls || ''); el.textContent = text;
+}
+row('a', '1. Reaching the film server…');
+row('b', '2. Loading a film…');
+const t = setTimeout(() => row('a', '1. Film server: NO ANSWER after 15 s (blocked?)', 'bad'), 15000);
+fetch(BASE + FILM, { headers: { Range: 'bytes=0-1023' }, cache: 'no-store' })
+  .then(r => { clearTimeout(t); row('a', '1. Film server: OK (' + r.status + ')', r.ok ? 'ok' : 'bad'); })
+  .catch(e => { clearTimeout(t); row('a', '1. Film server: BLOCKED / unreachable (' + e.message + ')', 'bad'); });
+const v = document.getElementById('v');
+const t2 = setTimeout(() => row('b', '2. Film: did not load after 20 s', 'bad'), 20000);
+v.addEventListener('loadedmetadata', () => { clearTimeout(t2); row('b', '2. Film: OK (' + Math.round(v.duration) + ' s, ' + v.videoWidth + 'x' + v.videoHeight + ') - press play', 'ok'); });
+v.addEventListener('error', () => { clearTimeout(t2); const c = v.error ? v.error.code : '?'; row('b', '2. Film: ERROR code ' + c + (c == 4 ? ' (cannot play / blocked)' : c == 2 ? ' (network)' : c == 3 ? ' (decode)' : ''), 'bad'); });
+v.src = BASE + FILM;
+</script>
+</body></html>
