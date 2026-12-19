@@ -2391,5 +2391,241 @@ schoolRegister({"id": "cm", "name": "Conocimiento del medio", "emoji": "🌍", "
 "min": 9,
 "pay": 0.07,
 "subjectShort": "Medio"
+},
+{
+"id": "cm-u2-l4",
+"unit": 2,
+"label": "Lección 4",
+"title": "Ejercicio y descanso · repaso",
+"pages": "",
+"icon": "🏃",
+"intro": "**Moverse y dormir también es salud.**\n\n- Los niños necesitan moverse al menos **60 minutos al día**.\n- El ejercicio fortalece el **corazón**, los **huesos** y los **músculos**, y pone de buen humor.\n- A tu edad necesitas dormir **de 9 a 12 horas**: mientras duermes, creces y guardas lo aprendido.\n\n**Truco del día:** apaga las pantallas un rato antes de dormir 📱🌙.",
+"sections": [
+{
+"title": "El ejercicio",
+"icon": "⚽",
+"from": 0,
+"n": 6
+},
+{
+"title": "El descanso",
+"icon": "😴",
+"from": 6,
+"n": 5
+},
+{
+"title": "Repaso del tema",
+"icon": "🧠",
+"from": 11,
+"n": 4
+},
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 15,
+"n": 3
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "¿Qué músculo trabaja día y noche sin descansar?",
+"opts": [
+"el corazón",
+"el bíceps",
+"la lengua"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿De qué tamaño es, más o menos, tu corazón?",
+"opts": [
+"como tu puño",
+"como un balón",
+"como una uva"
+],
+"a": 0
+},
+{
+"t": "num",
+"q": "¿Cuántos minutos al día, como mínimo, deberían moverse los niños?",
+"a": [
+60
+]
+},
+{
+"t": "choice",
+"q": "Para que cuente como ejercicio hay que ir al gimnasio.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "Andar, bailar, jugar o ir en bici: **todo suma**."
+},
+{
+"t": "choice",
+"q": "¿Cuál de estas **no** es una buena forma de moverse?",
+"opts": [
+"ver dibujos en el sofá",
+"saltar a la comba",
+"ir en bici al parque",
+"bailar"
+],
+"a": 0
+},
+{
+"t": "match",
+"q": "Une cada beneficio del ejercicio con su explicación:",
+"pairs": [
+[
+"corazón fuerte",
+"cada latido empuja más sangre"
+],
+[
+"huesos fuertes",
+"cada salto les avisa de que se fortalezcan"
+],
+[
+"buen humor",
+"el cerebro suelta sustancias que te hacen sentir bien"
+]
+]
+},
+{
+"t": "choice",
+"q": "¿Cuántas horas debería dormir un niño de tu edad?",
+"opts": [
+"de 9 a 12",
+"de 5 a 6",
+"de 14 a 16"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Por qué los niños necesitan dormir más que los adultos?",
+"opts": [
+"porque están creciendo",
+"porque se aburren",
+"porque tienen más sueño los lunes"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué hace el cerebro mientras duermes?",
+"opts": [
+"ordena y guarda lo que aprendiste",
+"se apaga del todo",
+"olvida todo lo del día"
+],
+"a": 0
+},
+{
+"t": "type",
+"q": "¿Cómo se llama la hormona que te da sueño cuando oscurece?",
+"a": [
+"melatonina",
+"la melatonina"
+]
+},
+{
+"t": "choice",
+"q": "La luz de las pantallas antes de dormir te ayuda a dormirte antes.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "La luz engaña al cerebro: cree que aún es de día y fabrica menos **melatonina**."
+},
+{
+"t": "choice",
+"q": "¿Qué nutriente da energía rápida?",
+"opts": [
+"hidratos de carbono",
+"proteínas",
+"fibra"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿Qué debe ocupar la mitad del plato?",
+"opts": [
+"verdura y fruta",
+"carne",
+"dulces"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿Cuánto tiempo hay que frotarse las manos con jabón?",
+"opts": [
+"20 segundos",
+"2 segundos",
+"5 minutos"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿Qué fabrican las bacterias de la placa con el azúcar?",
+"opts": [
+"ácido",
+"vitaminas",
+"esmalte"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿Por qué los astronautas hacen tanto ejercicio en el espacio?",
+"opts": [
+"Sin gravedad, sus músculos y huesos se debilitan.",
+"Porque se aburren.",
+"Para no tener frío."
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Cuánto ejercicio hacen al día en la Estación Espacial?",
+"opts": [
+"unas 2 horas",
+"5 minutos",
+"nada"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Escucha y responde: ¿qué debería cambiar?",
+"opts": [
+"apagar la tablet antes de dormir",
+"comer más dulces",
+"nada, todo está bien"
+],
+"a": 0,
+"au": "au/8d59b961677b51d9.mp3"
+}
+],
+"pagesLabel": "Tema 2",
+"film": {
+"src": "films/ch24-ejercicio-y-descanso-v1.mp4",
+"dur": 157.2
+},
+"min": 10,
+"pay": 0.08,
+"subjectShort": "Medio"
 }
 ]);
