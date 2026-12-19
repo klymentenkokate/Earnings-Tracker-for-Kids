@@ -2017,6 +2017,12 @@ const QI_BANK = [
     answer: 'Its surface is never fully solid: the top molecules are loose and wobbly!', answerEs: '¡Su superficie nunca es del todo sólida: las moléculas de arriba están sueltas y se tambalean!',
     fact: 'The water molecules on the very top of ice have nothing above them to hold on to, so they wobble and roll about like tiny marbles. Your weight hardly changes the ice: it lowers its melting point by about one degree at most, yet ice stays slippery far below zero. Ice is slipperiest at about minus 7 °C.',
     factEs: 'Las moléculas de agua de la parte de arriba del hielo no tienen nada encima a lo que agarrarse, así que se tambalean y ruedan como canicas diminutas. Tu peso casi no cambia el hielo: baja su punto de fusión como mucho un grado, y aun así el hielo resbala muy por debajo de cero. El hielo resbala más a unos 7 °C bajo cero.' },
+  { id: 'bl2', set: 'BL', emoji: '🧭', topic: 'Compass north',
+    q: 'Does a compass point to the North Pole?', qes: '¿Una brújula señala el Polo Norte?',
+    trap: 'Yes - exactly to the North Pole', trapEs: 'Sí, justo al Polo Norte',
+    answer: 'No - to the magnetic north pole, which is somewhere else and keeps moving!', answerEs: '¡No, al polo norte magnético, que está en otro sitio y no para de moverse!',
+    fact: 'Earth works like a giant magnet, because liquid iron swirls deep inside it. A compass needle is a tiny magnet that lines up with Earth\'s magnetism, so it points to the magnetic north pole. That spot is about 500 km from the real North Pole, and it wanders: since 1831 it has moved from northern Canada towards Siberia.',
+    factEs: 'La Tierra funciona como un imán gigante, porque en su interior se arremolina hierro líquido. La aguja de una brújula es un imán diminuto que se alinea con el magnetismo de la Tierra, así que señala el polo norte magnético. Ese punto está a unos 500 km del Polo Norte de verdad, y se va moviendo: desde 1831 ha pasado del norte de Canadá hacia Siberia.' },
 ];
 const QI_FILMS = {   // id -> film file in qi/films/, filled in as the films are rendered
   a1: 'a1-octopus-legs.mp4',
@@ -2344,4 +2350,5 @@ const QI_FILMS = {   // id -> film file in qi/films/, filled in as the films are
   bk4: 'bk4-boomerangs.mp4',
   bk5: 'bk5-shaken-cans.mp4',
   bl1: 'bl1-slippery-ice.mp4',
+  bl2: 'bl2-compass-north.mp4',
 };
