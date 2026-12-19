@@ -896,5 +896,246 @@ schoolRegister({"id": "cm", "name": "Conocimiento del medio", "emoji": "🌍", "
 "min": 9,
 "pay": 0.07,
 "subjectShort": "Medio"
+},
+{
+"id": "cm-u1-l4",
+"unit": 1,
+"label": "Lección 4",
+"title": "Enfermedades no infecciosas",
+"pages": "",
+"icon": "🧬",
+"intro": "Las enfermedades **no infecciosas** no se contagian. Pueden deberse a:\n\n- La **herencia** (genes de la familia): el daltonismo.\n- **Alergias**: las defensas reaccionan contra algo inofensivo (polen, ácaros).\n- Los **hábitos**: mala alimentación o no moverse → obesidad, problemas de corazón.\n- El **ambiente**: contaminación, mucho sol.\n- **Lesiones y accidentes**: fracturas, quemaduras.\n\n**Truco del día:** si no lo causa un microbio, **no se contagia** 🚫🦠.",
+"sections": [
+{
+"title": "¿Se contagian?",
+"icon": "🚫",
+"from": 0,
+"n": 4
+},
+{
+"title": "Tipos y causas",
+"icon": "🗂️",
+"from": 4,
+"n": 7
+},
+{
+"title": "Hábitos saludables",
+"icon": "🥦",
+"from": 11,
+"n": 3
+},
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 14,
+"n": 3
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "Las enfermedades no infecciosas…",
+"opts": [
+"no se contagian de una persona a otra.",
+"se contagian por el aire.",
+"las causan los virus."
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Si tu amigo tiene alergia a los gatos, tú también la tendrás si juegas con él.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿Cuál de estas enfermedades **no** es infecciosa?",
+"opts": [
+"la diabetes",
+"la gripe",
+"la varicela"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Cuál de estas enfermedades **es** infecciosa?",
+"opts": [
+"el resfriado",
+"el daltonismo",
+"una fractura"
+],
+"a": 0
+},
+{
+"t": "match",
+"q": "Une cada enfermedad con su causa:",
+"pairs": [
+[
+"daltonismo",
+"herencia"
+],
+[
+"alergia al polen",
+"las defensas reaccionan mal"
+],
+[
+"obesidad",
+"malos hábitos"
+],
+[
+"quemadura de sol",
+"el ambiente"
+],
+[
+"fractura",
+"un accidente"
+]
+]
+},
+{
+"t": "choice",
+"q": "Una **alergia** ocurre cuando…",
+"opts": [
+"las defensas reaccionan contra algo que no es peligroso.",
+"un virus entra en el cuerpo.",
+"te rompes un hueso."
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué puede provocar una alergia?",
+"opts": [
+"el polen de las flores",
+"un golpe",
+"la herencia de una fractura"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "El **daltonismo** hace que…",
+"opts": [
+"se confundan algunos colores, como el rojo y el verde.",
+"se vea todo en blanco y negro siempre.",
+"no se pueda ver de noche."
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Comer muchos dulces y no moverse puede causar enfermedades.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "La contaminación del aire puede empeorar el asma.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "type",
+"q": "¿Cómo se llama la enfermedad en la que se confunden colores como el rojo y el verde?",
+"a": [
+"daltonismo",
+"el daltonismo"
+]
+},
+{
+"t": "choice",
+"q": "¿Cuál es un hábito saludable?",
+"opts": [
+"dormir unas 10 horas",
+"pasar 5 horas con la tablet",
+"desayunar bollos todos los días"
+],
+"a": 0
+},
+{
+"t": "match",
+"q": "Une cada hábito con lo que protege:",
+"pairs": [
+[
+"comer fruta y verdura",
+"la alimentación"
+],
+[
+"hacer deporte",
+"los músculos y el corazón"
+],
+[
+"lavarse los dientes",
+"los dientes, sin caries"
+],
+[
+"ponerse crema solar",
+"la piel"
+]
+]
+},
+{
+"t": "choice",
+"q": "Para evitar una fractura en bici es importante…",
+"opts": [
+"llevar casco",
+"ir muy deprisa",
+"no llevar luces"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Quién describió por primera vez el daltonismo, porque él mismo lo tenía?",
+"opts": [
+"John Dalton",
+"John Snow",
+"Hipócrates"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Un hueso roto…",
+"opts": [
+"se vuelve a soldar solo en unas semanas, con la escayola.",
+"no se cura nunca.",
+"se contagia a los demás."
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Escucha. ¿Qué tipo de enfermedad es?",
+"opts": [
+"infecciosa",
+"no infecciosa"
+],
+"a": 1,
+"au": "au/43080e238eacf6e9.mp3"
+}
+],
+"pagesLabel": "Tema 1",
+"film": {
+"src": "films/ch14-enfermedades-no-infecciosas-v1.mp4",
+"dur": 141.5
+},
+"min": 9,
+"pay": 0.07,
+"subjectShort": "Medio"
 }
 ]);
