@@ -3144,5 +3144,305 @@ schoolRegister({"id": "cm", "name": "Conocimiento del medio", "emoji": "🌍", "
 "min": 10,
 "pay": 0.08,
 "subjectShort": "Medio"
+},
+{
+"id": "cm-u3-l3",
+"unit": 3,
+"label": "Lección 3",
+"title": "El aparato circulatorio",
+"pages": "",
+"icon": "❤️",
+"intro": "**¿Cómo llega todo a cada rincón del cuerpo?** Primero mira el vídeo y luego practica.\n\n- El **aparato circulatorio** = **corazón** (bomba) + **vasos sanguíneos** (caminos) + **sangre**.\n- **Arterias**: salen del corazón · **venas**: vuelven al corazón · **capilares**: finos como un pelo.\n- La sangre: **plasma**, **glóbulos rojos** (oxígeno), **glóbulos blancos** (defensa) y **plaquetas** (heridas).\n\n**Truco del día:** tu sangre da la vuelta completa al cuerpo en **un minuto** más o menos ❤️.",
+"sections": [
+{
+"title": "Corazón, vasos y sangre",
+"icon": "🩸",
+"from": 0,
+"n": 4
+},
+{
+"title": "Los vasos sanguíneos",
+"icon": "🛣️",
+"from": 4,
+"n": 4
+},
+{
+"title": "¿De qué está hecha la sangre?",
+"icon": "🔬",
+"from": 8,
+"n": 4
+},
+{
+"title": "El corazón por dentro",
+"icon": "🫀",
+"from": 12,
+"n": 5
+},
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 17,
+"n": 5
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "¿Cuánto tarda la sangre en dar la vuelta completa al cuerpo, en reposo?",
+"opts": [
+"más o menos un minuto",
+"un día",
+"un segundo"
+],
+"a": 0
+},
+{
+"t": "match",
+"q": "Une cada parte con su papel:",
+"pairs": [
+[
+"el corazón",
+"la bomba"
+],
+[
+"los vasos sanguíneos",
+"los caminos"
+],
+[
+"la sangre",
+"lo que viaja"
+]
+]
+},
+{
+"t": "choice",
+"q": "¿Qué lleva la sangre a todas las células?",
+"opts": [
+"oxígeno y nutrientes",
+"solo agua",
+"aire y comida sin deshacer"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "La sangre también recoge los desechos de las células.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿Qué vasos llevan la sangre **desde** el corazón hacia el cuerpo?",
+"opts": [
+"el corazón",
+"las arterias",
+"las venas",
+"los capilares"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿Qué vasos traen la sangre **de vuelta** al corazón?",
+"opts": [
+"el corazón",
+"las arterias",
+"las venas",
+"los capilares"
+],
+"a": 2,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿Qué vasos son finos como un pelo y llegan a cada rincón?",
+"opts": [
+"el corazón",
+"las arterias",
+"las venas",
+"los capilares"
+],
+"a": 3,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Se calcula que, puestos en fila, todos tus vasos darían…",
+"opts": [
+"más de dos vueltas a la Tierra",
+"una vuelta a tu casa",
+"un metro"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué células llevan el oxígeno?",
+"opts": [
+"los glóbulos rojos",
+"los glóbulos blancos",
+"las plaquetas",
+"el plasma"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿Qué células nos defienden de los microbios?",
+"opts": [
+"los glóbulos rojos",
+"los glóbulos blancos",
+"las plaquetas",
+"el plasma"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿Qué tapa las heridas para que dejen de sangrar?",
+"opts": [
+"los glóbulos rojos",
+"los glóbulos blancos",
+"las plaquetas",
+"el plasma"
+],
+"a": 2,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿Cómo se llama la parte líquida y amarillenta de la sangre?",
+"opts": [
+"los glóbulos rojos",
+"los glóbulos blancos",
+"las plaquetas",
+"el plasma"
+],
+"a": 3,
+"keep": true
+},
+{
+"t": "num",
+"q": "¿Cuántos huecos (cavidades) tiene el corazón?",
+"a": [
+4
+]
+},
+{
+"t": "match",
+"q": "Une:",
+"pairs": [
+[
+"las aurículas",
+"reciben la sangre (arriba)"
+],
+[
+"los ventrículos",
+"empujan la sangre fuera (abajo)"
+],
+[
+"las válvulas",
+"puertas que no la dejan volver atrás"
+]
+]
+},
+{
+"t": "choice",
+"q": "El «pum-pum» del latido es el ruido de…",
+"opts": [
+"las válvulas al cerrarse",
+"la sangre al hervir",
+"los pulmones"
+],
+"a": 0
+},
+{
+"t": "order",
+"q": "Ordena el circuito pequeño:",
+"words": [
+"sale del corazón",
+"llega a los pulmones",
+"carga oxígeno",
+"vuelve al corazón"
+],
+"a": [
+"sale del corazón llega a los pulmones carga oxígeno vuelve al corazón"
+]
+},
+{
+"t": "choice",
+"q": "En el circuito **grande**, la sangre va del corazón…",
+"opts": [
+"a todo el cuerpo y vuelve",
+"solo a los pulmones",
+"solo a la cabeza"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Dónde puedes sentir el pulso fácilmente?",
+"opts": [
+"en la muñeca, por el lado del pulgar",
+"en la uña",
+"en el pelo"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Después de saltar un rato, el pulso sube.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Antes, mucha gente creía que la sangre…",
+"opts": [
+"se fabricaba en el hígado y se gastaba",
+"venía del aire",
+"salía de los huesos"
+],
+"a": 0
+},
+{
+"t": "num",
+"q": "¿En qué año demostró William Harvey que la sangre da vueltas?",
+"a": [
+1628
+]
+},
+{
+"t": "choice",
+"q": "Escucha y di qué es:",
+"opts": [
+"el corazón",
+"las arterias",
+"las venas",
+"los capilares"
+],
+"a": 0,
+"au": "au/5ffc856a673ff7f0.mp3"
+}
+],
+"pagesLabel": "Tema 3",
+"film": {
+"src": "films/ch33-el-aparato-circulatorio-v1.mp4",
+"dur": 166.3
+},
+"min": 11,
+"pay": 0.09,
+"subjectShort": "Medio"
 }
 ]);
