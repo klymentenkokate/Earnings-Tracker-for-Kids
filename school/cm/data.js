@@ -389,5 +389,292 @@ schoolRegister({"id": "cm", "name": "Conocimiento del medio", "emoji": "🌍", "
 "min": 14,
 "pay": 0.12,
 "subjectShort": "Medio"
+},
+{
+"id": "cm-u1-l2",
+"unit": 1,
+"label": "Lección 2",
+"title": "¿Quién causa las infecciones?",
+"pages": "",
+"icon": "🦠",
+"intro": "Las enfermedades infecciosas las causan **microorganismos patógenos** (microbios que hacen enfermar):\n\n- **Bacterias**: seres vivos de una sola célula.\n- **Virus**: muchísimo más pequeños; solo se multiplican dentro de nuestras células.\n- **Hongos**: como el del pie de atleta.\n- **Parásitos**: viven a costa de otro ser vivo (piojos, lombrices…).\n\n**Truco del día:** los **antibióticos** solo sirven contra las **bacterias**, nunca contra los virus 💊.",
+"sections": [
+{
+"title": "Los microbios",
+"icon": "🔬",
+"from": 0,
+"n": 5
+},
+{
+"title": "¿Quién es quién?",
+"icon": "🕵️",
+"from": 5,
+"n": 8
+},
+{
+"title": "Antibióticos",
+"icon": "💊",
+"from": 13,
+"n": 4
+},
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 17,
+"n": 4
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "Los microbios que nos hacen enfermar se llaman…",
+"opts": [
+"patógenos",
+"anticuerpos",
+"glóbulos blancos"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Todos los microbios son malos.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "En tu intestino viven billones de bacterias que te ayudan a digerir los alimentos."
+},
+{
+"t": "choice",
+"q": "¿Qué es más pequeño?",
+"opts": [
+"un virus",
+"una bacteria"
+],
+"a": 0,
+"keep": true,
+"why": "Un virus es unas cien veces más pequeño que una bacteria."
+},
+{
+"t": "choice",
+"q": "Para ver una bacteria necesitas…",
+"opts": [
+"un microscopio",
+"una lupa normal",
+"nada, se ve a simple vista"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Un virus no puede multiplicarse solo: necesita entrar en las células de un ser vivo.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "match",
+"q": "Une cada microbio con lo que es:",
+"pairs": [
+[
+"bacteria",
+"ser vivo de una sola célula"
+],
+[
+"virus",
+"el más pequeño, se multiplica dentro de las células"
+],
+[
+"hongo",
+"forma hilos y esporas, como el moho"
+],
+[
+"parásito",
+"vive a costa de otro ser vivo"
+]
+]
+},
+{
+"t": "choice",
+"q": "La **gripe** y el **resfriado** los causa…",
+"opts": [
+"bacteria",
+"virus",
+"hongo",
+"parásito"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "El **pie de atleta** lo causa…",
+"opts": [
+"bacteria",
+"virus",
+"hongo",
+"parásito"
+],
+"a": 2,
+"keep": true
+},
+{
+"t": "choice",
+"q": "La **varicela** la causa…",
+"opts": [
+"bacteria",
+"virus",
+"hongo",
+"parásito"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "La **salmonelosis** (por comer huevo o pollo en mal estado) la causa…",
+"opts": [
+"bacteria",
+"virus",
+"hongo",
+"parásito"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Los **piojos** son…",
+"opts": [
+"bacteria",
+"virus",
+"hongo",
+"parásito"
+],
+"a": 3,
+"keep": true,
+"why": "Son pequeños insectos que viven en el pelo y se alimentan de sangre: **parásitos**."
+},
+{
+"t": "choice",
+"q": "La **malaria** la causa un parásito diminuto que transmite…",
+"opts": [
+"un mosquito",
+"un perro",
+"una mosca de la fruta"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Una **tuberculosis** o unas **anginas bacterianas** las causa…",
+"opts": [
+"bacteria",
+"virus",
+"hongo",
+"parásito"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Los antibióticos sirven para combatir…",
+"opts": [
+"bacterias",
+"virus",
+"alergias"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Si tienes un resfriado, tomar antibióticos te cura antes.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "El resfriado lo causa un **virus**: los antibióticos no le hacen nada."
+},
+{
+"t": "choice",
+"q": "Los medicamentos se toman…",
+"opts": [
+"solo cuando los receta el médico.",
+"cuando te apetece.",
+"los que tomó tu hermano la otra vez."
+],
+"a": 0
+},
+{
+"t": "type",
+"q": "¿Qué tipo de microbios combaten los antibióticos?",
+"a": [
+"bacterias",
+"las bacterias"
+]
+},
+{
+"t": "choice",
+"q": "¿Quién vio por primera vez bacterias con un microscopio, hace unos 350 años?",
+"opts": [
+"Antonie van Leeuwenhoek",
+"Hipócrates",
+"Edward Jenner"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Leeuwenhoek llamó a los microbios…",
+"opts": [
+"animálculos",
+"virus",
+"dragones"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Escucha la pista. ¿Qué microbio es?",
+"opts": [
+"bacteria",
+"virus",
+"hongo",
+"parásito"
+],
+"a": 1,
+"au": "au/ae94e5f436faf276.mp3"
+},
+{
+"t": "choice",
+"q": "Escucha la pista. ¿Qué microbio es?",
+"opts": [
+"bacteria",
+"virus",
+"hongo",
+"parásito"
+],
+"a": 2,
+"au": "au/2f2528175c553e61.mp3"
+}
+],
+"pagesLabel": "Tema 1",
+"film": {
+"src": "films/ch12-quien-causa-las-infecciones-v1.mp4",
+"dur": 160.4
+},
+"min": 10,
+"pay": 0.08,
+"subjectShort": "Medio"
 }
 ]);
