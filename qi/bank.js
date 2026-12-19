@@ -2029,6 +2029,12 @@ const QI_BANK = [
     answer: 'No - the strongest needs just a little water: about 1 bucket for every 100 of sand!', answerEs: '¡No, el más fuerte necesita solo un poco de agua: más o menos 1 cubo por cada 100 de arena!',
     fact: 'A little water makes tiny water bridges between the grains of sand, and their stretchy surface pulls the grains together. Too much water fills all the gaps, the bridges vanish and the sand turns runny. Scientists in Amsterdam found the strongest sand towers have only about 1% water.',
     factEs: 'Un poco de agua forma puentecitos de agua entre los granos de arena, y su superficie elástica junta los granos. Si hay demasiada agua, llena todos los huecos, los puentes desaparecen y la arena se vuelve líquida. Unos científicos de Ámsterdam descubrieron que las torres de arena más fuertes tienen solo un 1 % de agua.' },
+  { id: 'bl4', set: 'BL', emoji: '🚲', topic: 'Bike balance',
+    q: 'Does a moving bike stay up because its spinning wheels work like spinning tops?', qes: '¿Una bici en marcha no se cae porque sus ruedas giran como peonzas?',
+    trap: 'Yes - the spinning wheels hold it up', trapEs: 'Sí, las ruedas que giran la sostienen',
+    answer: 'No - mainly because it steers itself back under its own weight!', answerEs: '¡No, sobre todo porque se dirige sola para volver a ponerse debajo de su peso!',
+    fact: 'When a moving bike starts to tip, its front wheel turns towards the fall, which brings the wheels back under the bike. In 2011 scientists built a bike with extra wheels spinning backwards to cancel the spinning-top effect, and it still balanced itself. Riders help too, with tiny steering wiggles all the time.',
+    factEs: 'Cuando una bici en marcha empieza a inclinarse, la rueda de delante gira hacia el lado de la caída, y eso vuelve a poner las ruedas debajo de la bici. En 2011 unos científicos construyeron una bici con ruedas extra que giraban al revés para anular el efecto peonza, y aun así se equilibraba sola. Los ciclistas también ayudan, con pequeños giros del manillar todo el rato.' },
 ];
 const QI_FILMS = {   // id -> film file in qi/films/, filled in as the films are rendered
   a1: 'a1-octopus-legs.mp4',
@@ -2358,4 +2364,5 @@ const QI_FILMS = {   // id -> film file in qi/films/, filled in as the films are
   bl1: 'bl1-slippery-ice.mp4',
   bl2: 'bl2-compass-north.mp4',
   bl3: 'bl3-sandcastle-water.mp4',
+  bl4: 'bl4-bike-balance.mp4',
 };
