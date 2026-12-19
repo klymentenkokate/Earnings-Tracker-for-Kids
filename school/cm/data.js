@@ -676,5 +676,225 @@ schoolRegister({"id": "cm", "name": "Conocimiento del medio", "emoji": "🌍", "
 "min": 10,
 "pay": 0.08,
 "subjectShort": "Medio"
+},
+{
+"id": "cm-u1-l3",
+"unit": 1,
+"label": "Lección 3",
+"title": "¿Cómo se contagian?",
+"pages": "",
+"icon": "🤧",
+"intro": "Las enfermedades infecciosas pasan de un ser vivo a otro de varias maneras:\n\n- Por el **aire**: tos y estornudos.\n- Por **contacto directo**: tocar a una persona enferma.\n- Por **objetos**: pomos, lápices, vasos…\n- Por **agua o alimentos** contaminados.\n- Por **animales**: picaduras de mosquitos o garrapatas.\n\n**Truco del día:** lávate las manos con jabón unos **20 segundos** y estornuda en el **codo** 💪.",
+"sections": [
+{
+"title": "Vías de contagio",
+"icon": "🛣️",
+"from": 0,
+"n": 5
+},
+{
+"title": "Cómo evitarlo",
+"icon": "🧼",
+"from": 5,
+"n": 6
+},
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 11,
+"n": 5
+}
+],
+"items": [
+{
+"t": "match",
+"q": "Une cada forma de contagio con un ejemplo:",
+"pairs": [
+[
+"por el aire",
+"alguien estornuda cerca de ti"
+],
+[
+"contacto directo",
+"dar la mano a alguien enfermo"
+],
+[
+"objetos",
+"compartir un vaso"
+],
+[
+"agua y alimentos",
+"beber agua sucia de un río"
+],
+[
+"animales",
+"la picadura de un mosquito"
+]
+]
+},
+{
+"t": "choice",
+"q": "Un estornudo lanza gotitas que pueden viajar…",
+"opts": [
+"varios metros",
+"solo un centímetro",
+"nada, se quedan en la boca"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Por qué vía se contagia sobre todo la gripe?",
+"opts": [
+"por el aire",
+"por la picadura de un perro",
+"por la herencia"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "La malaria se contagia…",
+"opts": [
+"por la picadura de un mosquito",
+"por compartir un lápiz",
+"por un golpe"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Un microbio puede pasar de un pomo de una puerta a tus manos.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿Dónde es mejor estornudar o toser?",
+"opts": [
+"en el codo o en un pañuelo",
+"en la mano",
+"hacia la persona de al lado"
+],
+"a": 0,
+"why": "Si estornudas en la mano, luego lo tocas todo con ella."
+},
+{
+"t": "num",
+"q": "¿Cuántos segundos, más o menos, hay que frotarse las manos con jabón?",
+"a": [
+20
+],
+"unit": "segundos"
+},
+{
+"t": "choice",
+"q": "¿Cuándo debes lavarte las manos?",
+"opts": [
+"antes de comer y después de ir al baño",
+"solo una vez a la semana",
+"solo si se ven sucias"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Lavar bien la fruta y beber agua potable ayuda a no contagiarse.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Si tienes gripe, lo mejor para no contagiar a otros es…",
+"opts": [
+"quedarte en casa y descansar.",
+"ir al cole para no perder clase.",
+"dar muchos abrazos."
+],
+"a": 0
+},
+{
+"t": "order",
+"q": "Ordena los pasos para lavarte las manos:",
+"words": [
+"mojar",
+"enjabonar",
+"frotar",
+"aclarar",
+"secar"
+],
+"a": [
+"mojar enjabonar frotar aclarar secar"
+]
+},
+{
+"t": "choice",
+"q": "En 1854, en Londres, John Snow descubrió que el cólera se contagiaba…",
+"opts": [
+"por el agua de una fuente",
+"por el aire",
+"por los gatos"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué hizo John Snow para descubrirlo?",
+"opts": [
+"Un mapa con las casas de los enfermos.",
+"Una vacuna.",
+"Un microscopio nuevo."
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Semmelweis, un médico de Viena, consiguió que murieran muchas menos madres en el hospital pidiendo a los médicos que…",
+"opts": [
+"se lavaran las manos",
+"llevaran sombrero",
+"trabajaran de noche"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Escucha. ¿Cómo se contagia?",
+"opts": [
+"por el aire",
+"por agua o alimentos",
+"por animales"
+],
+"a": 1,
+"au": "au/d272b092ac5e94a9.mp3"
+},
+{
+"t": "choice",
+"q": "Escucha. ¿Cómo se contagia?",
+"opts": [
+"por el aire",
+"por objetos",
+"por animales"
+],
+"a": 2,
+"au": "au/c98bc41c50fa8bd5.mp3"
+}
+],
+"pagesLabel": "Tema 1",
+"film": {
+"src": "films/ch13-como-se-contagian-v1.mp4",
+"dur": 147.9
+},
+"min": 9,
+"pay": 0.07,
+"subjectShort": "Medio"
 }
 ]);
