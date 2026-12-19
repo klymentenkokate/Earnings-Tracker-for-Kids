@@ -3444,5 +3444,322 @@ schoolRegister({"id": "cm", "name": "Conocimiento del medio", "emoji": "🌍", "
 "min": 11,
 "pay": 0.09,
 "subjectShort": "Medio"
+},
+{
+"id": "cm-u3-l4",
+"unit": 3,
+"label": "Lección 4",
+"title": "El aparato excretor · repaso",
+"pages": "",
+"icon": "🫘",
+"intro": "**¿Cómo se libra el cuerpo de lo que sobra?** Primero mira el vídeo y luego practica.\n\n- Las células fabrican **desechos**; sacarlos fuera es la **excreción**.\n- Los **riñones** filtran la sangre y forman la **orina**: **riñones → uréteres → vejiga → uretra**.\n- También eliminamos desechos con el **sudor**.\n- **Repaso:** digestivo + respiratorio + circulatorio + excretor = **función de nutrición**.\n\n**Truco del día:** pis amarillo clarito = vas bien de agua 💛.",
+"sections": [
+{
+"title": "Los riñones",
+"icon": "🫘",
+"from": 0,
+"n": 5
+},
+{
+"title": "El camino de la orina",
+"icon": "🚽",
+"from": 5,
+"n": 5
+},
+{
+"title": "El sudor",
+"icon": "💦",
+"from": 10,
+"n": 3
+},
+{
+"title": "Repaso: la función de nutrición",
+"icon": "🧩",
+"from": 13,
+"n": 6
+},
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 19,
+"n": 5
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "¿Cuánta sangre filtran al día los riñones de un adulto?",
+"opts": [
+"unos 180 litros",
+"un vaso",
+"un litro"
+],
+"a": 0,
+"why": "Casi una bañera, porque la misma sangre pasa por los riñones una y otra vez."
+},
+{
+"t": "choice",
+"q": "¿Dónde están los riñones?",
+"opts": [
+"en la espalda, a los lados de la columna",
+"en la cabeza",
+"en las piernas"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué forma tienen los riñones?",
+"opts": [
+"de judía",
+"de estrella",
+"de cubo"
+],
+"a": 0
+},
+{
+"t": "type",
+"q": "¿Cómo se llama sacar del cuerpo los desechos que fabrican las células?",
+"a": [
+"excreción",
+"la excreción"
+]
+},
+{
+"t": "choice",
+"q": "Los desechos de las células pasan a la sangre.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "order",
+"q": "Ordena el camino de la orina:",
+"words": [
+"riñones",
+"uréteres",
+"vejiga",
+"uretra"
+],
+"a": [
+"riñones uréteres vejiga uretra"
+]
+},
+{
+"t": "choice",
+"q": "¿Qué bolsa elástica guarda la orina hasta que vas al baño?",
+"opts": [
+"los riñones",
+"los uréteres",
+"la vejiga",
+"la uretra"
+],
+"a": 2,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿Qué dos tubos bajan la orina desde los riñones?",
+"opts": [
+"los riñones",
+"los uréteres",
+"la vejiga",
+"la uretra"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿Por dónde sale la orina del cuerpo?",
+"opts": [
+"los riñones",
+"los uréteres",
+"la vejiga",
+"la uretra"
+],
+"a": 3,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Tu pis es muy oscuro. ¿Qué te hace falta?",
+"opts": [
+"beber más agua",
+"comer más dulces",
+"dormir menos"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué es sobre todo el sudor?",
+"opts": [
+"agua con un poco de sal",
+"aceite",
+"sangre"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Para qué sirve sudar cuando hace calor?",
+"opts": [
+"para refrescarte al evaporarse",
+"para calentarte",
+"para crecer"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Tenemos millones de glándulas sudoríparas.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "match",
+"q": "Une cada aparato con su trabajo:",
+"pairs": [
+[
+"el digestivo",
+"saca los nutrientes de la comida"
+],
+[
+"el respiratorio",
+"trae el oxígeno"
+],
+[
+"el circulatorio",
+"lo lleva todo a cada célula"
+],
+[
+"el excretor",
+"saca los desechos fuera"
+]
+]
+},
+{
+"t": "choice",
+"q": "¿Qué aparato tiene los alveolos?",
+"opts": [
+"el digestivo",
+"el respiratorio",
+"el circulatorio",
+"el excretor"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿Qué aparato tiene las vellosidades?",
+"opts": [
+"el digestivo",
+"el respiratorio",
+"el circulatorio",
+"el excretor"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿Qué aparato tiene las válvulas y los capilares?",
+"opts": [
+"el digestivo",
+"el respiratorio",
+"el circulatorio",
+"el excretor"
+],
+"a": 2,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿Qué aparato tiene la vejiga?",
+"opts": [
+"el digestivo",
+"el respiratorio",
+"el circulatorio",
+"el excretor"
+],
+"a": 3,
+"keep": true
+},
+{
+"t": "type",
+"q": "¿Cómo se llaman, juntos, los cuatro aparatos que alimentan a las células?",
+"a": [
+"función de nutrición",
+"la función de nutrición"
+]
+},
+{
+"t": "choice",
+"q": "¿Con qué construyó Willem Kolff el primer riñón artificial?",
+"opts": [
+"tripa de salchicha, latas y piezas de una lavadora",
+"oro y diamantes",
+"un ordenador"
+],
+"a": 0
+},
+{
+"t": "num",
+"q": "¿En qué año lo construyó?",
+"a": [
+1943
+]
+},
+{
+"t": "choice",
+"q": "¿Cómo se llaman hoy las máquinas que limpian la sangre cuando los riñones no funcionan?",
+"opts": [
+"de diálisis",
+"de rayos X",
+"de vapor"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Cuando tengas ganas de hacer pis, es mejor aguantarte mucho rato.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "Ve al baño cuando lo necesites."
+},
+{
+"t": "choice",
+"q": "Escucha y di qué es:",
+"opts": [
+"los riñones",
+"los uréteres",
+"la vejiga",
+"la uretra"
+],
+"a": 0,
+"au": "au/9518d73c7b67a767.mp3"
+}
+],
+"pagesLabel": "Tema 3",
+"film": {
+"src": "films/ch34-el-aparato-excretor-v1.mp4",
+"dur": 176.6
+},
+"min": 12,
+"pay": 0.1,
+"subjectShort": "Medio"
 }
 ]);
