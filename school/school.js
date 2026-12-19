@@ -120,7 +120,7 @@ function openSchoolPack(id) {
   schoolCur = { subject: p.subject, pack: p, i: 0, done: false };
   const st = schoolPackState(p);
   const dir = `school/${p.subject}/`;
-  const film = p.film ? `<div class="sch-film"><video id="sch-vid" src="${dir}${p.film.src}" controls playsinline preload="metadata"></video>
+  const film = p.film ? `<div class="sch-film"><video id="sch-vid" src="${MEDIA_BASE}${dir}${p.film.src}" controls playsinline preload="metadata"></video>
       <div class="sch-film-hint" id="sch-film-hint">${st.watched ? 'Ya lo has visto: puedes verlo otra vez o empezar.' : 'Mira el vídeo hasta el final y se abren los ejercicios.'}</div></div>` : '';
   const canStart = !p.film || st.watched;
   schoolShow(`<div class="sch-top"><button class="btn-quiz-back" onclick="openSchoolSubject('${p.subject}')">←</button>
