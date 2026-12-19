@@ -1377,5 +1377,280 @@ schoolRegister({"id": "cm", "name": "Conocimiento del medio", "emoji": "🌍", "
 "min": 9,
 "pay": 0.07,
 "subjectShort": "Medio"
+},
+{
+"id": "cm-u1-l6",
+"unit": 1,
+"label": "Lección 6",
+"title": "Clasifica las enfermedades · repaso",
+"pages": "",
+"icon": "🗂️",
+"intro": "Repasa todo el tema clasificando enfermedades:\n\n- **Infecciosas** → las causa un microbio (bacteria, virus, hongo o parásito) y se contagian.\n- **No infecciosas** → herencia, alergias, hábitos, ambiente o lesiones; no se contagian.\n\n**Truco del día:** pregúntate siempre *¿lo causa un microbio?* Si la respuesta es sí, es **infecciosa** 🦠.",
+"sections": [
+{
+"title": "¿Infecciosa o no infecciosa?",
+"icon": "🦠",
+"from": 0,
+"n": 10
+},
+{
+"title": "¿Qué microbio la causa?",
+"icon": "🔬",
+"from": 10,
+"n": 3
+},
+{
+"title": "Repaso del tema",
+"icon": "🧠",
+"from": 13,
+"n": 9
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "La varicela",
+"opts": [
+"infecciosa",
+"no infecciosa"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "La diabetes",
+"opts": [
+"infecciosa",
+"no infecciosa"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "El resfriado",
+"opts": [
+"infecciosa",
+"no infecciosa"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Una quemadura",
+"opts": [
+"infecciosa",
+"no infecciosa"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "El pie de atleta",
+"opts": [
+"infecciosa",
+"no infecciosa"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "El daltonismo",
+"opts": [
+"infecciosa",
+"no infecciosa"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "La gripe",
+"opts": [
+"infecciosa",
+"no infecciosa"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "La alergia a los ácaros",
+"opts": [
+"infecciosa",
+"no infecciosa"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "La malaria",
+"opts": [
+"infecciosa",
+"no infecciosa"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Un esguince de tobillo",
+"opts": [
+"infecciosa",
+"no infecciosa"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "match",
+"q": "Une cada enfermedad con el microbio que la causa:",
+"pairs": [
+[
+"gripe",
+"virus"
+],
+[
+"pie de atleta",
+"hongo"
+],
+[
+"salmonelosis",
+"bacteria"
+],
+[
+"piojos",
+"parásito"
+]
+]
+},
+{
+"t": "choice",
+"q": "El sarampión",
+"opts": [
+"bacteria",
+"virus",
+"hongo",
+"parásito"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Las anginas bacterianas",
+"opts": [
+"bacteria",
+"virus",
+"hongo",
+"parásito"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "order",
+"q": "Ordena: el médico…",
+"words": [
+"explora los síntomas",
+"hace el diagnóstico",
+"indica el tratamiento"
+],
+"a": [
+"explora los síntomas hace el diagnóstico indica el tratamiento"
+]
+},
+{
+"t": "choice",
+"q": "Los antibióticos sirven contra…",
+"opts": [
+"bacterias",
+"virus",
+"alergias"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿Cuál **no** es una barrera del cuerpo?",
+"opts": [
+"los antibióticos",
+"la piel",
+"las lágrimas",
+"los mocos"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Las vacunas enseñan a las defensas a reconocer un microbio.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Una fractura se puede contagiar si das la mano.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "type",
+"q": "Completa: las enfermedades que se contagian se llaman ___.",
+"a": [
+"infecciosas",
+"enfermedades infecciosas"
+]
+},
+{
+"t": "type",
+"q": "Completa: la temperatura a partir de la cual tienes fiebre es de ___ grados.",
+"a": [
+"38",
+"treinta y ocho"
+]
+},
+{
+"t": "choice",
+"q": "Escucha y clasifica la enfermedad:",
+"opts": [
+"infecciosa",
+"no infecciosa"
+],
+"a": 0,
+"au": "au/319846d6eaf465d0.mp3"
+},
+{
+"t": "choice",
+"q": "Escucha y clasifica la enfermedad:",
+"opts": [
+"infecciosa",
+"no infecciosa"
+],
+"a": 1,
+"au": "au/90cea3b85bb2ce86.mp3"
+}
+],
+"pagesLabel": "Tema 1",
+"film": {
+"src": "films/ch16-clasifica-las-enfermedades-v1.mp4",
+"dur": 122.6
+},
+"min": 10,
+"pay": 0.08,
+"subjectShort": "Medio"
 }
 ]);
