@@ -2023,6 +2023,12 @@ const QI_BANK = [
     answer: 'No - to the magnetic north pole, which is somewhere else and keeps moving!', answerEs: '¡No, al polo norte magnético, que está en otro sitio y no para de moverse!',
     fact: 'Earth works like a giant magnet, because liquid iron swirls deep inside it. A compass needle is a tiny magnet that lines up with Earth\'s magnetism, so it points to the magnetic north pole. That spot is about 500 km from the real North Pole, and it wanders: since 1831 it has moved from northern Canada towards Siberia.',
     factEs: 'La Tierra funciona como un imán gigante, porque en su interior se arremolina hierro líquido. La aguja de una brújula es un imán diminuto que se alinea con el magnetismo de la Tierra, así que señala el polo norte magnético. Ese punto está a unos 500 km del Polo Norte de verdad, y se va moviendo: desde 1831 ha pasado del norte de Canadá hacia Siberia.' },
+  { id: 'bl3', set: 'BL', emoji: '🏰', topic: 'Sandcastle water',
+    q: 'Does wetter sand make a better sandcastle?', qes: '¿La arena más mojada hace un castillo mejor?',
+    trap: 'Yes - the wetter the better', trapEs: 'Sí, cuanto más mojada, mejor',
+    answer: 'No - the strongest needs just a little water: about 1 bucket for every 100 of sand!', answerEs: '¡No, el más fuerte necesita solo un poco de agua: más o menos 1 cubo por cada 100 de arena!',
+    fact: 'A little water makes tiny water bridges between the grains of sand, and their stretchy surface pulls the grains together. Too much water fills all the gaps, the bridges vanish and the sand turns runny. Scientists in Amsterdam found the strongest sand towers have only about 1% water.',
+    factEs: 'Un poco de agua forma puentecitos de agua entre los granos de arena, y su superficie elástica junta los granos. Si hay demasiada agua, llena todos los huecos, los puentes desaparecen y la arena se vuelve líquida. Unos científicos de Ámsterdam descubrieron que las torres de arena más fuertes tienen solo un 1 % de agua.' },
 ];
 const QI_FILMS = {   // id -> film file in qi/films/, filled in as the films are rendered
   a1: 'a1-octopus-legs.mp4',
@@ -2351,4 +2357,5 @@ const QI_FILMS = {   // id -> film file in qi/films/, filled in as the films are
   bk5: 'bk5-shaken-cans.mp4',
   bl1: 'bl1-slippery-ice.mp4',
   bl2: 'bl2-compass-north.mp4',
+  bl3: 'bl3-sandcastle-water.mp4',
 };
