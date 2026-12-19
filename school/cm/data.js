@@ -1942,5 +1942,230 @@ schoolRegister({"id": "cm", "name": "Conocimiento del medio", "emoji": "🌍", "
 "min": 11,
 "pay": 0.09,
 "subjectShort": "Medio"
+},
+{
+"id": "cm-u2-l2",
+"unit": 2,
+"label": "Lección 2",
+"title": "El plato saludable",
+"pages": "",
+"icon": "🍽️",
+"intro": "**¿Cómo se llena un plato sano?**\n\n- **La mitad**: verdura y fruta 🥦🍎.\n- **Un cuarto**: cereales (mejor integrales) 🍞 · **un cuarto**: proteínas 🐟🥚.\n- Para beber, **agua** 💧; para aliñar, aceite de oliva.\n\n**Truco del día:** en la **pirámide**, lo de abajo es para **cada día** y lo de la punta, **de vez en cuando** 🍩.",
+"sections": [
+{
+"title": "El plato",
+"icon": "🍽️",
+"from": 0,
+"n": 5
+},
+{
+"title": "La pirámide",
+"icon": "🔺",
+"from": 5,
+"n": 4
+},
+{
+"title": "Cinco comidas",
+"icon": "🕐",
+"from": 9,
+"n": 3
+},
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 12,
+"n": 5
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "¿Qué debería ocupar la mitad del plato?",
+"opts": [
+"verdura y fruta",
+"carne",
+"pasta",
+"dulces"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Un cuarto del plato es para los cereales. ¿Y el otro cuarto?",
+"opts": [
+"proteínas: pescado, huevo, carne o legumbres",
+"más pan",
+"zumo"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Cuál es la mejor bebida para acompañar la comida?",
+"opts": [
+"agua",
+"refresco",
+"batido de chocolate"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Cuantos más colores de verdura y fruta, más vitaminas distintas.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "match",
+"q": "Coloca cada alimento en su parte del plato:",
+"pairs": [
+[
+"brócoli",
+"verdura y fruta"
+],
+[
+"arroz integral",
+"cereales"
+],
+[
+"huevo",
+"proteínas"
+]
+]
+},
+{
+"t": "choice",
+"q": "En la **base** de la pirámide está lo que tomamos…",
+"opts": [
+"cada día",
+"una vez al mes",
+"nunca"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué está en la **punta** de la pirámide?",
+"opts": [
+"dulces, bollería y refrescos",
+"fruta y verdura",
+"agua"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Cuál de estos alimentos es solo para **de vez en cuando**?",
+"opts": [
+"las chucherías",
+"las manzanas",
+"las lentejas"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Si algo está en la punta de la pirámide, está prohibido comerlo.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "No está prohibido: es para **de vez en cuando**, en poca cantidad."
+},
+{
+"t": "order",
+"q": "Ordena las comidas del día:",
+"words": [
+"desayuno",
+"media mañana",
+"comida",
+"merienda",
+"cena"
+],
+"a": [
+"desayuno media mañana comida merienda cena"
+]
+},
+{
+"t": "num",
+"q": "¿En cuántos momentos conviene repartir la comida del día?",
+"a": [
+5
+]
+},
+{
+"t": "choice",
+"q": "¿Por qué es importante desayunar?",
+"opts": [
+"Después de toda la noche sin comer, da energía para el cole.",
+"Porque así no hace falta comer más en todo el día.",
+"Porque el desayuno no tiene nutrientes."
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué dieta, con aceite de oliva, verduras, legumbres, pescado y fruta, es una de las más sanas del mundo?",
+"opts": [
+"la dieta mediterránea",
+"la dieta de comida rápida",
+"la dieta de chucherías"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Quién nombró la dieta mediterránea Patrimonio de la Humanidad?",
+"opts": [
+"la UNESCO",
+"un cocinero famoso",
+"el colegio"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Cuántos terrones de azúcar lleva, más o menos, una lata de refresco de cola?",
+"opts": [
+"8 o 9",
+"1",
+"30"
+],
+"a": 0
+},
+{
+"t": "type",
+"q": "Completa: una lata de refresco de cola lleva unos ___ gramos de azúcar.",
+"a": [
+"35",
+"treinta y cinco"
+]
+},
+{
+"t": "choice",
+"q": "Escucha y di si el plato es saludable:",
+"opts": [
+"sí, es saludable",
+"no, le falta algo"
+],
+"a": 1,
+"au": "au/f7926729f74570f5.mp3"
+}
+],
+"pagesLabel": "Tema 2",
+"film": {
+"src": "films/ch22-el-plato-saludable-v1.mp4",
+"dur": 113.9
+},
+"min": 9,
+"pay": 0.07,
+"subjectShort": "Medio"
 }
 ]);
