@@ -2010,6 +2010,13 @@ const QI_BANK = [
     answer: 'No! Tapping doesn\'t help. Only waiting does.', answerEs: '¡No! Los golpecitos no sirven. Solo sirve esperar.',
     fact: 'The fizz is carbon dioxide gas, squeezed into the drink so hard that it dissolves and hides in the liquid. Shaking mixes the gas at the top of the can into the drink as thousands of tiny bubbles. Open it straight away and the hidden gas rushes into all those little bubbles, they swell up and push the drink out. In 2018 scientists in Denmark shook about a thousand cans and tapped some of them: the tapped ones sprayed just as much. Waiting a few minutes lets the tiny bubbles float back up to the top.',
     factEs: 'Las burbujas son dióxido de carbono, un gas que se mete en la bebida con tanta fuerza que se disuelve y se esconde en el líquido. Al agitar la lata, el gas de arriba se mezcla con la bebida en miles de burbujitas. Si la abres enseguida, el gas escondido entra de golpe en todas esas burbujitas, que se hinchan y empujan la bebida hacia fuera. En 2018, unos científicos de Dinamarca agitaron unas mil latas y dieron golpecitos a algunas: salpicaron igual. Esperar unos minutos deja que las burbujitas suban otra vez arriba.' },
+  // Set BL (pipeline, one question at a time)
+  { id: 'bl1', set: 'BL', emoji: '⛸️', topic: 'Slippery ice',
+    q: 'Why is ice slippery?', qes: '¿Por qué resbala el hielo?',
+    trap: 'Your weight melts it into water', trapEs: 'Tu peso lo derrite y forma agua',
+    answer: 'Its surface is never fully solid: the top molecules are loose and wobbly!', answerEs: '¡Su superficie nunca es del todo sólida: las moléculas de arriba están sueltas y se tambalean!',
+    fact: 'The water molecules on the very top of ice have nothing above them to hold on to, so they wobble and roll about like tiny marbles. Your weight hardly changes the ice: it lowers its melting point by about one degree at most, yet ice stays slippery far below zero. Ice is slipperiest at about minus 7 °C.',
+    factEs: 'Las moléculas de agua de la parte de arriba del hielo no tienen nada encima a lo que agarrarse, así que se tambalean y ruedan como canicas diminutas. Tu peso casi no cambia el hielo: baja su punto de fusión como mucho un grado, y aun así el hielo resbala muy por debajo de cero. El hielo resbala más a unos 7 °C bajo cero.' },
 ];
 const QI_FILMS = {   // id -> film file in qi/films/, filled in as the films are rendered
   a1: 'a1-octopus-legs.mp4',
@@ -2336,4 +2343,5 @@ const QI_FILMS = {   // id -> film file in qi/films/, filled in as the films are
   bk3: 'bk3-microwave-ovens.mp4',
   bk4: 'bk4-boomerangs.mp4',
   bk5: 'bk5-shaken-cans.mp4',
+  bl1: 'bl1-slippery-ice.mp4',
 };
