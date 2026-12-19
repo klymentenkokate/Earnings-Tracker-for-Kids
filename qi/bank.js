@@ -2041,6 +2041,13 @@ const QI_BANK = [
     answer: 'Usually two - the Moon stretches the oceans into two bulges!', answerEs: '¡Normalmente dos: la Luna estira los océanos en dos abultamientos!',
     fact: 'The Moon pulls hardest on the side of the Earth closest to it and weakest on the far side. That stretches the oceans into two bulges, one facing the Moon and one on the opposite side. As the Earth spins, most beaches pass through both, so they get two high tides, about 12 hours and 25 minutes apart.',
     factEs: 'La Luna tira con más fuerza del lado de la Tierra que tiene más cerca y con menos fuerza del lado contrario. Eso estira los océanos en dos abultamientos, uno mirando a la Luna y otro en el lado opuesto. Al girar la Tierra, casi todas las playas pasan por los dos, así que tienen dos mareas altas, separadas unas 12 horas y 25 minutos.' },
+  // Set BM (pipeline, one question at a time)
+  { id: 'bm1', set: 'BM', emoji: '🕯️', topic: 'Candle flames',
+    q: 'What actually burns in a candle?', qes: '¿Qué es lo que arde de verdad en una vela?',
+    trap: 'The wick', trapEs: 'La mecha',
+    answer: 'The wax - once it has turned into a gas!', answerEs: '¡La cera, cuando se ha convertido en gas!',
+    fact: 'The flame melts the wax, the wick soaks the liquid wax up like a paper towel, and near the flame it turns into a gas. It is that wax gas that burns. Blow a candle out and the white smoke is wax gas cooling down: a grown-up can light that smoke and the flame races down to relight the wick.',
+    factEs: 'La llama derrite la cera, la mecha absorbe la cera líquida como un papel de cocina, y cerca de la llama se convierte en gas. Lo que arde es ese gas de cera. Si apagas una vela, el humo blanco es gas de cera enfriándose: un adulto puede encender ese humo y la llama baja corriendo hasta volver a encender la mecha.' },
 ];
 const QI_FILMS = {   // id -> film file in qi/films/, filled in as the films are rendered
   a1: 'a1-octopus-legs.mp4',
@@ -2372,4 +2379,5 @@ const QI_FILMS = {   // id -> film file in qi/films/, filled in as the films are
   bl3: 'bl3-sandcastle-water.mp4',
   bl4: 'bl4-bike-balance.mp4',
   bl5: 'bl5-two-tides.mp4',
+  bm1: 'bm1-candle-flames.mp4',
 };
