@@ -1137,5 +1137,245 @@ schoolRegister({"id": "cm", "name": "Conocimiento del medio", "emoji": "🌍", "
 "min": 9,
 "pay": 0.07,
 "subjectShort": "Medio"
+},
+{
+"id": "cm-u1-l5",
+"unit": 1,
+"label": "Lección 5",
+"title": "Nuestras mejores defensas",
+"pages": "",
+"icon": "🛡️",
+"intro": "El cuerpo tiene **barreras** y un **ejército** para defenderse:\n\n- **Barreras**: la piel, los mocos y pelillos de la nariz, las lágrimas, la saliva y el ácido del estómago.\n- **Sistema inmunitario**: los **glóbulos blancos** se comen a los microbios y fabrican **anticuerpos**.\n- **Vacunas**: enseñan a tus defensas a reconocer un microbio antes de que te ataque.\n\n**Truco del día:** *vacuna* viene de *vaca* 🐄: la primera vacuna se hizo con la viruela de las vacas.",
+"sections": [
+{
+"title": "Las barreras",
+"icon": "🧱",
+"from": 0,
+"n": 4
+},
+{
+"title": "El ejército de defensas",
+"icon": "⚔️",
+"from": 4,
+"n": 5
+},
+{
+"title": "Las vacunas",
+"icon": "💉",
+"from": 9,
+"n": 6
+},
+{
+"title": "Cuídate",
+"icon": "💪",
+"from": 15,
+"n": 2
+}
+],
+"items": [
+{
+"t": "match",
+"q": "Une cada barrera con lo que hace:",
+"pairs": [
+[
+"la piel",
+"un muro que cubre todo el cuerpo"
+],
+[
+"los mocos",
+"atrapan microbios en la nariz"
+],
+[
+"las lágrimas",
+"limpian los ojos"
+],
+[
+"el ácido del estómago",
+"destruye microbios de la comida"
+]
+]
+},
+{
+"t": "choice",
+"q": "¿Cuál es la barrera más grande del cuerpo?",
+"opts": [
+"la piel",
+"la saliva",
+"las uñas"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Los mocos son asquerosos pero útiles: atrapan polvo y microbios.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Por eso es importante limpiar y tapar una herida:",
+"opts": [
+"la piel rota deja entrar microbios.",
+"la sangre se contagia.",
+"así crece más deprisa el pelo."
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Los **glóbulos blancos** están en…",
+"opts": [
+"la sangre",
+"los huesos de las orejas",
+"el pelo"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué hacen los glóbulos blancos?",
+"opts": [
+"Atrapan y destruyen microbios.",
+"Llevan oxígeno.",
+"Hacen que crezcas."
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Los **anticuerpos** son…",
+"opts": [
+"sustancias que fabrican las defensas para marcar y frenar a un microbio.",
+"microbios malos.",
+"un tipo de vacuna."
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Después de pasar el sarampión, normalmente no vuelves a cogerlo: tus defensas lo recuerdan.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "type",
+"q": "¿Cómo se llaman las células de la sangre que nos defienden de los microbios?",
+"a": [
+"glóbulos blancos",
+"los glóbulos blancos",
+"globulos blancos",
+"leucocitos"
+]
+},
+{
+"t": "choice",
+"q": "Una vacuna…",
+"opts": [
+"enseña a tus defensas a reconocer un microbio sin que te pongas enfermo.",
+"es un antibiótico.",
+"cura un hueso roto."
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Quién hizo la primera vacuna, en 1796?",
+"opts": [
+"Edward Jenner",
+"John Snow",
+"Leeuwenhoek"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "La primera vacuna protegía contra…",
+"opts": [
+"la viruela",
+"el resfriado",
+"la caries"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "La palabra **vacuna** viene de…",
+"opts": [
+"vaca",
+"vacaciones",
+"vacío"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Cuál es la única enfermedad humana que ha desaparecido del mundo gracias a las vacunas?",
+"opts": [
+"la viruela",
+"la gripe",
+"la varicela"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "En 1803 un barco español llevó la vacuna de la viruela a América dentro de niños, pasándola de uno a otro durante el viaje.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true,
+"why": "Fue la **Real Expedición Filantrópica de la Vacuna** (expedición Balmis)."
+},
+{
+"t": "match",
+"q": "Une cada consejo con su motivo:",
+"pairs": [
+[
+"dormir bien",
+"las defensas se recuperan"
+],
+[
+"comer variado",
+"el cuerpo recibe lo que necesita"
+],
+[
+"lavarse las manos",
+"eliminas microbios"
+],
+[
+"vacunarse",
+"tus defensas aprenden"
+]
+]
+},
+{
+"t": "choice",
+"q": "Escucha. ¿Es buena idea?",
+"opts": [
+"Sí, es un buen hábito.",
+"No, no lo es."
+],
+"a": 1,
+"au": "au/ffd7d7da162a89d0.mp3"
+}
+],
+"pagesLabel": "Tema 1",
+"film": {
+"src": "films/ch15-nuestras-mejores-defensas-v1.mp4",
+"dur": 169.0
+},
+"min": 9,
+"pay": 0.07,
+"subjectShort": "Medio"
 }
 ]);
