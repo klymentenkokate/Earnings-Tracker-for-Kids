@@ -2035,6 +2035,12 @@ const QI_BANK = [
     answer: 'No - mainly because it steers itself back under its own weight!', answerEs: '¡No, sobre todo porque se dirige sola para volver a ponerse debajo de su peso!',
     fact: 'When a moving bike starts to tip, its front wheel turns towards the fall, which brings the wheels back under the bike. In 2011 scientists built a bike with extra wheels spinning backwards to cancel the spinning-top effect, and it still balanced itself. Riders help too, with tiny steering wiggles all the time.',
     factEs: 'Cuando una bici en marcha empieza a inclinarse, la rueda de delante gira hacia el lado de la caída, y eso vuelve a poner las ruedas debajo de la bici. En 2011 unos científicos construyeron una bici con ruedas extra que giraban al revés para anular el efecto peonza, y aun así se equilibraba sola. Los ciclistas también ayudan, con pequeños giros del manillar todo el rato.' },
+  { id: 'bl5', set: 'BL', emoji: '🌊', topic: 'Two tides',
+    q: 'How many high tides are there each day?', qes: '¿Cuántas mareas altas hay cada día?',
+    trap: 'One - when the Moon is overhead', trapEs: 'Una, cuando la Luna está encima',
+    answer: 'Usually two - the Moon stretches the oceans into two bulges!', answerEs: '¡Normalmente dos: la Luna estira los océanos en dos abultamientos!',
+    fact: 'The Moon pulls hardest on the side of the Earth closest to it and weakest on the far side. That stretches the oceans into two bulges, one facing the Moon and one on the opposite side. As the Earth spins, most beaches pass through both, so they get two high tides, about 12 hours and 25 minutes apart.',
+    factEs: 'La Luna tira con más fuerza del lado de la Tierra que tiene más cerca y con menos fuerza del lado contrario. Eso estira los océanos en dos abultamientos, uno mirando a la Luna y otro en el lado opuesto. Al girar la Tierra, casi todas las playas pasan por los dos, así que tienen dos mareas altas, separadas unas 12 horas y 25 minutos.' },
 ];
 const QI_FILMS = {   // id -> film file in qi/films/, filled in as the films are rendered
   a1: 'a1-octopus-legs.mp4',
@@ -2365,4 +2371,5 @@ const QI_FILMS = {   // id -> film file in qi/films/, filled in as the films are
   bl2: 'bl2-compass-north.mp4',
   bl3: 'bl3-sandcastle-water.mp4',
   bl4: 'bl4-bike-balance.mp4',
+  bl5: 'bl5-two-tides.mp4',
 };
