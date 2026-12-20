@@ -474,6 +474,8 @@ function triMag(n, hl) {   // loop 'triangulo': numbers n = [a, b, c, x, y, z] (
 // loop #27 (20 Dec 2026) · Nivel 3 · Mates T5 p30 (Pau 13 + 12 = 25, Marc 17 + 17 = 34: comparar puntuaciones) + T3 L6 operaciones combinadas + twist: cambiar un fallo por un acierto suma 7, no 5
 // --- loop helpers: cifras2 ---
 // loop #28 (20 Dec 2026) · Nivel 4 · Mates T3 L7 Potencias (2⁵, 10³, bases y exponentes) + T3 L3 multiplicar por 1000 + twist: 2¹⁰ = 1024 ≈ 1000, así que 2³⁰ ≈ 1000 × 1000 × 1000 (un poco más)
+// --- loop helpers: millon ---
+// loop #29 (20 Dec 2026) · Nivel 1 · Mates T1 L1 números de hasta siete cifras (el millón) + T3 L3 multiplicación por decenas, centenas y millares + twist: dos pasos; contar los ceros sin perderse
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3570,6 +3572,31 @@ window.OL_BANK = [
     { say: 'Mil veinticuatro es casi mil. Y mil por mil por mil es mil millones: un uno y nueve ceros. Diez cifras.', show: [{ t: 'eq', k: 'a', x: '2³⁰ = 2¹⁰ × 2¹⁰ × 2¹⁰ = **1024 × 1024 × 1024**' }, { t: 'eq', k: 'b', x: '1000 × 1000 × 1000 = **1 000 000 000** (10 cifras)' }] },
     { say: 'Como mil veinticuatro es un poquito más que mil, el resultado es un poco más que mil millones, pero es menos que dos mil por dos mil por dos mil, que son ocho mil millones. Sigue teniendo diez cifras. De verdad es mil setenta y tres millones setecientos cuarenta y un mil ochocientos veinticuatro. Diez cifras.', show: [{ t: 'eq', k: 'c', x: '2³⁰ = **1 073 741 824**' }, { t: 'ans', x: '10 cifras' }] },
     { clear: true, say: 'La idea clave: agrupa de diez en diez. Dos elevado a diez es casi mil, así que cada grupo añade unos tres ceros.', show: [{ t: 'ans', x: '10 cifras' }, { t: 'idea', x: '**Agrupar de diez en diez**: 2¹⁰ = 1024 es casi 1000. Así que cada grupo de diez doses añade unos **tres ceros**.' }] },
+  ] },
+
+{ id: 'millon', level: 1, emoji: '💶', title: 'El millón en fajos', cat: 'Cuenta los ceros',
+  q: 'Un banco guarda **1 000 000 €** (un millón) en **billetes de 50 €**.\n\nLos billetes están atados en **fajos** (montones atados) de **100 billetes** cada uno.\n\n¿Cuántos **fajos** hay?',
+  qSay: 'Un banco guarda un millón de euros en billetes de cincuenta euros. Los billetes están atados en fajos de cien billetes cada uno. ¿Cuántos fajos hay?',
+  ask: '¿Cuántos fajos?', ph: 'Un número', ans: { num: 200, also: [20000, 5000, 50, 100, 1000000, 2, 10000] },
+  traps: [{ v: 20000, m: '20 000 son los **billetes**, ¡bien! Ahora átalos en fajos de 100.' },
+    { v: 2000, m: 'Cuenta bien los ceros: 5000 × 2000 ya pasa de un millón. Comprueba.' },
+    { v: 20, m: 'Te faltan ceros. ¿Cuánto dinero hay en **un** fajo? 100 billetes de 50 €…' },
+    { v: 5000, m: '5000 € hay en **un** fajo, ¡bien! ¿Cuántos fajos de 5000 € hacen un millón?' },
+    { v: 10000, m: 'Eso saldría si cada fajo valiera solo 100 €. Pero cada fajo tiene 100 billetes de **50 €**.' },
+    { v: 2, m: 'Te faltan muchos ceros. 2 fajos serían muy poco dinero: ¿cuánto vale un fajo?' }
+    ,{ v: 2000000, m: 'Agrupar hace **menos** fajos que billetes, no más. ¿Multiplicas o divides?' }],
+  why: '¿Y si los billetes fueran de **10 €**?',
+  hints: ['Primero: ¿cuánto dinero hay en **un** fajo?',
+    'Un fajo = 100 billetes de 50 € = **5000 €**.',
+    '¿Cuántas veces cabe 5000 en 1 000 000? Piensa: 5000 × 2 = 10 000, y 10 000 × 100 = 1 000 000.',
+    '5000 × 200 = 1 000 000.'],
+  answer: '200 fajos', idea: '**Cuenta los ceros**: con números grandes, agrupa primero (un fajo = 5000 €) y luego mira cuántas veces cabe, contando los ceros con cuidado.',
+  steps: ['Un fajo = 100 × 50 € = **5000 €**.', '1 000 000 : 5000 = **200** fajos.', 'Otra forma: 1 000 000 : 50 = 20 000 billetes, y 20 000 : 100 = **200** fajos.', 'Prueba: 200 × 5000 = 1 000 000 ✓.'],
+  film: [
+    { clear: true, say: 'Primero vemos cuánto dinero hay en un fajo: cien billetes de cincuenta euros, cinco mil euros.', show: [{ t: 'eq', k: 'a', x: '1 fajo = 100 × 50 € = **5000 €**' }] },
+    { say: '¿Cuántos fajos de cinco mil hacen un millón? Cinco mil por dos, diez mil. Y diez mil por cien, un millón. Dos por cien, doscientos fajos.', show: [{ t: 'eq', k: 'a', x: '1 fajo = 100 × 50 € = **5000 €**' }, { t: 'row', k: 'r', items: ['5000', '× 2', '10 000', '× 100', '!1 000 000'] }, { t: 'eq', k: 'b', x: '2 × 100 = **200** fajos' }] },
+    { say: 'Otra forma: un millón entre cincuenta son veinte mil billetes. Y veinte mil entre cien, doscientos fajos. Sale lo mismo.', show: [{ t: 'eq', k: 'c', x: '1 000 000 : 50 = 20 000 billetes → 20 000 : 100 = **200**' }, { t: 'ans', x: '200 fajos' }] },
+    { clear: true, say: 'La idea clave: con números grandes, agrupa primero y cuenta los ceros con cuidado.', show: [{ t: 'ans', x: '200 fajos' }, { t: 'idea', x: '**Cuenta los ceros**: con números grandes, agrupa primero (un fajo = 5000 €) y luego mira cuántas veces cabe, contando los ceros con cuidado.' }] },
   ] },
 ];
 })();
