@@ -419,6 +419,8 @@ function peri(stage) {   // batch 9 'perimetro': 3 equal squares in a row; 1 = n
 // loop #3 (20 Dec 2026) · Nivel 3 · Mates T3 L7 "Potencias" (cuadrados y cubos: 6³, 8³, 10³, bases de 49, 64, 121…) + twist: a la vez cuadrado y cubo
 // --- loop helpers: resto4 ---
 // loop #4 (20 Dec 2026) · Nivel 4 · Mates T4 L2 "División con divisor de dos cifras (II)" (tabla D/d/c/r; D = d × c + r; el resto es menor que el divisor) + twist: contar todos los divisores posibles
+// --- loop helpers: abaco3 ---
+// loop #5 (20 Dec 2026) · Nivel 1 · Mates T1 L2 "Los números de hasta siete cifras (I)" (ábacos, valor de posición) + twist: contar todos los números con 3 cuentas, sin dejarse ninguno
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -2834,6 +2836,33 @@ window.OL_BANK = [
     { say: 'Pero cuidado: en una división, el resto siempre es más pequeño que el divisor. Con cuatro amigos o menos, si sobran cuatro caramelos, Marta podría dar uno más a cada uno. Así que tachamos uno, dos, tres y cuatro.', show: [{ t: 'row', k: 'r', sm: true, items: ['1 ✗', '2 ✗', '3 ✗', '4 ✗', '!6', '!8', '!12', '!16', '!24', '!32', '!48', '!96'] }, { t: 'eq', k: 'e', x: 'resto < divisor → más de **4** amigos' }] },
     { say: 'Quedan ocho posibilidades. Por ejemplo, con dieciséis amigos: dieciséis por seis, noventa y seis, más cuatro, cien.', show: [{ t: 'eq', k: 'e', x: '100 = 16 × 6 + **4** ✓' }, { t: 'ans', x: '8 posibilidades' }] },
     { clear: true, say: 'La idea clave: quita lo que sobra. Lo que queda se reparte exacto, y el divisor tiene que ser mayor que el resto.', show: [{ t: 'ans', x: '8 posibilidades' }, { t: 'idea', x: '**Quita lo que sobra**: D − r se reparte exacto, así que el divisor divide a D − r… y además tiene que ser **mayor que el resto**.' }] },
+  ] },
+
+{ id: 'abaco3', level: 1, emoji: '🧮', title: 'Tres cuentas en el ábaco', cat: 'Contar con orden',
+  q: 'Tienes un ábaco con **tres varillas**: centenas (**C**), decenas (**D**) y unidades (**U**). Y solo tienes **3 cuentas**.\n\nPor ejemplo, con 2 cuentas en la C y 1 en la U (la D queda vacía) formas el **201**. Una varilla vacía vale **0**: con 1 cuenta en la D y 2 en la U formas el **12**. Si usas **siempre las 3 cuentas**, ¿cuántos números **distintos** puedes formar?',
+  qSay: 'Tienes un ábaco con tres varillas: centenas, decenas y unidades. Y solo tienes tres cuentas. Por ejemplo, con dos cuentas en las centenas y una en las unidades, con las decenas vacías, formas el doscientos uno. Una varilla vacía vale cero: con una cuenta en las decenas y dos en las unidades formas el doce. Si usas siempre las tres cuentas, ¿cuántos números distintos puedes formar?',
+  ask: '¿Cuántos números?', ph: 'Un número', ans: { num: 10, also: [3, 201, 12] },
+  traps: [{ v: 9, m: '¡Casi! Ordénalos por las cuentas que hay en la C: 3, 2, 1 y 0. ¿Te falta alguno?' },
+    { v: 3, m: 'Hay más que poner las 3 cuentas en una sola varilla. ¿Y repartirlas, como en el 201?' },
+    { v: 6, m: 'Te faltan los números en los que la **C queda vacía**, como el 12. También cuentan.' },
+    { v: 4, m: 'Eso son los casos de la C (3, 2, 1 o 0 cuentas). En cada caso hay que **repartir** las demás cuentas.' },
+    { v: 7, m: 'Te faltan algunos. ¿Has contado los que tienen las 3 cuentas **juntas** en una varilla: 300, 30 y 3?' },
+    { v: 27, m: 'No hace falta que cada varilla tenga de 0 a 3 cuentas a la vez: entre todas tienen que sumar **3** exactas.' },
+    { v: 8, m: 'Te faltan algunos. ¿Has contado el 3 (las 3 cuentas en la U) y el 30?' },
+    { v: 1, m: 'Puedes mover las cuentas de muchas formas: 300, 210, 201… ¿cuántas hay?' }],
+  why: '¿Y con **4 cuentas**? ¿Ves algún patrón?',
+  hints: ['Cada cuenta en la C vale 100, en la D vale 10 y en la U vale 1. Lo que importa es **dónde** pones cada una de las 3 cuentas.',
+    'Ordénalo: primero **3 cuentas en la C** (300). Luego **2 en la C** y la otra en la D o en la U.',
+    'Con **1 en la C**, las otras 2 se reparten entre D y U: 120, 111, 102. Con **0 en la C**…',
+    'Con 0 en la C: 30, 21, 12 y 3. Ahora suma todos los casos: 1 + 2 + 3 + 4.'],
+  answer: '10 números', idea: '**Cuenta con orden**: fija primero una varilla (3, 2, 1, 0 cuentas) y reparte el resto. Así no te dejas ninguno ni repites.',
+  steps: ['3 cuentas en la C: **300** → 1 número.', '2 en la C: **210**, **201** → 2 números.', '1 en la C: **120**, **111**, **102** → 3 números.', '0 en la C: **30**, **21**, **12**, **3** → 4 números. Total: 1 + 2 + 3 + 4 = **10**.'],
+  film: [
+    { clear: true, say: 'Tres cuentas, tres varillas. Para no dejarnos ninguno, vamos a contar con orden, empezando por la varilla de las centenas. Si las tres cuentas están en la C, sale el trescientos.', show: [{ t: 'tbl', k: 't', head: true, rows: [['C', 'D', 'U', 'número'], ['●●●', '·', '·', '!300']] }] },
+    { say: 'Con dos cuentas en la C, la otra puede ir a la D o a la U: doscientos diez y doscientos uno.', show: [{ t: 'tbl', k: 't', head: true, rows: [['C', 'D', 'U', 'número'], ['●●●', '·', '·', '300'], ['●●', '●', '·', '!210'], ['●●', '·', '●', '!201']] }] },
+    { clear: true, say: 'Con una cuenta en la C, las otras dos se reparten: ciento veinte, ciento once, ciento dos. Y sin ninguna en la C: treinta, veintiuno, doce y tres.', show: [{ t: 'tbl', k: 't', head: true, rows: [['en la C', 'números', '¿cuántos?'], ['3 cuentas', '300', '1'], ['2 cuentas', '210 · 201', '2'], ['1 cuenta', '!120 · 111 · 102', '!3'], ['0 cuentas', '!30 · 21 · 12 · 3', '!4']] }] },
+    { say: 'Uno, más dos, más tres, más cuatro: diez números distintos.', show: [{ t: 'tbl', k: 't', head: true, rows: [['en la C', 'números', '¿cuántos?'], ['3 cuentas', '300', '1'], ['2 cuentas', '210 · 201', '2'], ['1 cuenta', '120 · 111 · 102', '3'], ['0 cuentas', '30 · 21 · 12 · 3', '4']] }, { t: 'eq', k: 'e', x: '1 + 2 + 3 + 4 = **10**' }, { t: 'ans', x: '10 números' }] },
+    { clear: true, say: 'La idea clave: cuenta con orden. Fija primero una varilla y reparte el resto. Así no te dejas ninguno ni repites.', show: [{ t: 'ans', x: '10 números' }, { t: 'idea', x: '**Cuenta con orden**: fija primero una varilla (3, 2, 1, 0 cuentas) y reparte el resto. Así no te dejas ninguno ni repites.' }] },
   ] },
 ];
 })();
