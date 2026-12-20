@@ -454,6 +454,8 @@ function triMag(n, hl) {   // loop 'triangulo': numbers n = [a, b, c, x, y, z] (
 // loop #17 (20 Dec 2026) · Nivel 1 · Mates T2 L3 ej. 3 (854226 − 485148: sumar 743 a los dos términos y comparar → la diferencia no cambia) + twist: uno sube y el otro baja
 // --- loop helpers: estrella2 ---
 // loop #18 (20 Dec 2026) · Nivel 2 · Mates T3 L1 "estrellas" (la estrella del cuaderno: arriba la suma, abajo el producto de los dos del medio; puzzles [11 arriba, 24 abajo], [18, 81]) + twist: números grandes → listar las parejas del producto, no adivinar
+// --- loop helpers: cercano ---
+// loop #19 (20 Dec 2026) · Nivel 3 · Mates T1 L4 "Comparo números" + T1 L5 "Aproximo" (números de hasta siete cifras) + twist: el más cercano puede estar por encima; comparar las dos distancias
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3276,6 +3278,35 @@ window.OL_BANK = [
     { say: 'Ahora sumamos cada pareja: ochenta y cinco, cuarenta y cuatro, treinta y uno, veinticinco, veinte… y siete más doce, ¡diecinueve!', show: [{ t: 'tbl', k: 't', head: true, rows: [['pareja', '1 × 84', '2 × 42', '3 × 28', '4 × 21', '6 × 14', '7 × 12'], ['suma', '85', '44', '31', '25', '20', '!19']] }] },
     { say: 'Los números del medio son siete y doce. El mayor es doce.', show: [{ t: 'eq', k: 'e', x: '7 + 12 = **19** · 7 × 12 = **84**' }, { t: 'ans', x: '12' }] },
     { clear: true, say: 'La idea clave: haz la lista de parejas del producto y busca la que da la suma.', show: [{ t: 'ans', x: '12 (7 y 12)' }, { t: 'idea', x: '**Parejas del producto**: en vez de adivinar, haz la lista de parejas que multiplicadas dan el número de abajo, y busca la que **suma** el de arriba.' }] },
+  ] },
+
+{ id: 'cercano', level: 3, emoji: '🎯', title: 'Lo más cerca de 4 millones', cat: 'Por arriba y por abajo',
+  q: 'Con las siete cifras **1, 2, 3, 4, 5, 6 y 7** (cada una **solo una vez**) formas un número de **7 cifras**.\n\n¿Cuál es el número que queda **más cerca** de **4 000 000**?',
+  qSay: 'Con las siete cifras uno, dos, tres, cuatro, cinco, seis y siete, cada una solo una vez, formas un número de siete cifras. ¿Cuál es el número que queda más cerca de cuatro millones?',
+  ask: '¿Qué número?', ph: 'Un número de 7 cifras', ans: { num: 4123567, also: [] },
+  traps: [{ v: 3765421, m: 'Es el más cercano **por debajo**, ¡bien! Pero ¿has mirado **por encima** de 4 000 000? Compara las dos distancias.' },
+    { v: 4000000, m: 'No puedes usar el 0: solo las cifras del 1 al 7, cada una una vez.' },
+    { v: 4123576, m: 'Muy cerca, pero puedes hacerlo un poco más pequeño. Mira las últimas cifras.' },
+    { v: 4765321, m: 'Si empiezas por 4, el resto de cifras tiene que ser lo más **pequeño** posible para no alejarte.' },
+    { v: 3124567, m: 'Si empiezas por 3, el resto tiene que ser lo más **grande** posible para acercarte a 4 000 000.' },
+    { v: 4132567, m: 'Empieza bien por 4, pero el resto se puede ordenar para que sea **más pequeño**.' },
+    { v: 4213567, m: 'Empieza bien por 4, pero el resto se puede ordenar para que sea **más pequeño**.' },
+    { v: 3765412, m: 'Por debajo, el resto tiene que ser lo más **grande** posible: ¿puedes ordenar mejor las últimas cifras? Y mira también **por encima**.' },
+    { v: 1234567, m: 'Ese es el **más pequeño** de todos. Te piden el más **cercano** a 4 000 000.' },
+    { v: 7654321, m: 'Ese es el **más grande** de todos. Te piden el más **cercano** a 4 000 000.' }],
+  why: '¿Y el más cercano a **5 000 000**?',
+  hints: ['Para estar cerca de 4 000 000, la primera cifra tiene que ser un **3** o un **4**.',
+    'Busca el mejor número **por debajo** de 4 000 000 y el mejor **por encima**. ¿Con qué cifra empieza cada uno? ¿Cómo ordenas el resto?',
+    'Los dos candidatos son **3 765 421** y **4 123 567**. ¿A cuánto está cada uno de 4 000 000?',
+    '4 000 000 − 3 765 421 = 234 579 y 4 123 567 − 4 000 000 = 123 567. ¿Cuál está más cerca?'],
+  answer: '4 123 567', idea: '**Por arriba y por abajo**: el número más cercano puede estar por encima o por debajo. Busca el mejor de cada lado y compara las dos distancias.',
+  steps: ['La primera cifra tiene que ser 3 o 4 (si empieza por 2 o por 5, ya se aleja más de un millón).', 'Por debajo, el mayor que empieza por 3: **3 765 421** (a 234 579).', 'Por encima, el menor que empieza por 4: **4 123 567** (a 123 567).', '123 567 < 234 579 → el más cercano es **4 123 567**.'],
+  film: [
+    { clear: true, say: 'Para estar cerca de cuatro millones, el número tiene que empezar por tres o por cuatro: con un dos o un cinco ya se alejaría más de un millón. Busquemos el mejor de cada lado.', show: [{ t: 'eq', k: 'e', x: '**3** _ _ _ _ _ _ · **4 000 000** · **4** _ _ _ _ _ _' }] },
+    { say: 'Por debajo: empieza por tres y el resto lo más grande posible. Tres millones setecientos sesenta y cinco mil cuatrocientos veintiuno. Está a doscientos treinta y cuatro mil quinientos setenta y nueve.', show: [{ t: 'row', k: 'a', label: 'por debajo', items: ['!3 765 421', '→ faltan 234 579'] }] },
+    { say: 'Por encima: empieza por cuatro y el resto lo más pequeño posible. Cuatro millones ciento veintitrés mil quinientos sesenta y siete. Se pasa solo en ciento veintitrés mil quinientos sesenta y siete.', show: [{ t: 'row', k: 'a', label: 'por debajo', items: ['3 765 421', '→ faltan 234 579'] }, { t: 'row', k: 'b', label: 'por encima', items: ['!4 123 567', '→ sobran 123 567'] }] },
+    { say: 'Ciento veintitrés mil es menos que doscientos treinta y cuatro mil. El más cercano es el de arriba.', show: [{ t: 'eq', k: 'c', x: '123 567 **<** 234 579' }, { t: 'ans', x: '4 123 567' }] },
+    { clear: true, say: 'La idea clave: mira por arriba y por abajo, y compara las dos distancias.', show: [{ t: 'ans', x: '4 123 567' }, { t: 'idea', x: '**Por arriba y por abajo**: el número más cercano puede estar por encima o por debajo. Busca el mejor de cada lado y compara las dos distancias.' }] },
   ] },
 ];
 })();
