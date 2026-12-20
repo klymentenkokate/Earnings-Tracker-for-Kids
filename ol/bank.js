@@ -462,6 +462,8 @@ function triMag(n, hl) {   // loop 'triangulo': numbers n = [a, b, c, x, y, z] (
 // loop #21 (20 Dec 2026) · Nivel 1 · Mates T1 L3 "Los números de hasta siete cifras (II)" (valor de cada cifra: C, D, U) + twist: tres pistas a la vez; probar con la cifra que más limita (las unidades)
 // --- loop helpers: cociente ---
 // loop #22 (20 Dec 2026) · Nivel 2 · Mates T4 L3 propiedad fundamental de la división + T5 p28 (balones 36 : 12 = 18 : 6, dorsales 180 : 6 = 90 : 3) + twist: el dividendo se duplica Y el divisor se reduce a la mitad → el cociente se multiplica por 4
+// --- loop helpers: estimacion ---
+// loop #23 (20 Dec 2026) · Nivel 3 · Mates T1 L5 "Aproximo" (redondear a las centenas) + T5 p25 (fresas 1.079.710 kg ≈ 1.100.000) + twist: ¿hasta dónde puede llegar la suma real si solo conoces los redondeos? (449 sí, 450 no)
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3392,6 +3394,31 @@ window.OL_BANK = [
     { say: 'Y el divisor pasa de treinta y seis a dieciocho: se hace la mitad. Si repartes entre la mitad, cada parte vuelve a ser el doble.', show: [{ t: 'eq', k: 'a', x: '1260 : 36 = **35**' }, { t: 'eq', k: 'b', x: '**2520** : 36 = 70 (× 2)' }, { t: 'eq', k: 'c', x: '2520 : **18** = 140 (× 2 otra vez)' }] },
     { say: 'El doble del doble: treinta y cinco por cuatro, ciento cuarenta. Comprobamos: dieciocho por ciento cuarenta, dos mil quinientos veinte.', show: [{ t: 'row', k: 'r', items: ['35', '× 2', '70', '× 2', '!140'] }, { t: 'eq', k: 'd', x: 'prueba: 18 × 140 = **2520** ✓' }, { t: 'ans', x: '140' }] },
     { clear: true, say: 'La idea clave: más dividendo, más cociente; menos divisor, más cociente. Si pasan las dos cosas, se multiplican.', show: [{ t: 'ans', x: '140' }, { t: 'idea', x: '**Dividendo y divisor**: si el dividendo se duplica, el cociente se duplica; si el divisor se hace la mitad, el cociente también se duplica. Las dos cosas a la vez: × 4.' }] },
+  ] },
+
+{ id: 'estimacion', level: 3, emoji: '🧾', title: 'La suma redondeada', cat: 'El borde del redondeo',
+  q: 'Leo compró tres cosas. Redondeando cada precio a las **centenas**, le salían **400 €**, **500 €** y **600 €**: en total, unos **1500 €**.\n\nLos precios reales eran números **enteros** de euros (sin céntimos). ¿Cuál es la **mayor** cantidad que pudo pagar de verdad?',
+  qSay: 'Leo compró tres cosas. Redondeando cada precio a las centenas, le salían cuatrocientos, quinientos y seiscientos euros: en total, unos mil quinientos euros. Los precios reales eran números enteros de euros, sin céntimos. ¿Cuál es la mayor cantidad que pudo pagar de verdad?',
+  ask: '¿Cuántos euros como máximo?', ph: 'Un número', ans: { num: 1647, also: [449, 549, 649, 1500] },
+  traps: [{ v: 1500, m: 'Eso es la **estimación**. Los precios reales pueden ser un poco más altos: ¿cuál es el precio más alto que se redondea a 400?' },
+    { v: 1650, m: '¡Ojo! 450 se redondea a **500**, no a 400. ¿Cuál es el mayor número que se redondea a 400?' },
+    { v: 1797, m: '499 se redondea a **500**, no a 400. Recuerda: si la **cifra de las decenas** es 5 o más, se redondea hacia arriba.' },
+    { v: 1350, m: 'Esa es la suma **más pequeña** posible. Te piden la **mayor**.' },
+    { v: 1800, m: 'Eso sería redondear **hacia arriba** cada precio. Busca el mayor número que **todavía** se redondea a 400, a 500 y a 600.' },
+    { v: 147, m: 'Eso es lo que se pasa de la estimación. Te piden la **cantidad total** que pudo pagar.' },
+    { v: 1649, m: 'Revisa cada precio: ¿cuál es el mayor que se redondea a 400? ¿Y a 500? ¿Y a 600?' }],
+  why: '¿Y cuál es la **menor** cantidad que pudo pagar?',
+  hints: ['Piensa en un solo precio: ¿qué números se redondean a **400**?',
+    'Se redondean a 400 los números del **350** al **449**. (El 450 ya se redondea a 500.)',
+    'El mayor que se redondea a 400 es 449; a 500, **549**; a 600, **649**.',
+    'Suma los tres más grandes: 449 + 549 + 649 = …'],
+  answer: '1647 €', idea: '**El borde del redondeo**: a las centenas, un número se queda abajo si su cifra de las decenas es 0, 1, 2, 3 o 4. El mayor que se redondea a 400 es 449, ¡no 450!',
+  steps: ['A las centenas: se redondean a 400 los números del 350 al 449 (450 ya va a 500).', 'Los mayores posibles: **449**, **549** y **649**.', '449 + 549 + 649 = **1647**.', 'La suma real puede pasarse de la estimación hasta 147 €.'],
+  film: [
+    { clear: true, say: '¿Qué precios se redondean a cuatrocientos? Desde trescientos cincuenta hasta cuatrocientos cuarenta y nueve. Cuatrocientos cincuenta ya se redondea a quinientos.', show: [{ t: 'row', k: 'a', items: ['349 → 300', '!350 … 449 → 400', '450 → 500'] }] },
+    { say: 'Para pagar lo máximo, cogemos el mayor de cada grupo: cuatrocientos cuarenta y nueve, quinientos cuarenta y nueve y seiscientos cuarenta y nueve.', show: [{ t: 'tbl', k: 't', head: true, rows: [['redondeo', '400', '500', '600'], ['precio real máximo', '!449', '!549', '!649']] }] },
+    { say: 'Sumamos: mil seiscientos cuarenta y siete euros. Ciento cuarenta y siete más que la estimación.', show: [{ t: 'tbl', k: 't', head: true, rows: [['redondeo', '400', '500', '600'], ['precio real máximo', '449', '549', '649']] }, { t: 'eq', k: 'e', x: '449 + 549 + 649 = **1647**' }, { t: 'ans', x: '1647 €' }] },
+    { clear: true, say: 'La idea clave: el borde del redondeo. El mayor número que se redondea a cuatrocientos es cuatrocientos cuarenta y nueve, no cuatrocientos cincuenta.', show: [{ t: 'ans', x: '1647 €' }, { t: 'idea', x: '**El borde del redondeo**: a las centenas, un número se queda abajo si su cifra de las decenas es 0, 1, 2, 3 o 4. El mayor que se redondea a 400 es 449, ¡no 450!' }] },
   ] },
 ];
 })();
