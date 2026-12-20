@@ -758,5 +758,11 @@ window.OL_VOICE = {
 "candado:0": "43c3aa5e865a0d09.mp3",
 "candado:1": "231e36facb27bca8.mp3",
 "candado:2": "9bc604d5ed62bb34.mp3",
-"candado:3": "d083811eabb56a32.mp3"
+"candado:3": "d083811eabb56a32.mp3",
+"escondida:q": "74185a116933171d.mp3",
+"escondida:0": "70768f139bbafbe2.mp3",
+"escondida:1": "15401fbca5e87949.mp3",
+"escondida:2": "d77a52c61b5ef837.mp3",
+"escondida:3": "a5a9b5f7a0914299.mp3",
+"escondida:4": "92361462c153e1eb.mp3"
 };

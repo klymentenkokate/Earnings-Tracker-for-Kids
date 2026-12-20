@@ -413,6 +413,8 @@ function peri(stage) {   // batch 9 'perimetro': 3 equal squares in a row; 1 = n
 }
 // --- loop helpers: candado ---
 // loop #1 (20 Dec 2026) · Nivel 1 · Mates T1 L4 "Comparo números" (ordenar cifras / el número más pequeño) + twist: tiene que ser PAR, y el 0 no puede ir delante
+// --- loop helpers: escondida ---
+// loop #2 (20 Dec 2026) · Nivel 2 · Mates T4 L1-L2 "División con divisor de dos cifras" (dividendo = divisor × cociente) + twist: solo sabes la suma de dividendo y divisor
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -2745,6 +2747,37 @@ window.OL_BANK = [
     { say: 'Un número es par si termina en cero, dos, cuatro, seis u ocho. De nuestras cifras, la única par es el cero. Así que el cero tiene que ir al final.', show: [{ t: 'row', k: 'r', items: ['_', '_', '_', '_', '!0'] }, { t: 'eq', k: 'e', x: 'Par → termina en **0**' }] },
     { say: 'Ahora colocamos las otras cuatro de menor a mayor, la más pequeña delante: uno, tres, cinco, siete. La clave es trece mil quinientos setenta.', show: [{ t: 'row', k: 'r', items: ['1', '3', '5', '7', '!0'] }, { t: 'eq', k: 'e', x: '¡Y nada de «01357»: eso es el 1357, de cuatro cifras!' }, { t: 'ans', x: '13 570' }] },
     { clear: true, say: 'La idea clave: primero coloca la cifra que está obligada, y después ordena las demás.', show: [{ t: 'ans', x: '13 570' }, { t: 'idea', x: '**Primero la condición, luego ordena**: coloca primero la cifra que está obligada (aquí, el 0 al final) y ordena las demás de menor a mayor.' }] },
+  ] },
+
+{ id: 'escondida', level: 2, emoji: '➗', title: 'La división escondida', cat: 'Dibujar con barras',
+  q: 'Lucas hizo una **división exacta** (resto 0) y le salió **5 de cociente**. Pero se le ha borrado el dividendo y el divisor.\n\nSolo recuerda que el **dividendo** y el **divisor** **suman 60**. ¿Cuál era el **dividendo**?',
+  qSay: 'Lucas hizo una división exacta, con resto cero, y le salió cinco de cociente. Pero se le ha borrado el dividendo y el divisor. Solo recuerda que el dividendo y el divisor suman sesenta. ¿Cuál era el dividendo?',
+  ask: '¿Cuál era el dividendo?', ph: 'Un número', ans: { num: 50, also: [10, 5, 60, 0] },
+  traps: [{ v: 12, m: '60 : 5 = 12… pero 60 es la **suma** del dividendo y el divisor, no el dividendo. Comprueba: ¿12 : 5 da 5?' },
+    { v: 48, m: 'Prueba: si el dividendo fuera 48, el divisor sería 12. ¿48 : 12 da 5?' },
+    { v: 10, m: '¡Ese es el **divisor**! Te preguntan el **dividendo**.' },
+    { v: 300, m: '60 × 5 = 300, pero entonces la suma ya no sería 60. Comprueba siempre con el enunciado.' },
+    { v: 55, m: 'Si el dividendo fuera 55, el divisor sería 5. ¿55 : 5 da 5?' },
+    { v: 30, m: '30 + 30 = 60, pero 30 : 30 da 1, no 5. El dividendo es mucho más grande que el divisor.' },
+    { v: 25, m: 'Si el dividendo fuera 25, el divisor sería 35. ¿25 : 35 da 5?' },
+    { v: 6, m: '6 es el número de **barras**, no el dividendo. ¿Cuánto vale cada barra?' },
+    { v: 65, m: '60 + 5 = 65, pero el dividendo y el divisor **ya suman 60** entre los dos.' },
+    { v: 40, m: 'Si el dividendo fuera 40, el divisor sería 20. ¿40 : 20 da 5?' },
+    { v: 45, m: 'Si el dividendo fuera 45, el divisor sería 15. ¿45 : 15 da 5?' },
+    { v: 20, m: 'Si el dividendo fuera 20, el divisor sería 40. Con cociente 5, ¿puede el dividendo ser más pequeño que el divisor?' }],
+  why: '¿Y si el cociente fuera **3** y la suma siguiera siendo 60?',
+  hints: ['Si el cociente es 5 y el resto 0, el dividendo es **5 veces** el divisor.',
+    'Dibuja el divisor como **una barra**. El dividendo son **5 barras** iguales.',
+    'Juntos suman 60: eso son **6 barras** iguales. ¿Cuánto vale cada barra?',
+    'Cada barra vale 60 : 6 = 10. El divisor es 10… y el dividendo son 5 barras.'],
+  answer: '50', idea: '**Dibuja con barras**: si uno es «5 veces» el otro, el pequeño es 1 barra, el grande 5… y juntos son 6 barras iguales.',
+  steps: ['Cociente 5 y resto 0 → dividendo = divisor × 5.', 'Divisor = **1 barra**; dividendo = **5 barras**. Juntos: **6 barras** = 60.', 'Una barra = 60 : 6 = **10** → divisor 10.', 'Dividendo = 5 × 10 = **50**. Comprobación: 50 : 10 = 5 y 50 + 10 = 60 ✓'],
+  film: [
+    { clear: true, say: 'En una división exacta con cociente cinco, el dividendo es cinco veces el divisor. Dibujemos el divisor como una barra.', show: [{ t: 'row', k: 'd', label: 'divisor', items: ['▬'] }, { t: 'eq', k: 'e', x: 'dividendo = divisor × **5**' }] },
+    { say: 'Entonces el dividendo son cinco barras iguales. Y entre los dos suman sesenta: eso son seis barras.', show: [{ t: 'row', k: 'd', label: 'divisor', items: ['▬'] }, { t: 'row', k: 'D', label: 'dividendo', items: ['▬', '▬', '▬', '▬', '▬'] }, { t: 'eq', k: 'e', x: '1 + 5 = **6 barras** = 60' }] },
+    { say: 'Cada barra vale sesenta entre seis: diez. El divisor es diez, y el dividendo, cinco barras: cincuenta.', show: [{ t: 'row', k: 'd', label: 'divisor', items: ['!10'] }, { t: 'row', k: 'D', label: 'dividendo', items: ['10', '10', '10', '10', '10'] }, { t: 'eq', k: 'e', x: '60 : 6 = 10 → 5 × 10 = **50**' }, { t: 'ans', x: '50' }] },
+    { say: 'Comprobamos: cincuenta entre diez da cinco, y cincuenta más diez da sesenta. ¡Perfecto!', show: [{ t: 'eq', k: 'e', x: '50 : 10 = **5** ✓ · 50 + 10 = **60** ✓' }] },
+    { clear: true, say: 'La idea clave: dibuja con barras. Si uno es cinco veces el otro, el pequeño es una barra, el grande cinco, y juntos son seis barras iguales.', show: [{ t: 'ans', x: '50' }, { t: 'idea', x: '**Dibuja con barras**: si uno es «5 veces» el otro, el pequeño es 1 barra, el grande 5… y juntos son 6 barras iguales.' }] },
   ] },
 ];
 })();
