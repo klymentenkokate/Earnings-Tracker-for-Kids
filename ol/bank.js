@@ -444,6 +444,8 @@ function triMag(n, hl) {   // loop 'triangulo': numbers n = [a, b, c, x, y, z] (
 }
 // --- loop helpers: baldosas ---
 // loop #13 (20 Dec 2026) · Nivel 1 · Mates T3 L2 propiedades de la multiplicación + T5 p27 teteras (6 × 4 = 4 × 6, conmutativa) + twist: un rectángulo girado es el mismo; no olvidar 1 × 24
+// --- loop helpers: treses ---
+// loop #14 (20 Dec 2026) · Nivel 2 · Mates T1 L3 "Los números de hasta siete cifras (II)" (valor de la cifra 6 / 3, mensaje oculto) + twist: comparar los valores de dos cifras iguales (cuántas veces)
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3125,6 +3127,37 @@ window.OL_BANK = [
     { say: 'Dos filas de doce, tres filas de ocho, cuatro filas de seis. ¿Y cinco filas? Veinticuatro entre cinco no es exacta: no vale.', show: [{ t: 'tbl', k: 't', head: true, rows: [['filas', 'por fila', '¿vale?'], ['1', '24', '!✓'], ['2', '12', '!✓'], ['3', '8', '!✓'], ['4', '6', '!✓'], ['5', '—', '✗']] }] },
     { clear: true, say: 'Y seis filas de cuatro… ¡es el mismo rectángulo que cuatro filas de seis, girado! A partir de aquí todo se repite al revés. Son cuatro rectángulos distintos.', show: [{ t: 'row', k: 'r', items: ['!1 × 24', '!2 × 12', '!3 × 8', '!4 × 6'] }, { t: 'eq', k: 'e', x: '6 × 4 = 4 × 6 → ¡el mismo, girado!' }, { t: 'ans', x: '4 rectángulos' }] },
     { clear: true, say: 'La idea clave: busca las parejas. Cuando empiezan a repetirse al revés, ya las tienes todas.', show: [{ t: 'ans', x: '4 rectángulos' }, { t: 'idea', x: '**Busca las parejas**: los rectángulos son parejas de números que multiplicados dan 24. Cuando las parejas empiezan a repetirse al revés, ya las tienes todas.' }] },
+  ] },
+
+{ id: 'treses', level: 2, emoji: '3️⃣', title: 'Siete treses', cat: 'Valor de posición',
+  q: 'Mira este número: **3 333 333**. Todas sus cifras son un 3, pero **no valen lo mismo**.\n\n¿Cuántas **veces** más grande es el valor del **primer** 3 (el de la izquierda) que el del **último** (el de la derecha)?',
+  qSay: 'Mira este número: tres millones trescientos treinta y tres mil trescientos treinta y tres. Todas sus cifras son un tres, pero no valen lo mismo. ¿Cuántas veces más grande es el valor del primer tres, el de la izquierda, que el del último, el de la derecha?',
+  ask: '¿Cuántas veces?', ph: 'Un número, con cifras', ans: { num: 1000000, also: [3000000, 3, 10, 6] },
+  traps: [{ v: 7, m: 'El número tiene 7 cifras, pero no es eso. ¿Cuánto **vale** el primer 3? ¿Y el último?' },
+    { v: 6, m: 'Sí, hay 6 saltos, pero eso no es cuántas veces. Cada salto **multiplica por 10**: ¿en qué número terminas?' },
+    { v: 3000000, m: 'Ese es el **valor** del primer 3. Ahora compáralo con el del último: ¿cuántas veces cabe 3 en 3 000 000?' },
+    { v: 2999997, m: 'Esa es la **diferencia** (cuánto más vale). Te preguntan cuántas **veces** más vale.' },
+    { v: 100000, m: 'Cuenta los saltos: de U a D, de D a C… ¿cuántos hay hasta la UMM? En cada salto, × 10.' },
+    { v: 10000000, m: 'Cuenta los saltos con cuidado: entre el primer y el último 3 hay un salto menos que cifras.' },
+    { v: 60, m: 'En cada salto el valor se **multiplica** por 10, no se suma 10.' },
+    { v: 3, m: '3 es lo que vale el **último** 3. ¿Y el primero? Compara los dos.' },
+    { v: 10, m: 'Eso es **un** salto (× 10). Del último 3 al primero hay más saltos.' },
+    { v: 1000, m: 'Te faltan saltos: cuenta todos los lugares desde las unidades hasta las unidades de millón.' },
+    { v: 999999, m: 'Casi: no hay que restar nada. ¿Cuánto es 3 000 000 : 3?' },
+    { v: 3333333, m: 'Ese es el número entero. Te preguntan cuántas veces más vale el primer 3 que el último.' },
+    { v: 1, m: 'Son la misma cifra, pero en **distinto lugar**. ¿Cuánto vale cada uno?' }],
+  why: '¿Y cuántas veces más vale el **segundo** 3 que el **quinto**, contando desde la izquierda?',
+  hints: ['Escribe el **valor** de cada 3 según su lugar: el último vale 3 unidades.',
+    'El primero está en las **unidades de millón** (UMM): vale 3 000 000.',
+    'Es una **división**: compara los dos valores, 3 000 000 : 3.',
+    'Cada vez que una cifra se mueve un lugar a la izquierda, vale **10 veces** más. Del último al primero hay 6 lugares.'],
+  answer: '1 000 000 de veces (un millón)', idea: '**Cada paso, × 10**: al moverse un lugar a la izquierda, una cifra vale 10 veces más. 6 pasos = 10 × 10 × 10 × 10 × 10 × 10 = 1 000 000.',
+  steps: ['El último 3 está en las unidades: vale **3**.', 'El primer 3 está en las unidades de millón: vale **3 000 000**.', '3 000 000 : 3 = **1 000 000**.', 'Otra forma: 6 lugares a la izquierda → 10 × 10 × 10 × 10 × 10 × 10 = **1 000 000** de veces.'],
+  film: [
+    { clear: true, say: 'Todas las cifras son un tres, pero cada una vale distinto según su lugar. Pongámoslas en la tabla de valores.', show: [{ t: 'tbl', k: 't', head: true, rows: [['UMM', 'CM', 'DM', 'UM', 'C', 'D', 'U'], ['!3', '3', '3', '3', '3', '3', '!3']] }] },
+    { say: 'El último tres está en las unidades: vale tres. El primero está en las unidades de millón: vale tres millones.', show: [{ t: 'tbl', k: 't', head: true, rows: [['UMM', 'CM', 'DM', 'UM', 'C', 'D', 'U'], ['!3', '3', '3', '3', '3', '3', '!3']] }, { t: 'eq', k: 'e', x: 'primero: **3 000 000** · último: **3**' }] },
+    { say: 'Cada vez que un tres se mueve un lugar a la izquierda, vale diez veces más. Del último al primero hay seis saltos: diez por diez por diez por diez por diez por diez, un millón.', show: [{ t: 'row', k: 'r', sm: true, items: ['3', '30', '300', '3000', '30 000', '300 000', '!3 000 000'] }, { t: 'eq', k: 'e', x: '6 saltos de × 10 → **1 000 000** de veces' }, { t: 'ans', x: '1 000 000' }] },
+    { clear: true, say: 'La idea clave: cada paso a la izquierda, por diez. Seis pasos, un millón de veces.', show: [{ t: 'ans', x: '1 000 000 de veces' }, { t: 'idea', x: '**Cada paso, × 10**: al moverse un lugar a la izquierda, una cifra vale 10 veces más. 6 pasos = 10 × 10 × 10 × 10 × 10 × 10 = 1 000 000.' }] },
   ] },
 ];
 })();
