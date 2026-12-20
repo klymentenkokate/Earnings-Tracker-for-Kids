@@ -472,6 +472,8 @@ function triMag(n, hl) {   // loop 'triangulo': numbers n = [a, b, c, x, y, z] (
 // loop #26 (20 Dec 2026) · Nivel 2 · Mates T3 L4 multiplicación por una cifra (llevadas) + T3 L2 "factor que falta" + twist: dos cifras tapadas; acotar entre qué números cae el producto
 // --- loop helpers: examen ---
 // loop #27 (20 Dec 2026) · Nivel 3 · Mates T5 p30 (Pau 13 + 12 = 25, Marc 17 + 17 = 34: comparar puntuaciones) + T3 L6 operaciones combinadas + twist: cambiar un fallo por un acierto suma 7, no 5
+// --- loop helpers: cifras2 ---
+// loop #28 (20 Dec 2026) · Nivel 4 · Mates T3 L7 Potencias (2⁵, 10³, bases y exponentes) + T3 L3 multiplicar por 1000 + twist: 2¹⁰ = 1024 ≈ 1000, así que 2³⁰ ≈ 1000 × 1000 × 1000 (un poco más)
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3540,6 +3542,34 @@ window.OL_BANK = [
     { say: 'Cada vez que cambiamos un acierto por un fallo, pierde los cinco que ganaba y además le restan dos. Pierde siete. Cuarenta y nueve entre siete, siete fallos.', show: [{ t: 'eq', k: 'b', x: '100 − 51 = **49** de menos' }, { t: 'row', k: 'r', items: ['acierto → fallo', '− 5', '− 2', '!= − 7'] }, { t: 'eq', k: 'c', x: '49 : 7 = **7** fallos' }] },
     { say: 'Veinte menos siete, trece aciertos. Comprobamos: trece por cinco, sesenta y cinco; menos siete por dos, catorce. Cincuenta y uno.', show: [{ t: 'eq', k: 'c', x: '49 : 7 = **7** fallos → 20 − 7 = **13** aciertos' }, { t: 'eq', k: 'd', x: '13 × 5 − 7 × 2 = 65 − 14 = **51** ✓' }, { t: 'ans', x: '13 aciertos' }] },
     { clear: true, say: 'La idea clave: supón que todo es acierto y cuenta cuánto pierdes con cada cambio. ¡Siete, no cinco!', show: [{ t: 'ans', x: '13 aciertos' }, { t: 'idea', x: '**Cambiar uno por otro**: empieza suponiendo que todo es acierto y mira cuánto pierdes cada vez que cambias un acierto por un fallo (5 + 2 = 7).' }] },
+  ] },
+
+{ id: 'cifras2', level: 4, emoji: '🔢', title: 'Las cifras de 2³⁰', cat: 'Agrupar de diez en diez',
+  q: 'Ya sabes que **2¹⁰ = 1024** (multiplicar diez doses).\n\n¿Cuántas **cifras** tiene **2³⁰** (multiplicar **treinta** doses)? No hace falta calcularlo entero.',
+  qSay: 'Ya sabes que dos elevado a diez es mil veinticuatro: multiplicar diez doses. ¿Cuántas cifras tiene dos elevado a treinta, es decir, multiplicar treinta doses? No hace falta calcularlo entero.',
+  ask: '¿Cuántas cifras?', ph: 'Un número', ans: { num: 10, also: [1024, 1000, 3, 2, 30, 9, 1073741824, 1000000000] },
+  traps: [{ v: 9, m: '1000 × 1000 × 1000 tiene **9 ceros**… pero ¿cuántas **cifras** en total? ¡No te olvides del 1 de delante!' },
+    { v: 12, m: '1024 tiene 4 cifras, pero al multiplicar no se suman las cifras así. Piensa en 1024 como **un poco más de 1000**.' },
+    { v: 30, m: 'Hay 30 doses multiplicados, pero el resultado no tiene 30 cifras. Agrupa los doses de diez en diez.' },
+    { v: 3072, m: 'Has multiplicado 1024 × 3. Pero 2³⁰ es 1024 × 1024 × 1024: se **multiplica** tres veces, no se suma.' },
+    { v: 60, m: '2 × 30 = 60, pero 2³⁰ no es 2 × 30: es multiplicar 30 doses entre sí.' },
+    { v: 11, m: 'Un poco más que mil millones no es **diez veces** más. ¿Llega 1024 × 1024 × 1024 a 10 000 000 000?' },
+    { v: 4, m: 'Esas son las cifras de 1024; falta multiplicar.' },
+    { v: 8, m: 'Cuenta bien: 1 000 000 000 tiene un 1 y 9 ceros.' },
+    { v: 1000000000, m: 'Ese es (casi) el número; te pregunto cuántas **cifras** tiene.' },
+    { v: 7, m: 'Ese sería 2²⁰ (dos grupos de diez doses). Aquí hay **tres** grupos.' }],
+  why: '¿Y cuántas cifras tiene **2⁴⁰**?',
+  hints: ['Agrupa los 30 doses en **tres grupos de diez**: 2³⁰ = 2¹⁰ × 2¹⁰ × 2¹⁰ = 1024 × 1024 × 1024.',
+    '1024 es **casi 1000**. ¿Cuánto es 1000 × 1000 × 1000?',
+    '1000 × 1000 × 1000 = 1 000 000 000: **mil millones**. ¿Cuántas cifras tiene?',
+    '2³⁰ es un poco más que mil millones. Y 1024 es menos que 2000, así que 2³⁰ es menos que 2000 × 2000 × 2000 = 8 000 000 000: sigue teniendo las mismas cifras. Cuenta las de 1 000 000 000.'],
+  answer: '10 cifras (2³⁰ = 1 073 741 824)', idea: '**Agrupar de diez en diez**: 2¹⁰ = 1024 es casi 1000. Así que cada grupo de diez doses añade unos **tres ceros**.',
+  steps: ['2³⁰ = 2¹⁰ × 2¹⁰ × 2¹⁰ = 1024 × 1024 × 1024.', '1024 es un poco más que 1000 → 2³⁰ es un poco más que 1000 × 1000 × 1000 = 1 000 000 000.', 'Es más que 1 000 000 000, pero menos que 2000 × 2000 × 2000 = 8 000 000 000 → no llega a 10 000 000 000. Tiene **10** cifras.', '(De verdad: 2³⁰ = 1 073 741 824.)'],
+  film: [
+    { clear: true, say: 'Agrupamos los treinta doses en tres grupos de diez. Cada grupo es mil veinticuatro.', show: [{ t: 'eq', k: 'a', x: '2³⁰ = 2¹⁰ × 2¹⁰ × 2¹⁰ = **1024 × 1024 × 1024**' }] },
+    { say: 'Mil veinticuatro es casi mil. Y mil por mil por mil es mil millones: un uno y nueve ceros. Diez cifras.', show: [{ t: 'eq', k: 'a', x: '2³⁰ = 2¹⁰ × 2¹⁰ × 2¹⁰ = **1024 × 1024 × 1024**' }, { t: 'eq', k: 'b', x: '1000 × 1000 × 1000 = **1 000 000 000** (10 cifras)' }] },
+    { say: 'Como mil veinticuatro es un poquito más que mil, el resultado es un poco más que mil millones, pero es menos que dos mil por dos mil por dos mil, que son ocho mil millones. Sigue teniendo diez cifras. De verdad es mil setenta y tres millones setecientos cuarenta y un mil ochocientos veinticuatro. Diez cifras.', show: [{ t: 'eq', k: 'c', x: '2³⁰ = **1 073 741 824**' }, { t: 'ans', x: '10 cifras' }] },
+    { clear: true, say: 'La idea clave: agrupa de diez en diez. Dos elevado a diez es casi mil, así que cada grupo añade unos tres ceros.', show: [{ t: 'ans', x: '10 cifras' }, { t: 'idea', x: '**Agrupar de diez en diez**: 2¹⁰ = 1024 es casi 1000. Así que cada grupo de diez doses añade unos **tres ceros**.' }] },
   ] },
 ];
 })();

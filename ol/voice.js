@@ -898,5 +898,10 @@ window.OL_VOICE = {
 "examen:0": "1dc8808603051620.mp3",
 "examen:1": "51b9ae421c69062e.mp3",
 "examen:2": "f6521cb73d2d3460.mp3",
-"examen:3": "265bb5792e3f9983.mp3"
+"examen:3": "265bb5792e3f9983.mp3",
+"cifras2:q": "9b1fd89527beb053.mp3",
+"cifras2:0": "8349ef3e3679aa9e.mp3",
+"cifras2:1": "7b7752561567453e.mp3",
+"cifras2:2": "23d45634a26e35f2.mp3",
+"cifras2:3": "5710aec0f9273636.mp3"
 };
