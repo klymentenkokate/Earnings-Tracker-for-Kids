@@ -490,6 +490,8 @@ function triMag(n, hl) {   // loop 'triangulo': numbers n = [a, b, c, x, y, z] (
 // loop #35 (20 Dec 2026) · Nivel 3 · Mates T5 Problemas (varios pasos) + T4 división exacta + twist: la diferencia se acorta 4 + 6 = 10 € cada semana (una sube y la otra baja)
 // --- loop helpers: sieteunos ---
 // loop #36 (20 Dec 2026) · Nivel 4 · Mates T4 L1-2 división larga (bajar cifras, restos) + T3 multiplicación + twist: dividir 111…1 entre 7 bajando unos hasta que el resto sea 0
+// --- loop helpers: segundos ---
+// loop #37 (20 Dec 2026) · Nivel 1 · Mates T1 el millón + T3 L1-3 multiplicación (60 × 60 × 24) + twist: un millón «suena» a muchísimo, pero en segundos son menos de 12 días
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3796,6 +3798,32 @@ window.OL_BANK = [
     { say: 'Con seis unos, por fin, el resto es cero. Ciento once mil ciento once entre siete, quince mil ochocientos setenta y tres.', show: [{ t: 'tbl', k: 't', head: true, rows: [['número', '11', '111', '1111', '11 111', '111 111'], ['resto : 7', '4', '6', '5', '2', '!0']] }, { t: 'eq', k: 'e', x: '111 111 : 7 = **15 873**' }] },
     { say: 'Comprobamos: quince mil ochocientos setenta y tres por siete, ciento once mil ciento once.', show: [{ t: 'eq', k: 'f', x: '15 873 × 7 = 111 111 ✓' }, { t: 'ans', x: '15 873' }] },
     { clear: true, say: 'La idea clave: sigue los restos. Solo hay siete restos posibles, así que se acaban repitiendo; y con el siete, antes de repetirse, aparece el cero.', show: [{ t: 'ans', x: '15 873' }, { t: 'idea', x: '**Sigue los restos**: al dividir entre 7 bajando unos, el resto solo puede ser 0, 1, 2, 3, 4, 5 o 6, así que los restos acaban repitiéndose. Con el 7, antes de repetirse, aparece el 0.' }] },
+  ] },
+
+{ id: 'segundos', level: 1, emoji: '⏱️', title: 'Un millón de segundos', cat: 'Cambia de unidad',
+  q: 'Un minuto tiene **60 segundos**, una hora tiene **60 minutos** y un día tiene **24 horas**.\n\nSi empiezas a contar segundos ahora mismo, sin parar, ¿cuántos **días completos** pasan antes de llegar a **1 000 000 de segundos**?',
+  qSay: 'Un minuto tiene sesenta segundos, una hora tiene sesenta minutos y un día tiene veinticuatro horas. Si empiezas a contar segundos ahora mismo, sin parar, ¿cuántos días completos pasan antes de llegar a un millón de segundos?',
+  ask: '¿Cuántos días completos?', ph: 'Un número', ans: { num: 11, also: [60, 3600, 24, 86400, 864000, 950400, 1036800, 1000000, 12, 13, 14, 5, 57, 574, 49600] },
+  traps: [{ v: 12, m: 'Comprueba: ¿cuántos segundos son 12 días? ¿Llega a completarse el día 12 antes del millón?' },
+    { v: 86400, m: '86 400 son los segundos de **un** día, ¡bien! ¿Cuántos días caben en un millón?' },
+    { v: 3600, m: '3600 son los segundos de **una hora**. Ahora pasa a días.' },
+    { v: 1000, m: 'Has dividido un millón entre 1000. Pero un día no tiene 1000 segundos: tiene 60 × 60 × 24.' },
+    { v: 16666, m: 'Eso son los **minutos** que hay en un millón de segundos. Sigue: pasa a horas y luego a días.' },
+    { v: 277, m: 'Eso son (más o menos) las **horas** de un millón de segundos. Ahora pasa a días: entre 24.' },
+    { v: 278, m: 'Eso son (más o menos) las **horas** de un millón de segundos. Ahora pasa a días: entre 24.' },
+    { v: 6944, m: 'Los segundos de un día se **multiplican**, no se suman: 60 × 60 × 24.' }],
+  why: '¿Y cuántos **años** (más o menos) son **mil millones** de segundos?',
+  hints: ['Primero calcula cuántos segundos tiene **una hora**: 60 × 60.',
+    'Una hora = **3600** segundos. ¿Y un día? Multiplica por 24.',
+    'Un día = 3600 × 24 = **86 400** segundos. ¿Cuántas veces cabe en 1 000 000?',
+    '86 400 × 10 es fácil: 864 000. Súmale otro día: 864 000 + 86 400 = 950 400. ¿Y un día más?'],
+  answer: '11 días completos (y unas 13 horas y media más)', idea: '**Cambia de unidad**: un millón parece muchísimo, pero los segundos son muy pequeños. Agrupa: 60 segundos → 1 minuto, 60 minutos → 1 hora, 24 horas → 1 día.',
+  steps: ['1 hora = 60 × 60 = **3600** segundos.', '1 día = 3600 × 24 = **86 400** segundos.', '86 400 × 11 = 950 400 (todavía no llega) · 86 400 × 12 = 1 036 800 (se pasa).', 'Así que un millón de segundos son **11 días completos**. Sobran 1 000 000 − 950 400 = 49 600 segundos, unas 13 horas y media.'],
+  film: [
+    { clear: true, say: 'Una hora son sesenta por sesenta, tres mil seiscientos segundos. Y un día, por veinticuatro: ochenta y seis mil cuatrocientos segundos.', show: [{ t: 'eq', k: 'a', x: '1 hora = 60 × 60 = **3600** s' }, { t: 'eq', k: 'b', x: '1 día = 3600 × 24 = **86 400** s' }] },
+    { say: 'Ahora vamos sumando días. Once días son novecientos cincuenta mil cuatrocientos segundos: todavía no llega al millón. Doce días ya se pasan.', show: [{ t: 'tbl', k: 't', head: true, rows: [['días', 'segundos'], ['10', '864 000'], ['11', '!950 400'], ['12', '~1 036 800']] }] },
+    { say: 'Así que antes de llegar al millón pasan once días completos. Sobran cuarenta y nueve mil seiscientos segundos: unas trece horas y media.', show: [{ t: 'ans', x: '11 días completos' }] },
+    { clear: true, say: 'La idea clave: cambia de unidad. Un millón de segundos son menos de doce días.', show: [{ t: 'ans', x: '11 días completos' }, { t: 'idea', x: '**Cambia de unidad**: un millón parece muchísimo, pero los segundos son muy pequeños. Agrupa: 60 segundos → 1 minuto, 60 minutos → 1 hora, 24 horas → 1 día.' }] },
   ] },
 ];
 })();
