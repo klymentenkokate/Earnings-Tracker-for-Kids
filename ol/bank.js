@@ -432,6 +432,8 @@ function peri(stage) {   // batch 9 'perimetro': 3 equal squares in a row; 1 = n
 // loop #9 (20 Dec 2026) · Nivel 1 · Mates T4 L1-L2 división con resto + T5 p31 (Asier: 1270 : 18 = 70 r10, «faltan 8») + twist: el resto también necesita autobús, y los profes también viajan
 // --- loop helpers: menu ---
 // loop #10 (20 Dec 2026) · Nivel 2 · Mates T5 p27-28 (lápices 9 × 9 × 9 = 729, parchís 4 × 4 × 4 = 64: contar combinaciones multiplicando) + twist: una pareja prohibida que hay que restar
+// --- loop helpers: balanza ---
+// loop #11 (20 Dec 2026) · Nivel 3 · Mates T2 L1 "La suma y la resta (I)" (móviles en equilibrio: figuras iguales pesan igual, total 640) + twist: cambios en cadena y un platillo que ya tiene algo
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3018,6 +3020,36 @@ window.OL_BANK = [
     { clear: true, say: 'Ahora buscamos los prohibidos: los que llevan pescado y helado. El primero puede ser cualquiera: sopa, ensalada o macarrones. Son tres menús prohibidos.', show: [{ t: 'tbl', k: 't', rows: [['🥣', '!🐟', '!🍦'], ['🥗', '!🐟', '!🍦'], ['🍝', '!🐟', '!🍦']] }, { t: 'eq', k: 'e', x: 'prohibidos: **3**' }] },
     { say: 'Veinticuatro menos tres: veintiún menús que sí puedes elegir.', show: [{ t: 'eq', k: 'e', x: '24 − 3 = **21**' }, { t: 'ans', x: '21 menús' }] },
     { clear: true, say: 'La idea clave: cuenta todo y quita. A veces es más fácil contar todas las posibilidades y restar las que no valen.', show: [{ t: 'ans', x: '21 menús' }, { t: 'idea', x: '**Cuenta todo y quita**: a veces es más fácil contar todas las posibilidades y después restar las que no valen.' }] },
+  ] },
+
+{ id: 'balanza', level: 3, emoji: '⚖️', title: 'La balanza de la frutería', cat: 'Cambiar a una sola fruta',
+  q: 'En la balanza de la frutería, todas las manzanas pesan lo mismo, todas las peras pesan lo mismo y todas las fresas pesan lo mismo. Se sabe que:\n\n• **2 manzanas** pesan lo mismo que **3 peras**.\n• **1 pera** pesa lo mismo que **4 fresas**.\n\nPones **6 manzanas** en un platillo. En el otro ya hay **2 peras**. ¿Cuántas **fresas** tienes que añadir al platillo de las peras para que la balanza quede **en equilibrio**?',
+  qSay: 'En la balanza de la frutería, todas las manzanas pesan lo mismo, todas las peras pesan lo mismo y todas las fresas pesan lo mismo. Se sabe que dos manzanas pesan lo mismo que tres peras, y que una pera pesa lo mismo que cuatro fresas. Pones seis manzanas en un platillo. En el otro ya hay dos peras. ¿Cuántas fresas tienes que añadir al platillo de las peras para que la balanza quede en equilibrio?',
+  ask: '¿Cuántas fresas?', ph: 'Un número', ans: { num: 28, also: [6, 2, 9, 7, 4, 36, 8] },
+  traps: [{ v: 36, m: '¡Bien, 6 manzanas pesan como 36 fresas! Pero en ese platillo **ya hay 2 peras**. ¿Cuánto falta?' },
+    { v: 24, m: '6 × 4 = 24 sería si 1 manzana pesara como 1 pera. Pero **2 manzanas = 3 peras**: ¿a cuántas peras equivalen 6 manzanas?' },
+    { v: 9, m: '6 manzanas pesan como 9 peras, ¡bien! Pero te piden **fresas**, y ya hay 2 peras puestas.' },
+    { v: 7, m: '¡Bien, ya tienes las peras que faltan! Pero hay que poner **fresas**…' },
+    { v: 8, m: 'Ojo: 2 manzanas = **3** peras, así que las manzanas pesan **más** que las peras. ¿A cuántas peras equivalen 6 manzanas?' },
+    { v: 18, m: '¿Has multiplicado por 2? Cada pera pesa como **4** fresas.' },
+    { v: 12, m: 'Pásalo todo a una sola fruta, paso a paso: primero manzanas a peras.' },
+    { v: 16, m: '¿Has contado 6 manzanas como 6 peras? Recuerda: 2 manzanas = **3** peras.' },
+    { v: 34, m: 'Ojo: las 2 que ya hay son **peras**, no fresas. ¿Cuántas fresas pesan como 2 peras?' },
+    { v: 44, m: 'Las 2 peras ya puestas **ayudan** a equilibrar: hay que **quitar** su peso, no sumarlo.' },
+    { v: 32, m: '¿Cuántas fresas pesan las 2 peras que ya están puestas? Cada pera pesa como **4** fresas.' }],
+  why: '¿Y si en el otro platillo, en vez de 2 peras, hubiera **2 manzanas**?',
+  hints: ['Pásalo todo a **una sola fruta**. Empieza cambiando las manzanas por peras.',
+    '2 manzanas = 3 peras. 6 manzanas son **3 veces** 2 manzanas… ¿cuántas peras?',
+    '6 manzanas = 9 peras. En el otro platillo ya hay 2 peras: ¿cuántas peras faltan?',
+    'Faltan 7 peras, y cada pera pesa como 4 fresas.'],
+  answer: '28 fresas', idea: '**Cambia a una sola fruta**: pásalo todo a la misma unidad, paso a paso, y entonces ya puedes comparar y restar.',
+  steps: ['2 manzanas = 3 peras → 6 manzanas = **9 peras**.', 'En el otro platillo ya hay 2 peras: faltan 9 − 2 = **7 peras**.', '1 pera = 4 fresas → 7 peras = 7 × 4 = **28 fresas**.', 'Comprobación: 6 manzanas = 9 peras = 36 fresas, y 2 peras + 28 fresas = 8 + 28 = 36 fresas ✓'],
+  film: [
+    { clear: true, say: 'Para comparar, lo pasamos todo a una sola fruta. Primero las manzanas: dos manzanas pesan como tres peras. Seis manzanas son tres veces dos manzanas, así que pesan como nueve peras.', show: [{ t: 'row', k: 'a', items: ['🍎', '🍎', '=', '🍐', '🍐', '🍐'] }, { t: 'eq', k: 'e', x: '6 🍎 = 3 × 3 🍐 = **9 🍐**' }] },
+    { say: 'En el otro platillo ya hay dos peras. Para llegar a nueve, faltan siete peras.', show: [{ t: 'row', k: 'a', items: ['🍐', '🍐', '+', '?'] }, { t: 'eq', k: 'e', x: '9 − 2 = **7 🍐** que faltan' }] },
+    { say: 'Pero tenemos que poner fresas. Cada pera pesa como cuatro fresas: siete por cuatro, veintiocho fresas.', show: [{ t: 'row', k: 'a', items: ['🍐', '=', '🍓', '🍓', '🍓', '🍓'] }, { t: 'eq', k: 'e', x: '7 × 4 = **28 🍓**' }, { t: 'ans', x: '28 fresas' }] },
+    { say: 'Comprobamos con fresas: seis manzanas son nueve peras, treinta y seis fresas. Y dos peras más veintiocho fresas: ocho más veintiocho, treinta y seis. ¡Equilibrio!', show: [{ t: 'eq', k: 'e', x: '6 🍎 = 36 🍓 · 2 🍐 + 28 🍓 = 8 + 28 = **36 🍓** ✓' }] },
+    { clear: true, say: 'La idea clave: cambia a una sola fruta. Pásalo todo a la misma unidad, paso a paso, y ya puedes comparar.', show: [{ t: 'ans', x: '28 fresas' }, { t: 'idea', x: '**Cambia a una sola fruta**: pásalo todo a la misma unidad, paso a paso, y entonces ya puedes comparar y restar.' }] },
   ] },
 ];
 })();
