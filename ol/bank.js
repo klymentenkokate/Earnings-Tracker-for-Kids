@@ -411,6 +411,8 @@ function peri(stage) {   // batch 9 'perimetro': 3 equal squares in a row; 1 = n
   if (stage === 3) o += [0, 1, 2].map(i => `<text x="${x0 + i * s + s / 2}" y="${y0 + s / 2 + 10}" font-size="26" font-weight="900" text-anchor="middle" fill="#2b8a3e">36</text>`).join('');
   return o;
 }
+// --- loop helpers: candado ---
+// loop #1 (20 Dec 2026) · Nivel 1 · Mates T1 L4 "Comparo números" (ordenar cifras / el número más pequeño) + twist: tiene que ser PAR, y el 0 no puede ir delante
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -2714,6 +2716,35 @@ window.OL_BANK = [
     { say: 'Ahora el verde: ocho, dieciséis, veinticuatro… Los números que están en las dos listas se ven de dos colores. El primero es el veinticuatro, no el cuarenta y ocho.', show: [{ t: 'grid', k: 'g', n: 50, cols: 10, hl: R(6, 50, 6), hl2: R(8, 50, 8) }, { t: 'eq', k: 'e', x: 'Primer encuentro: **24 s** (¡no 6 × 8 = 48!)' }] },
     { say: 'Desde ahí, coinciden cada veinticuatro segundos: veinticuatro, cuarenta y ocho, setenta y dos, noventa y seis. El siguiente sería ciento veinte, que ya se pasa de cien.', show: [{ t: 'row', k: 'r', items: ['!24', '!48', '!72', '!96', '120 ✗'] }, { t: 'eq', k: 'e', x: 'Antes de 100: **4** veces' }, { t: 'ans', x: '4 veces' }] },
     { clear: true, say: 'La idea clave: busca el primer encuentro. El primer número que está en las dos listas marca el ritmo de todo lo demás.', show: [{ t: 'ans', x: '4 veces' }, { t: 'idea', x: '**Busca el primer encuentro**: el primer número que está en las dos listas (el mínimo común múltiplo) marca el ritmo.' }] },
+  ] },
+
+{ id: 'candado', level: 1, emoji: '🔐', title: 'El candado de Nora', cat: 'Ordenar con condiciones',
+  q: 'El candado de la bici de Nora se abre con un número de **cinco cifras** hecho con las cifras **3**, **0**, **7**, **5** y **1** (cada una, **una sola vez**).\n\nNora recuerda que es el número **par más pequeño** que se puede formar. ¿Cuál es la clave?',
+  qSay: 'El candado de la bici de Nora se abre con un número de cinco cifras hecho con las cifras tres, cero, siete, cinco y uno, cada una una sola vez. Nora recuerda que es el número par más pequeño que se puede formar. ¿Cuál es la clave?',
+  ask: '¿Cuál es la clave?', ph: 'Un número de cinco cifras', ans: { num: 13570, also: [3, 0, 7, 5, 1] },
+  traps: [{ v: 1357, m: '¡Ojo! «01357» empieza por 0, así que en realidad es el 1357: tiene solo **cuatro** cifras.' },
+    { v: 10357, m: 'Es el más pequeño de cinco cifras… pero termina en 7: ¿es **par**?' },
+    { v: 13750, m: 'Es par, ¡bien! Pero ¿puedes ordenar las otras cifras para que salga **más pequeño**?' },
+    { v: 75310, m: 'Ese es el **más grande** que es par. Nora busca el **más pequeño**.' },
+    { v: 75301, m: 'Ese es de los **más grandes** y además es impar. Nora busca el **más pequeño**, y **par**.' },
+    { v: 13507, m: 'Para que sea par, ¿en qué lugar tiene que estar el 0?' },
+    { v: 13057, m: 'Para que sea par, ¿en qué lugar tiene que estar el 0?' },
+    { v: 17530, m: 'Es par, pero ¿puedes hacerlo más pequeño?' },
+    { v: 15370, m: 'Es par, pero ¿puedes hacerlo más pequeño?' },
+    { v: 31570, m: 'Es par, pero ¿qué cifra conviene poner **delante** para que sea lo más pequeño posible?' },
+    { v: 10375, m: 'Termina en 5: ¿es **par**? Mira qué cifras pares tienes.' }],
+  why: '¿Y si Nora recordara que es el más pequeño posible **acabado en 5**?',
+  hints: ['Un número es **par** si termina en 0, 2, 4, 6 u 8. ¿Cuál de tus cifras es par?',
+    'La única cifra par es el **0**, así que el 0 tiene que ir **al final**.',
+    'Ahora ordena las otras cuatro cifras (3, 7, 5, 1) para que el número sea lo más pequeño posible.',
+    'Para que sea pequeño, la cifra más pequeña va **delante**: 1, luego 3, luego 5, luego 7…'],
+  answer: '13 570', idea: '**Primero la condición, luego ordena**: coloca primero la cifra que está obligada (aquí, el 0 al final) y ordena las demás de menor a mayor.',
+  steps: ['Cifras: 0, 1, 3, 5, 7. La única **par** es el **0**.', 'Para que el número sea par, tiene que **terminar en 0**.', 'Las demás, de menor a mayor, delante: 1, 3, 5, 7.', 'Clave: **13 570**. (El 10 357 es más pequeño, pero es impar; y «01357» solo tiene cuatro cifras.)'],
+  film: [
+    { clear: true, say: 'Las cifras del candado son tres, cero, siete, cinco y uno. Si solo buscáramos el número más pequeño, pondríamos el uno delante y luego el cero: diez mil trescientos cincuenta y siete. Pero, cuidado: ¿es par?', show: [{ t: 'row', k: 'r', items: ['3', '0', '7', '5', '1'] }, { t: 'eq', k: 'e', x: 'Más pequeño: 10 357… ¿termina en cifra **par**? ✗' }] },
+    { say: 'Un número es par si termina en cero, dos, cuatro, seis u ocho. De nuestras cifras, la única par es el cero. Así que el cero tiene que ir al final.', show: [{ t: 'row', k: 'r', items: ['_', '_', '_', '_', '!0'] }, { t: 'eq', k: 'e', x: 'Par → termina en **0**' }] },
+    { say: 'Ahora colocamos las otras cuatro de menor a mayor, la más pequeña delante: uno, tres, cinco, siete. La clave es trece mil quinientos setenta.', show: [{ t: 'row', k: 'r', items: ['1', '3', '5', '7', '!0'] }, { t: 'eq', k: 'e', x: '¡Y nada de «01357»: eso es el 1357, de cuatro cifras!' }, { t: 'ans', x: '13 570' }] },
+    { clear: true, say: 'La idea clave: primero coloca la cifra que está obligada, y después ordena las demás.', show: [{ t: 'ans', x: '13 570' }, { t: 'idea', x: '**Primero la condición, luego ordena**: coloca primero la cifra que está obligada (aquí, el 0 al final) y ordena las demás de menor a mayor.' }] },
   ] },
 ];
 })();

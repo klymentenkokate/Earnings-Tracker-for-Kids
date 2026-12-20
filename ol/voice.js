@@ -753,5 +753,10 @@ window.OL_VOICE = {
 "faros:0": "c2ac5bc462209abf.mp3",
 "faros:1": "baab776deef05a61.mp3",
 "faros:2": "a117591cb1c4daae.mp3",
-"faros:3": "61f30a4791ec5273.mp3"
+"faros:3": "61f30a4791ec5273.mp3",
+"candado:q": "53f5b4f655aa2cc0.mp3",
+"candado:0": "43c3aa5e865a0d09.mp3",
+"candado:1": "231e36facb27bca8.mp3",
+"candado:2": "9bc604d5ed62bb34.mp3",
+"candado:3": "d083811eabb56a32.mp3"
 };
