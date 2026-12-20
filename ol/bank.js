@@ -423,6 +423,8 @@ function peri(stage) {   // batch 9 'perimetro': 3 equal squares in a row; 1 = n
 // loop #5 (20 Dec 2026) · Nivel 1 · Mates T1 L2 "Los números de hasta siete cifras (I)" (ábacos, valor de posición) + twist: contar todos los números con 3 cuentas, sin dejarse ninguno
 // --- loop helpers: restocrece ---
 // loop #6 (20 Dec 2026) · Nivel 2 · Mates T4 L3 "Propiedad fundamental de la división" (24:6 = 12:3 = 72:18; 441:7 → 882:14) + twist: el cociente no cambia… pero el resto sí
+// --- loop helpers: signos ---
+// loop #7 (20 Dec 2026) · Nivel 3 · Mates T4 L5 "Operaciones combinadas" (primero × y :, luego + y −: 53 + 12 : 2 = 59; 33 − 15 : 5 + 10 × 2 = 50) + twist: elegir los signos para el mayor resultado; multiplicar por 1 no sirve
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -2894,6 +2896,34 @@ window.OL_BANK = [
     { say: 'Faltan veinte. El resto de verdad es veinte, que además es menor que cincuenta.', show: [{ t: 'eq', k: 'a', x: '47 = 5 × 9 + **2**' }, { t: 'eq', k: 'b', x: '470 = 50 × 9 + **20** ✓' }, { t: 'ans', x: '20' }] },
     { say: '¿Por qué? Si multiplicamos todo por diez, cada parte de la prueba se multiplica por diez: también el resto. Dos por diez, veinte.', show: [{ t: 'tbl', k: 't', head: true, rows: [['', 'dividendo', 'divisor', 'cociente', 'resto'], ['antes', '47', '5', '9', '2'], ['× 10', '470', '50', '!9', '!20']] }] },
     { clear: true, say: 'La idea clave: comprueba con la prueba de la división. El cociente se queda igual, pero el resto también se multiplica.', show: [{ t: 'ans', x: '20' }, { t: 'idea', x: '**Comprueba con la prueba**: dividendo = divisor × cociente + resto. Al multiplicar dividendo y divisor por 10, el cociente queda igual… ¡pero el resto también se multiplica por 10!' }] },
+  ] },
+
+{ id: 'signos', level: 3, emoji: '✖️', title: 'Signos entre 1 2 3 4 5', cat: 'Operaciones combinadas',
+  q: 'Escribe un signo **+**, **−** o **×** en cada hueco (sin paréntesis; puedes repetir signos):\n\n**1 □ 2 □ 3 □ 4 □ 5**\n\nRecuerda: **primero se hacen las multiplicaciones**, y luego las sumas y restas. ¿Cuál es el **mayor resultado** que puedes conseguir?',
+  qSay: 'Escribe un signo más, menos o por en cada hueco, sin paréntesis, entre los números uno, dos, tres, cuatro y cinco. Recuerda: primero se hacen las multiplicaciones, y luego las sumas y restas. ¿Cuál es el mayor resultado que puedes conseguir?',
+  ask: '¿Cuál es el mayor resultado?', ph: 'Un número', ans: { num: 121, also: [1, 2, 3, 4, 5, 120] },
+  traps: [{ v: 120, m: '¡Muy cerca! Ese 120 sale de multiplicarlo todo. ¿Seguro que no se puede superar? Fíjate en el primer número.' },
+    { v: 15, m: 'Sumar todo da 15. Multiplicar números grandes da **mucho más**.' },
+    { v: 63, m: '1 + 2 + 3 × 4 × 5 está bien… pero ¿y si el 2 también entra en la multiplicación?' },
+    { v: 62, m: 'Prueba a meter el 2 también en la multiplicación.' },
+    { v: 180, m: '¿Has hecho 1 + 2 primero, como si hubiera paréntesis? Sin paréntesis, **primero van las multiplicaciones**.' },
+    { v: 5, m: 'Eso parece la cuenta. Escribe el **número** que da como resultado.' },
+    { v: 60, m: '3 × 4 × 5 = 60, ¡bien! ¿Y si el 2 también entra en la multiplicación?' },
+    { v: 29, m: '1 × 2 × 3 × 4 + 5: has dejado el 5 fuera de la multiplicación. ¿Y si lo metes?' },
+    { v: 27, m: 'Prueba a juntar más números en **una sola** multiplicación larga.' },
+    { v: 30, m: 'Has dejado el 5 fuera de la multiplicación. ¿Y si lo metes?' }],
+  why: '¿Y si los números fueran **1 1 2 3 4**? ¿Dónde pondrías los + ahora?',
+  hints: ['Multiplicar números grandes hace crecer el resultado muchísimo: 3 × 4 × 5 = 60.',
+    'Prueba 1 × 2 × 3 × 4 × 5. ¿Cuánto da?',
+    'Mira el **1**: multiplicar por 1 deja el número **igual**. ¿Y si en vez de multiplicarlo lo **sumas**?',
+    '1 + 2 × 3 × 4 × 5: primero la multiplicación, 2 × 3 × 4 × 5 = 120… y luego +1.'],
+  answer: '121 (1 + 2 × 3 × 4 × 5)', idea: '**Cuidado con el 1**: multiplicar por 1 no cambia nada, pero sumar 1 sí suma. Y recuerda: primero las multiplicaciones.',
+  steps: ['Multiplicar números grandes crece mucho más que sumarlos: todo sumado da solo 15.', '1 × 2 × 3 × 4 × 5 = **120**.', 'Pero × 1 no cambia nada. Mejor **+ 1**: 1 + 2 × 3 × 4 × 5.', 'Primero la multiplicación: 2 × 3 × 4 × 5 = 120, y luego 1 + 120 = **121**.'],
+  film: [
+    { clear: true, say: 'Si ponemos todo sumas, sale solo quince. Las multiplicaciones hacen crecer mucho más: probemos a multiplicarlo todo.', show: [{ t: 'tbl', k: 't', head: true, rows: [['signos', 'resultado'], ['1 + 2 + 3 + 4 + 5', '15'], ['1 × 2 × 3 × 4 × 5', '120']] }] },
+    { say: 'Ciento veinte. Pero fíjate en el uno: multiplicar por uno deja el número igual. Ese primer por no aporta nada.', show: [{ t: 'tbl', k: 't', head: true, rows: [['signos', 'resultado'], ['1 + 2 + 3 + 4 + 5', '15'], ['1 × 2 × 3 × 4 × 5', '120']] }, { t: 'eq', k: 'e', x: '1 × 120 = 120 → ¡el × 1 no hace nada!' }] },
+    { say: 'Si en vez de multiplicar el uno lo sumamos, primero se hace la multiplicación, dos por tres por cuatro por cinco, ciento veinte, y luego más uno: ciento veintiuno.', show: [{ t: 'tbl', k: 't', head: true, rows: [['signos', 'resultado'], ['1 + 2 + 3 + 4 + 5', '15'], ['1 × 2 × 3 × 4 × 5', '120'], ['1 + 2 × 3 × 4 × 5', '!121']] }, { t: 'eq', k: 'e', x: '1 + 2 × 3 × 4 × 5 = 1 + 120 = **121**' }, { t: 'ans', x: '121' }] },
+    { clear: true, say: 'La idea clave: cuidado con el uno. Multiplicar por uno no cambia nada, pero sumar uno sí suma.', show: [{ t: 'ans', x: '121 (1 + 2 × 3 × 4 × 5)' }, { t: 'idea', x: '**Cuidado con el 1**: multiplicar por 1 no cambia nada, pero sumar 1 sí suma. Y recuerda: primero las multiplicaciones.' }] },
   ] },
 ];
 })();
