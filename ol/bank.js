@@ -480,6 +480,8 @@ function triMag(n, hl) {   // loop 'triangulo': numbers n = [a, b, c, x, y, z] (
 // loop #30 (20 Dec 2026) · Nivel 2 · Mates T4 división exacta (96 : 4) + T2 suma (contar de 4 en 4) + twist: el «más uno» de la valla (contar saltos ≠ contar números)
 // --- loop helpers: merienda ---
 // loop #31 (20 Dec 2026) · Nivel 3 · Mates T5 Problemas (dos datos, una pregunta) + T4 L5 operaciones combinadas + twist: no hace falta saber cada precio; sumar las dos compras da 5 de cada
+// --- loop helpers: persistencia ---
+// loop #32 (20 Dec 2026) · Nivel 4 · Mates T3 multiplicación (tablas, cálculo mental) + twist: la «persistencia» de un número; buscar con orden en vez de probar los 90
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3653,6 +3655,36 @@ window.OL_BANK = [
     { say: 'Cinco bocadillos y cinco zumos son cinco parejas de bocadillo y zumo. Veinticinco entre cinco, cinco euros cada pareja.', show: [{ t: 'eq', k: 'e', x: '5 × (🥪 + 🧃) = 25 € → 🥪 + 🧃 = 25 : 5 = **5 €**' }, { t: 'ans', x: '5 €' }] },
     { say: 'Y si quieres los precios: Ana se lleva un bocadillo más y un zumo menos que Bea, y paga un euro más. Así que el bocadillo cuesta un euro más que el zumo. Juntos suman cinco: tres euros el bocadillo y dos el zumo.', show: [{ t: 'eq', k: 'f', x: '🥪 = 3 €, 🧃 = 2 € · 3 × 3 + 2 × 2 = 13 ✓ · 2 × 3 + 3 × 2 = 12 ✓' }] },
     { clear: true, say: 'La idea clave: a veces no hace falta saberlo todo. Junta las dos compras y la pregunta se responde sola.', show: [{ t: 'ans', x: '5 €' }, { t: 'idea', x: '**Junta las dos compras**: 3 + 2 bocadillos y 2 + 3 zumos dan 5 de cada. 25 € : 5 = 5 € por cada pareja, sin calcular cada precio.' }] },
+  ] },
+
+{ id: 'persistencia', level: 4, emoji: '🔁', title: 'La máquina de multiplicar cifras', cat: 'Buscar con orden',
+  q: 'La máquina coge un número y **multiplica sus cifras**. Con el resultado vuelve a hacer lo mismo, y así hasta que queda **una sola cifra**.\n\nPor ejemplo: **39 → 27 → 14 → 4** (3 × 9 = 27, 2 × 7 = 14, 1 × 4 = 4). El 39 necesita **3 pasos**.\n\n¿Qué número de **dos cifras** necesita **más pasos** que todos los demás?',
+  qSay: 'La máquina coge un número y multiplica sus cifras. Con el resultado vuelve a hacer lo mismo, y así hasta que queda una sola cifra. Por ejemplo: treinta y nueve, veintisiete, catorce, cuatro. El treinta y nueve necesita tres pasos. ¿Qué número de dos cifras necesita más pasos que todos los demás?',
+  ask: '¿Qué número?', ph: 'Un número de dos cifras', ans: { num: 77, also: [49, 36, 18, 8, 4] },
+  traps: [{ v: 99, m: '99 → 81 → 8: solo **2 pasos**. Las cifras grandes no siempre dan más pasos. Prueba otros.' },
+    { v: 39, m: 'El 39 da 3 pasos. Hay **un** número que da más.' },
+    { v: 4, m: 'Ese es el número de **pasos** que da el ganador. Pero te preguntan **qué número** es.' },
+    { v: 98, m: '98 → 72 → 14 → 4: 3 pasos. Hay uno que da más.' },
+    { v: 88, m: '88 → 64 → 24 → 8: 3 pasos. Hay uno que da más.' },
+    { v: 97, m: '97 → 63 → 18 → 8: 3 pasos. Hay uno que da más.' },
+    { v: 49, m: '49 → 36 → 18 → 8: 3 pasos. ¡Muy cerca! Hay uno que da **un paso más**. Piensa hacia atrás.' },
+    { v: 69, m: '69 → 54 → 20 → 0: 3 pasos. Hay uno que da más.' },
+    { v: 79, m: '79 → 63 → 18 → 8: 3 pasos. Hay uno que da más.' },
+    { v: 89, m: '89 → 72 → 14 → 4: 3 pasos. Hay uno que da más.' },
+    { v: 78, m: '78 → 56 → 30 → 0: 3 pasos. Hay uno que da más.' },
+    { v: 3, m: 'Te preguntan **qué número**, no cuántos pasos.' }],
+  why: '¿Cuántos pasos necesita **679**?',
+  hints: ['No pruebes los 90 números a lo loco. Mira **hacia atrás**: el último paso siempre llega a una cifra.',
+    'Para dar muchos pasos, el resultado del primer paso también tiene que dar muchos pasos. ¿Qué números de dos cifras dan **3 pasos**? Por ejemplo 39, 49, 69, 88, 98…',
+    'Busca un número cuyas cifras multiplicadas den uno de esos números de 3 pasos. Por ejemplo, ¿qué cifras multiplicadas dan **49**?',
+    '7 × 7 = 49, y 49 → 36 → 18 → 8. Así que 77 → 49 → 36 → 18 → 8 son **4 pasos**.'],
+  answer: '77 (4 pasos: 77 → 49 → 36 → 18 → 8)', idea: '**Buscar con orden**: en vez de probar 90 números, piensa hacia atrás: ¿qué número da, en un paso, otro que ya necesita muchos pasos?',
+  steps: ['Muchos números de dos cifras dan 3 pasos (39, 49, 69, 88, 98…).', 'Para tener 4 pasos, el primer producto debe ser uno de esos números de 3 pasos… y tiene que salir de multiplicar **dos cifras** (como mucho 9 × 9 = 81).', 'El 49 da 3 pasos (49 → 36 → 18 → 8), y 49 = **7 × 7**.', 'Así que **77 → 49 → 36 → 18 → 8**: 4 pasos. De los números de 3 pasos, solo el 49 es producto de dos cifras, así que 77 es el **único** con 4.'],
+  film: [
+    { clear: true, say: 'Probemos algunos. Noventa y nueve: ochenta y uno, ocho. Solo dos pasos. Los números grandes no siempre dan más pasos.', show: [{ t: 'row', k: 'r1', items: ['99', '→ 81', '→ 8', '2 pasos'] }, { t: 'row', k: 'r2', items: ['39', '→ 27', '→ 14', '→ 4', '3 pasos'] }] },
+    { say: 'El cuarenta y nueve también da tres pasos: treinta y seis, dieciocho, ocho. Y el cuarenta y nueve sale de multiplicar siete por siete.', show: [{ t: 'row', k: 'r3', items: ['49', '→ 36', '→ 18', '→ 8', '3 pasos'] }, { t: 'eq', k: 'e', x: '49 = **7 × 7**' }] },
+    { say: 'Así que setenta y siete da un paso más: cuarenta y nueve, treinta y seis, dieciocho, ocho. Cuatro pasos. Ningún otro número de dos cifras llega a cuatro, porque los otros números de tres pasos no salen de multiplicar dos cifras.', show: [{ t: 'row', k: 'r4', items: ['!77', '→ 49', '→ 36', '→ 18', '→ 8', '4 pasos'] }, { t: 'ans', x: '77' }] },
+    { clear: true, say: 'La idea clave: en vez de probarlos todos, busca con orden y piensa hacia atrás.', show: [{ t: 'ans', x: '77' }, { t: 'idea', x: '**Buscar con orden**: en vez de probar 90 números, piensa hacia atrás: ¿qué número da, en un paso, otro que ya necesita muchos pasos?' }] },
   ] },
 ];
 })();

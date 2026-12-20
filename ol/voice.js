@@ -918,5 +918,10 @@ window.OL_VOICE = {
 "merienda:0": "7c84bae0c0e7ec89.mp3",
 "merienda:1": "4c2467a7cd57d33d.mp3",
 "merienda:2": "575bae05d9326ddf.mp3",
-"merienda:3": "30820397dab1d157.mp3"
+"merienda:3": "30820397dab1d157.mp3",
+"persistencia:q": "3d38867893bd0f03.mp3",
+"persistencia:0": "02f4a88926b898a3.mp3",
+"persistencia:1": "ee19ca7d54b2881b.mp3",
+"persistencia:2": "56dd35a45b245c9c.mp3",
+"persistencia:3": "1ad8dfdeb4533a4d.mp3"
 };
