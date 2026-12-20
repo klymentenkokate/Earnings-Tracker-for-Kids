@@ -488,6 +488,8 @@ function triMag(n, hl) {   // loop 'triangulo': numbers n = [a, b, c, x, y, z] (
 // loop #34 (20 Dec 2026) · Nivel 2 · Mates T4 L1 división con divisor de dos cifras / resto (365 : 7 = 52 r 1) + twist: el resto también cuenta; 52 semanas + 1 día que vuelve a ser lunes
 // --- loop helpers: ahorro ---
 // loop #35 (20 Dec 2026) · Nivel 3 · Mates T5 Problemas (varios pasos) + T4 división exacta + twist: la diferencia se acorta 4 + 6 = 10 € cada semana (una sube y la otra baja)
+// --- loop helpers: sieteunos ---
+// loop #36 (20 Dec 2026) · Nivel 4 · Mates T4 L1-2 división larga (bajar cifras, restos) + T3 multiplicación + twist: dividir 111…1 entre 7 bajando unos hasta que el resto sea 0
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3767,6 +3769,33 @@ window.OL_BANK = [
     { say: 'Cada semana Ana sube cuatro y Bea baja seis. Se acercan diez euros por semana.', show: [{ t: 'tbl', k: 't', head: true, rows: [['semana', '0', '1', '2', '3', '…', '6'], ['Ana', '35', '39', '43', '47', '…', '!59'], ['Bea', '95', '89', '83', '77', '…', '!59'], ['diferencia', '60', '50', '40', '30', '…', '!0']] }] },
     { say: 'Sesenta entre diez, seis semanas. Y ese día las dos tienen cincuenta y nueve euros.', show: [{ t: 'eq', k: 'b', x: '60 : (4 + 6) = 60 : 10 = **6** semanas' }, { t: 'ans', x: '6 semanas' }] },
     { clear: true, say: 'La idea clave: mira la diferencia. Si una sube y la otra baja, se acercan la suma de lo que cambian.', show: [{ t: 'ans', x: '6 semanas' }, { t: 'idea', x: '**Mira la diferencia**: en vez de seguir a cada una, sigue la **distancia** entre las dos. Si una sube y la otra baja, se acercan tanto como la **suma** de lo que cambia cada una.' }] },
+  ] },
+
+{ id: 'sieteunos', level: 4, emoji: '1️⃣', title: 'El 7 que da solo unos', cat: 'Sigue los restos',
+  q: 'Busca el número **más pequeño** que, multiplicado por **7**, da un resultado escrito **solo con unos** (como 11, 111, 1111…).\n\n¿Qué número es?',
+  qSay: 'Busca el número más pequeño que, multiplicado por siete, da un resultado escrito solo con unos, como once, ciento once, mil ciento once… ¿Qué número es?',
+  ask: '¿Qué número?', ph: 'Un número', ans: { num: 15873, also: [111111, 7, 1, 11, 111, 1111, 11111, 6] },
+  traps: [{ v: 111111, m: '¡111 111 es el resultado de unos! Pero te preguntan **qué número** multiplicas por 7 para llegar ahí.' },
+    { v: 1587, m: 'Comprueba: 1587 × 7 = 11 109. Casi… pero no son todo unos. Te falta una cifra.' },
+    { v: 158730, m: 'Comprueba: 158 730 × 7 = 1 111 110. Acaba en 0, no en 1.' },
+    { v: 1, m: '1 × 7 = 7, no es un 1.' },
+    { v: 6, m: '6 son los unos que tiene el resultado. Pero te preguntan el número que multiplicas por 7.' },
+    { v: 15874, m: 'Comprueba: 15 874 × 7 = 111 118. Te pasas un poco.' },
+    { v: 142857, m: 'Comprueba: 142 857 × 7 = 999 999. ¡Todo nueves, no unos!' },
+    { v: 7, m: '7 × 7 = 49, no es todo unos.' },
+    { v: 1111, m: '1111 no se puede dividir exactamente entre 7: 1111 : 7 = 158 y sobra 5.' }],
+  why: '¿Y cuál es el más pequeño que, multiplicado por **3**, da solo unos?',
+  hints: ['Al revés: buscas un número hecho solo de unos que se pueda **dividir exactamente entre 7**.',
+    'Prueba a dividir 11, 111, 1111… entre 7. ¿Sobra algo?',
+    'Haz la división larga de 111 111… entre 7 bajando un 1 cada vez, y para cuando el resto sea **0**. Los restos van: 4, 6, 5, 2…',
+    'Con **seis** unos el resto es 0: 111 111 : 7 = …'],
+  answer: '15 873 (15 873 × 7 = 111 111)', idea: '**Sigue los restos**: al dividir entre 7 bajando unos, el resto solo puede ser 0, 1, 2, 3, 4, 5 o 6, así que los restos acaban repitiéndose. Con el 7, antes de repetirse, aparece el 0.',
+  steps: ['Buscamos un número de solo unos que se divida exactamente entre 7.', '11 : 7 sobra 4 · 111 : 7 sobra 6 · 1111 : 7 sobra 5 · 11 111 : 7 sobra 2.', '111 111 : 7 = **15 873**, resto **0**. ¡Por fin!', 'Comprobación: 15 873 × 7 = 111 111 ✓. Es el más pequeño, porque con menos unos siempre sobra algo.'],
+  film: [
+    { clear: true, say: 'Le damos la vuelta: buscamos un número de solo unos que se divida exactamente entre siete. Probamos.', show: [{ t: 'tbl', k: 't', head: true, rows: [['número', '11', '111', '1111', '11 111', '111 111'], ['resto : 7', '4', '6', '5', '2', '?']] }] },
+    { say: 'Con seis unos, por fin, el resto es cero. Ciento once mil ciento once entre siete, quince mil ochocientos setenta y tres.', show: [{ t: 'tbl', k: 't', head: true, rows: [['número', '11', '111', '1111', '11 111', '111 111'], ['resto : 7', '4', '6', '5', '2', '!0']] }, { t: 'eq', k: 'e', x: '111 111 : 7 = **15 873**' }] },
+    { say: 'Comprobamos: quince mil ochocientos setenta y tres por siete, ciento once mil ciento once.', show: [{ t: 'eq', k: 'f', x: '15 873 × 7 = 111 111 ✓' }, { t: 'ans', x: '15 873' }] },
+    { clear: true, say: 'La idea clave: sigue los restos. Solo hay siete restos posibles, así que se acaban repitiendo; y con el siete, antes de repetirse, aparece el cero.', show: [{ t: 'ans', x: '15 873' }, { t: 'idea', x: '**Sigue los restos**: al dividir entre 7 bajando unos, el resto solo puede ser 0, 1, 2, 3, 4, 5 o 6, así que los restos acaban repitiéndose. Con el 7, antes de repetirse, aparece el 0.' }] },
   ] },
 ];
 })();
