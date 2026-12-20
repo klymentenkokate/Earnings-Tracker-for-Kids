@@ -494,6 +494,8 @@ function triMag(n, hl) {   // loop 'triangulo': numbers n = [a, b, c, x, y, z] (
 // loop #37 (20 Dec 2026) · Nivel 1 · Mates T1 el millón + T3 L1-3 multiplicación (60 × 60 × 24) + twist: un millón «suena» a muchísimo, pero en segundos son menos de 12 días
 // --- loop helpers: sesentaycuatro ---
 // loop #38 (20 Dec 2026) · Nivel 2 · Mates T3 L7 Potencias (base, exponente, 2⁵ = 2 × 2 × 2 × 2 × 2) + twist: un mismo número con muchas caras; agrupar los factores (2⁶ = (2 × 2)³ = (2 × 2 × 2)²)
+// --- loop helpers: peldanos ---
+// loop #39 (20 Dec 2026) · Nivel 3 · Mates T2 L1-3 la suma (sumas largas, propiedad asociativa: emparejar) + twist: suma 1 + 2 + … + n al revés; parar justo antes de pasarse
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3852,6 +3854,32 @@ window.OL_BANK = [
     { say: 'Si juntamos los doses de dos en dos, salen tres cuatros: cuatro al cubo. Si los juntamos de tres en tres, salen dos ochos: ocho al cuadrado. Y un número elevado a uno es él mismo: sesenta y cuatro elevado a uno es sesenta y cuatro.', show: [{ t: 'eq', k: 'b', x: '(2·2)(2·2)(2·2) = 4 × 4 × 4 = **4³**' }, { t: 'eq', k: 'c', x: '(2·2·2)(2·2·2) = 8 × 8 = **8²**' }] },
     { say: 'Las demás no valen sesenta y cuatro. Así que son tres.', show: [{ t: 'tbl', k: 't', head: true, rows: [['potencia', '4³', '8²', '64¹', '3⁴', '6²', '2⁸', '16²'], ['vale', '+64', '+64', '+64', '81', '36', '256', '256']] }, { t: 'ans', x: '3 potencias' }] },
     { clear: true, say: 'La idea clave: agrupa los factores. El sesenta y cuatro es a la vez un cuadrado y un cubo.', show: [{ t: 'ans', x: '3 potencias' }, { t: 'idea', x: '**Agrupa los factores**: seis doses se pueden juntar de dos en dos (4 × 4 × 4 = 4³) o de tres en tres (8 × 8 = 8²). ¡El 64 es a la vez un cuadrado y un cubo!' }] },
+  ] },
+
+{ id: 'peldanos', level: 3, emoji: '🧱', title: 'La escalera de cubos', cat: 'Empareja y estima',
+  q: 'Lía construye escaleras con cubos. Una escalera de **3 peldaños** se hace con **1 + 2 + 3 = 6** cubos (el primer peldaño tiene 1 cubo, el segundo 2, el tercero 3; cada peldaño es una columna de cubos).\n\nTiene **100 cubos**. ¿Cuántos peldaños tiene la escalera **más alta** que puede construir? (Le pueden sobrar cubos.)',
+  qSay: 'Lía construye escaleras con cubos. Una escalera de tres peldaños se hace con uno más dos más tres, seis cubos: el primer peldaño tiene un cubo, el segundo dos y el tercero tres; cada peldaño es una columna de cubos. Tiene cien cubos. ¿Cuántos peldaños tiene la escalera más alta que puede construir? Le pueden sobrar cubos.',
+  ask: '¿Cuántos peldaños?', ph: 'Un número', ans: { num: 13, also: [91, 105, 9, 100, 14, 1, 2, 3, 6] },
+  traps: [{ v: 14, m: 'Comprueba cuántos cubos necesita la escalera de 14 peldaños. ¿Le llegan los 100?' },
+    { v: 12, m: 'Con 12 peldaños todavía le sobran cubos. ¿Le llega para un peldaño más?' },
+    { v: 50, m: 'Eso sería si cada peldaño tuviera 2 cubos. Pero cada peldaño tiene **uno más** que el anterior.' },
+    { v: 33, m: 'Eso sería si cada peldaño tuviera 3 cubos. Pero cada peldaño tiene **uno más** que el anterior.' },
+    { v: 10, m: 'Con 10 peldaños usa solo 55 cubos. ¡Le sobran muchos!' },
+    { v: 91, m: '91 son los cubos que usa la escalera más alta, ¡bien! Pero te preguntan **cuántos peldaños** tiene.' },
+    { v: 105, m: '105 son los cubos que necesitaría para 14 peldaños. ¿Cuántos peldaños tiene la más alta que le llega?' },
+    { v: 9, m: '9 son los cubos que sobran. Te preguntan **cuántos peldaños** tiene la escalera.' }],
+  why: '¿Cuántos cubos **más** necesitaría Lía para hacer la escalera de 14 peldaños?',
+  hints: ['Ve sumando: 1, 1 + 2 = 3, 3 + 3 = 6, 6 + 4 = 10… ¿cuándo pasas de 100?',
+    'Truco de Gauss para ir rápido: 1 + 2 + … + 10 = (1 + 10) × 10 : 2 = **55**. (O sigue sumando de uno en uno.)',
+    'Sigue desde 55: + 11 = 66, + 12 = 78, + 13 = …',
+    '78 + 13 = **91** (cabe), 91 + 14 = 105 (se pasa).'],
+  answer: '13 peldaños (usa 91 cubos y le sobran 9)', idea: '**Empareja y estima**: 1 + 2 + … + n se calcula emparejando el primero con el último: (1 + n) × n : 2. Estima un n cercano y ajusta hasta quedarte justo debajo de 100.',
+  steps: ['La escalera de n peldaños usa 1 + 2 + … + n cubos.', '1 + … + 10 = 55. Seguimos: 66 (11), 78 (12), **91 (13)**, 105 (14).', 'Con 13 peldaños usa 91 cubos (le sobran 9). Con 14 necesitaría 105: no le llega.', 'La más alta tiene **13** peldaños.'],
+  film: [
+    { clear: true, say: 'Cada peldaño tiene un cubo más que el anterior. Vamos sumando hasta que se acaben los cien cubos.', show: [{ t: 'tbl', k: 't', head: true, rows: [['peldaños', '10', '11', '12', '13', '14'], ['cubos', '55', '66', '78', '?', '?']] }] },
+    { say: 'Con trece peldaños: noventa y uno. Cabe. Con catorce: ciento cinco. Se pasa de cien.', show: [{ t: 'tbl', k: 't', head: true, rows: [['peldaños', '10', '11', '12', '13', '14'], ['cubos', '55', '66', '78', '!91', '~105']] }] },
+    { say: 'Comprobamos con el truco de emparejar: uno más trece, catorce, por trece, entre dos: noventa y uno. Le sobran nueve cubos. La escalera más alta tiene trece peldaños.', show: [{ t: 'eq', k: 'e', x: '1 + 2 + … + 13 = (1 + 13) × 13 : 2 = **91** ≤ 100' }, { t: 'ans', x: '13 peldaños' }] },
+    { clear: true, say: 'La idea clave: empareja para sumar rápido, estima y ajusta hasta quedarte justo debajo de cien.', show: [{ t: 'ans', x: '13 peldaños' }, { t: 'idea', x: '**Empareja y estima**: 1 + 2 + … + n se calcula emparejando el primero con el último: (1 + n) × n : 2. Estima un n cercano y ajusta hasta quedarte justo debajo de 100.' }] },
   ] },
 ];
 })();
