@@ -923,5 +923,10 @@ window.OL_VOICE = {
 "persistencia:0": "02f4a88926b898a3.mp3",
 "persistencia:1": "ee19ca7d54b2881b.mp3",
 "persistencia:2": "56dd35a45b245c9c.mp3",
-"persistencia:3": "1ad8dfdeb4533a4d.mp3"
+"persistencia:3": "1ad8dfdeb4533a4d.mp3",
+"ochos:q": "09032cb3f0a5e8ca.mp3",
+"ochos:0": "24d27881a38b5d30.mp3",
+"ochos:1": "a097eb32ac26ecac.mp3",
+"ochos:2": "a531dba7c38bd386.mp3",
+"ochos:3": "a0b3bb629700a586.mp3"
 };

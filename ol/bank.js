@@ -482,6 +482,8 @@ function triMag(n, hl) {   // loop 'triangulo': numbers n = [a, b, c, x, y, z] (
 // loop #31 (20 Dec 2026) · Nivel 3 · Mates T5 Problemas (dos datos, una pregunta) + T4 L5 operaciones combinadas + twist: no hace falta saber cada precio; sumar las dos compras da 5 de cada
 // --- loop helpers: persistencia ---
 // loop #32 (20 Dec 2026) · Nivel 4 · Mates T3 multiplicación (tablas, cálculo mental) + twist: la «persistencia» de un número; buscar con orden en vez de probar los 90
+// --- loop helpers: ochos ---
+// loop #33 (20 Dec 2026) · Nivel 1 · Mates T2 L1-3 La suma (sumas en columna, llevar) + twist: juntar ochos para formar 888 y 88; la cifra de las unidades manda
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3685,6 +3687,30 @@ window.OL_BANK = [
     { say: 'El cuarenta y nueve también da tres pasos: treinta y seis, dieciocho, ocho. Y el cuarenta y nueve sale de multiplicar siete por siete.', show: [{ t: 'row', k: 'r3', items: ['49', '→ 36', '→ 18', '→ 8', '3 pasos'] }, { t: 'eq', k: 'e', x: '49 = **7 × 7**' }] },
     { say: 'Así que setenta y siete da un paso más: cuarenta y nueve, treinta y seis, dieciocho, ocho. Cuatro pasos. Ningún otro número de dos cifras llega a cuatro, porque los otros números de tres pasos no salen de multiplicar dos cifras.', show: [{ t: 'row', k: 'r4', items: ['!77', '→ 49', '→ 36', '→ 18', '→ 8', '4 pasos'] }, { t: 'ans', x: '77' }] },
     { clear: true, say: 'La idea clave: en vez de probarlos todos, busca con orden y piensa hacia atrás.', show: [{ t: 'ans', x: '77' }, { t: 'idea', x: '**Buscar con orden**: en vez de probar 90 números, piensa hacia atrás: ¿qué número da, en un paso, otro que ya necesita muchos pasos?' }] },
+  ] },
+
+{ id: 'ochos', level: 1, emoji: '8️⃣', title: 'Ocho ochos que suman mil', cat: 'Mira las unidades',
+  q: 'Escribe la cifra **8** exactamente **ocho veces** y pon signos **+** entre algunas de ellas para que la suma dé **1000**.\n\nPuedes juntar ochos para formar números más grandes, como **88** o **888**.\n\n¿Cuántos signos **+** necesitas? Responde solo con el número.',
+  qSay: 'Escribe la cifra ocho exactamente ocho veces y pon signos más entre algunas de ellas para que la suma dé mil. Puedes juntar ochos para formar números más grandes, como ochenta y ocho u ochocientos ochenta y ocho. ¿Cuántos signos más necesitas? Responde solo con el número.',
+  ask: '¿Cuántos signos +?', ph: 'Solo el número', ans: { num: 4, also: [888, 88, 8, 1000, 5] },
+  traps: [{ v: 7, m: 'Con 7 signos sumarías ocho ochos sueltos: 8 × 8 = 64. ¡Muy lejos de 1000! Junta algunos ochos.' },
+    { v: 8, m: 'Si has escrito la suma, ¡bien! Pero aquí te pido solo cuántos signos +. Y con 8 cifras solo caben 7 huecos.' },
+    { v: 3, m: 'Con 3 signos serían 4 números que acaban en 8: 4 × 8 = 32 acaba en 2, no en 0.' },
+    { v: 5, m: 'Con 5 signos serían 6 números que acaban en 8: 6 × 8 = 48 acaba en 8, no en 0.' },
+    { v: 2, m: 'Con 2 signos serían 3 números que acaban en 8: 3 × 8 = 24 acaba en 4, no en 0.' },
+    { v: 64, m: '64 es lo que suman ocho ochos sueltos. Te preguntan cuántos **signos +** pones.' }],
+  why: '¿Hay **otra forma** de hacerlo con ocho ochos?',
+  hints: ['Mira las **unidades**: cada número acaba en 8. ¿Cuántos 8 hay que sumar para que acabe en 0, como 1000?',
+    'Prueba con el más grande, **888**: falta 1000 − 888 = **112**, y te quedan **5 ochos**.',
+    '112 con 5 ochos: prueba con un **88**. ¿Cuánto falta y cuántos ochos te quedan?',
+    'Faltan 112 − 88 = 24 con 3 ochos: 8 + 8 + 8. Ahora cuenta los signos de 888 + 88 + 8 + 8 + 8.'],
+  answer: '4 signos: 888 + 88 + 8 + 8 + 8 = 1000', idea: '**Mira las unidades**: 1, 2, 3, 4, 5… números que acaban en 8 dan unidades de 8, 16, 24, 32, 40: solo con 5 acaba en 0. Con ocho ochos hay como mucho 8 números, así que tienen que ser exactamente **cinco**, y cinco números llevan **4** signos.',
+  steps: ['Empezamos por el más grande: 888. Faltan 1000 − 888 = 112, con 5 ochos.', 'Un 88: faltan 112 − 88 = 24, con 3 ochos.', '24 = 8 + 8 + 8. Total: **888 + 88 + 8 + 8 + 8 = 1000**.', 'Son 5 números, así que hay **4** signos +. (Comprobación: los cinco números acaban en 8, y 5 × 8 = 40 acaba en 0, como 1000.)'],
+  film: [
+    { clear: true, say: 'Empezamos por el más grande: ochocientos ochenta y ocho. Para llegar a mil faltan ciento doce, y nos quedan cinco ochos.', show: [{ t: 'row', k: 'r', items: ['!888', '+ ?', '= 1000'] }, { t: 'eq', k: 'a', x: '1000 − 888 = **112** · quedan 5 ochos' }] },
+    { say: 'Ponemos un ochenta y ocho: faltan veinticuatro, con tres ochos. Ocho más ocho más ocho, veinticuatro.', show: [{ t: 'eq', k: 'b', x: '112 − 88 = 24 = 8 + 8 + 8' }] },
+    { say: 'Ochocientos ochenta y ocho, más ochenta y ocho, más ocho, más ocho, más ocho: mil. Cinco números, cuatro signos más.', show: [{ t: 'row', k: 'r', items: ['888', '!+', '88', '!+', '8', '!+', '8', '!+', '8', '= 1000'] }, { t: 'ans', x: '4 signos +' }] },
+    { clear: true, say: 'La idea clave: mira las unidades. Cinco números que acaban en ocho suman algo que acaba en cero.', show: [{ t: 'ans', x: '4 signos +' }, { t: 'idea', x: '**Mira las unidades**: 1, 2, 3, 4, 5… números que acaban en 8 dan unidades de 8, 16, 24, 32, 40: solo con 5 acaba en 0. Con ocho ochos hay como mucho 8 números, así que tienen que ser exactamente **cinco**, y cinco números llevan **4** signos.' }] },
   ] },
 ];
 })();
