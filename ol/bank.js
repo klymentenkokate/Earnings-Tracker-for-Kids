@@ -476,6 +476,8 @@ function triMag(n, hl) {   // loop 'triangulo': numbers n = [a, b, c, x, y, z] (
 // loop #28 (20 Dec 2026) · Nivel 4 · Mates T3 L7 Potencias (2⁵, 10³, bases y exponentes) + T3 L3 multiplicar por 1000 + twist: 2¹⁰ = 1024 ≈ 1000, así que 2³⁰ ≈ 1000 × 1000 × 1000 (un poco más)
 // --- loop helpers: millon ---
 // loop #29 (20 Dec 2026) · Nivel 1 · Mates T1 L1 números de hasta siete cifras (el millón) + T3 L3 multiplicación por decenas, centenas y millares + twist: dos pasos; contar los ceros sin perderse
+// --- loop helpers: serie ---
+// loop #30 (20 Dec 2026) · Nivel 2 · Mates T4 división exacta (96 : 4) + T2 suma (contar de 4 en 4) + twist: el «más uno» de la valla (contar saltos ≠ contar números)
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3597,6 +3599,33 @@ window.OL_BANK = [
     { say: '¿Cuántos fajos de cinco mil hacen un millón? Cinco mil por dos, diez mil. Y diez mil por cien, un millón. Dos por cien, doscientos fajos.', show: [{ t: 'eq', k: 'a', x: '1 fajo = 100 × 50 € = **5000 €**' }, { t: 'row', k: 'r', items: ['5000', '× 2', '10 000', '× 100', '!1 000 000'] }, { t: 'eq', k: 'b', x: '2 × 100 = **200** fajos' }] },
     { say: 'Otra forma: un millón entre cincuenta son veinte mil billetes. Y veinte mil entre cien, doscientos fajos. Sale lo mismo.', show: [{ t: 'eq', k: 'c', x: '1 000 000 : 50 = 20 000 billetes → 20 000 : 100 = **200**' }, { t: 'ans', x: '200 fajos' }] },
     { clear: true, say: 'La idea clave: con números grandes, agrupa primero y cuenta los ceros con cuidado.', show: [{ t: 'ans', x: '200 fajos' }, { t: 'idea', x: '**Cuenta los ceros**: con números grandes, agrupa primero (un fajo = 5000 €) y luego mira cuántas veces cabe, contando los ceros con cuidado.' }] },
+  ] },
+
+{ id: 'serie', level: 2, emoji: '🪜', title: 'De cuatro en cuatro', cat: 'Saltos y números',
+  q: 'Lola escribe una lista de números que empieza en **3** y va **de 4 en 4**:\n\n**3, 7, 11, 15, 19, …**\n\nSigue hasta llegar al **99**. ¿En qué **lugar** de la lista está el 99? (El 3 está en el lugar 1, el 7 en el lugar 2…)',
+  qSay: 'Lola escribe una lista de números que empieza en tres y va de cuatro en cuatro: tres, siete, once, quince, diecinueve… Sigue hasta llegar al noventa y nueve. ¿En qué lugar de la lista está el noventa y nueve? El tres está en el lugar uno, el siete en el lugar dos…',
+  ask: '¿En qué lugar?', ph: 'Un número', ans: { num: 25, also: [96, 24, 4, 3, 99] },
+  traps: [{ v: 24, m: '¡Muy cerca! 24 cuenta algo, pero no es el lugar. Mira el principio de la lista: ¿el 7 está en el lugar 1 o en el 2?' },
+    { v: 96, m: '96 es la distancia del 3 al 99. ¿Cuántos saltos de 4 son?' },
+    { v: 33, m: 'La lista va de **4** en 4, no de 3 en 3.' },
+    { v: 26, m: 'Te pasas un poco. Comprueba con el principio de la lista: 3, 7, 11… ¿en qué lugar está cada uno?' },
+    { v: 23, m: 'Te faltan lugares. Cuenta los saltos (96 : 4) y piensa en dónde está el primer número.' },
+    { v: 97, m: '97 sería si cada salto fuera de 1. Pero la lista va de 4 en 4: ¿cuántos saltos son?' },
+    { v: 32, m: 'Divides entre 3. La lista va de **4** en 4.' },
+    { v: 100, m: '100 es el siguiente número, no un lugar. ¿Cuántos saltos de 4 hay hasta el 99?' },
+    { v: 99, m: '99 es el **número**. Te preguntan en qué **lugar** de la lista está.' }],
+  why: '¿Qué número está en el lugar **50**?',
+  hints: ['Comprueba con números pequeños: el 7 está a **1 salto** del 3 y ocupa el lugar **2**. El 11, a 2 saltos, en el lugar 3.',
+    'El lugar es siempre **saltos + 1**. ¿Cuántos saltos de 4 hay del 3 al 99?',
+    'Del 3 al 99 hay 99 − 3 = 96. Y 96 : 4 = **24** saltos.',
+    '24 saltos → lugar 24 + 1 = …'],
+  answer: 'El lugar 25', idea: '**Saltos y números**: en una lista que va de 4 en 4, el lugar de un número es **saltos + 1**, porque el primero ya ocupa un lugar sin saltar.',
+  steps: ['Del 3 al 99 hay 99 − 3 = 96.', '96 : 4 = **24** saltos de 4.', 'El 3 está en el lugar 1 (0 saltos), así que tras 24 saltos estamos en el lugar 24 + 1 = **25**.', 'Comprobación: 3 + 24 × 4 = 99 ✓.'],
+  film: [
+    { clear: true, say: 'Fíjate en los primeros: el tres está en el lugar uno, sin saltar. El siete, un salto, en el lugar dos. El once, dos saltos, en el lugar tres. El lugar es siempre saltos más uno.', show: [{ t: 'tbl', k: 't', head: true, rows: [['número', '3', '7', '11', '15'], ['saltos de 4', '0', '1', '2', '3'], ['lugar', '1', '2', '3', '4']] }] },
+    { say: '¿Cuántos saltos hay del tres al noventa y nueve? Noventa y nueve menos tres, noventa y seis. Y noventa y seis entre cuatro, veinticuatro saltos.', show: [{ t: 'eq', k: 'e', x: '99 − 3 = 96 → 96 : 4 = **24** saltos' }] },
+    { say: 'Veinticuatro saltos, más uno: el lugar veinticinco. Comprobamos: tres más veinticuatro por cuatro, noventa y nueve.', show: [{ t: 'eq', k: 'e', x: '99 − 3 = 96 → 96 : 4 = **24** saltos' }, { t: 'eq', k: 'f', x: 'lugar = 24 + 1 = **25** · 3 + 24 × 4 = 99 ✓' }, { t: 'ans', x: 'Lugar 25' }] },
+    { clear: true, say: 'La idea clave: saltos y números no son lo mismo. El lugar es saltos más uno.', show: [{ t: 'ans', x: 'Lugar 25' }, { t: 'idea', x: '**Saltos y números**: en una lista que va de 4 en 4, el lugar de un número es **saltos + 1**, porque el primero ya ocupa un lugar sin saltar.' }] },
   ] },
 ];
 })();
