@@ -415,6 +415,8 @@ function peri(stage) {   // batch 9 'perimetro': 3 equal squares in a row; 1 = n
 // loop #1 (20 Dec 2026) · Nivel 1 · Mates T1 L4 "Comparo números" (ordenar cifras / el número más pequeño) + twist: tiene que ser PAR, y el 0 no puede ir delante
 // --- loop helpers: escondida ---
 // loop #2 (20 Dec 2026) · Nivel 2 · Mates T4 L1-L2 "División con divisor de dos cifras" (dividendo = divisor × cociente) + twist: solo sabes la suma de dividendo y divisor
+// --- loop helpers: cuadcubo ---
+// loop #3 (20 Dec 2026) · Nivel 3 · Mates T3 L7 "Potencias" (cuadrados y cubos: 6³, 8³, 10³, bases de 49, 64, 121…) + twist: a la vez cuadrado y cubo
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -2778,6 +2780,31 @@ window.OL_BANK = [
     { say: 'Cada barra vale sesenta entre seis: diez. El divisor es diez, y el dividendo, cinco barras: cincuenta.', show: [{ t: 'row', k: 'd', label: 'divisor', items: ['!10'] }, { t: 'row', k: 'D', label: 'dividendo', items: ['10', '10', '10', '10', '10'] }, { t: 'eq', k: 'e', x: '60 : 6 = 10 → 5 × 10 = **50**' }, { t: 'ans', x: '50' }] },
     { say: 'Comprobamos: cincuenta entre diez da cinco, y cincuenta más diez da sesenta. ¡Perfecto!', show: [{ t: 'eq', k: 'e', x: '50 : 10 = **5** ✓ · 50 + 10 = **60** ✓' }] },
     { clear: true, say: 'La idea clave: dibuja con barras. Si uno es cinco veces el otro, el pequeño es una barra, el grande cinco, y juntos son seis barras iguales.', show: [{ t: 'ans', x: '50' }, { t: 'idea', x: '**Dibuja con barras**: si uno es «5 veces» el otro, el pequeño es 1 barra, el grande 5… y juntos son 6 barras iguales.' }] },
+  ] },
+
+{ id: 'cuadcubo', level: 3, emoji: '🧊', title: 'Cuadrado y cubo a la vez', cat: 'Hacer la lista corta',
+  q: 'Algunos números son **cuadrados**, como **49 = 7²**. Otros son **cubos**, como **27 = 3³**.\n\n¿Cuántos números del **1 al 1000** (los dos incluidos) son **a la vez** un cuadrado **y** un cubo?',
+  qSay: 'Algunos números son cuadrados, como cuarenta y nueve, que es siete al cuadrado. Otros son cubos, como veintisiete, que es tres al cubo. ¿Cuántos números del uno al mil, los dos incluidos, son a la vez un cuadrado y un cubo?',
+  ask: '¿Cuántos números?', ph: 'Un número', ans: { num: 3, also: [1, 64, 729] },
+  traps: [{ v: 2, m: '¡Casi! Te falta uno. Revisa todos los cubos, incluido el **1** (1 = 1 × 1 = 1 × 1 × 1), hasta el último.' },
+    { v: 31, m: 'Esos son todos los **cuadrados** hasta 1000. Pero tienen que ser **también** cubos.' },
+    { v: 10, m: 'Esos son todos los **cubos** hasta 1000. ¿Cuáles de ellos son **también** cuadrados?' },
+    { v: 41, m: 'Has sumado los cuadrados y los cubos. Buscamos los que son las dos cosas **a la vez**.' },
+    { v: 38, m: 'Esos son los que son cuadrado **o** cubo. Buscamos los que son las dos cosas **a la vez**.' },
+    { v: 4, m: '¿Has contado el 1000? 1000 = 10³ es un cubo, pero ¿es un cuadrado? ¿Qué número por sí mismo da 1000?' },
+    { v: 0, m: 'Sí que hay. Empieza por los más pequeños: ¿el 1? ¿el 64 = 4³?' }],
+  why: '¿Cuál es el **siguiente** número, después del 729, que es a la vez cuadrado y cubo?',
+  hints: ['Hay **muchos** más cuadrados que cubos. Escribe la lista **corta**: todos los cubos hasta 1000.',
+    'Los cubos: 1, 8, 27, 64, 125, 216, 343, 512, 729, 1000.',
+    'Ahora mira cuáles de esos son también cuadrados: ¿8 = algo × lo mismo? ¿64? ¿Y el 729? Prueba 23 × 23 y 27 × 27.',
+    '1 = 1 × 1, 64 = 8 × 8 y 729 = 27 × 27. ¿Y el 1000? 31 × 31 = 961 y 32 × 32 = 1024.'],
+  answer: '3 números (1, 64 y 729)', idea: '**Haz la lista corta**: cuando un número tiene que cumplir dos cosas, escribe la lista **más corta** y comprueba la otra condición en ella.',
+  steps: ['Cuadrados hasta 1000: ¡31! Cubos hasta 1000: solo **10**. Mejor la lista corta.', 'Cubos: 1, 8, 27, **64**, 125, 216, 343, 512, **729**, 1000.', '¿Cuáles son cuadrados? **1** = 1², **64** = 8², **729** = 27². El 1000 no (31² = 961, 32² = 1024).', 'Son **3**: 1, 64 y 729.'],
+  film: [
+    { clear: true, say: 'Del uno al mil hay treinta y un cuadrados, pero solo diez cubos. Así que escribimos la lista corta: los cubos.', show: [{ t: 'eq', k: 'e', x: 'cuadrados: **31** · cubos: **10** → ¡la lista corta!' }, { t: 'row', k: 'r', sm: true, items: ['1', '8', '27', '64', '125', '216', '343', '512', '729', '1000'] }] },
+    { say: 'Ahora preguntamos a cada cubo: ¿eres también un cuadrado? El uno sí: uno por uno. El sesenta y cuatro también: ocho por ocho.', show: [{ t: 'row', k: 'r', sm: true, items: ['!1', '8', '27', '!64', '125', '216', '343', '512', '729', '1000'] }, { t: 'eq', k: 'e', x: '1 = 1 × 1 · 64 = 8 × 8' }] },
+    { say: 'Y el setecientos veintinueve, que es nueve al cubo, también es veintisiete por veintisiete. ¿Y el mil? Treinta y uno por treinta y uno da novecientos sesenta y uno, y treinta y dos por treinta y dos ya se pasa. El mil no es cuadrado.', show: [{ t: 'row', k: 'r', sm: true, items: ['!1', '8', '27', '!64', '125', '216', '343', '512', '!729', '1000 ✗'] }, { t: 'eq', k: 'e', x: '729 = 27 × 27 · 31 × 31 = 961, 32 × 32 = 1024' }, { t: 'ans', x: '3 números' }] },
+    { clear: true, say: 'La idea clave: cuando un número tiene que cumplir dos cosas, escribe la lista más corta y comprueba la otra condición.', show: [{ t: 'ans', x: '3 números (1, 64 y 729)' }, { t: 'idea', x: '**Haz la lista corta**: cuando un número tiene que cumplir dos cosas, escribe la lista **más corta** y comprueba la otra condición en ella.' }] },
   ] },
 ];
 })();
