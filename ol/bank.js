@@ -492,6 +492,8 @@ function triMag(n, hl) {   // loop 'triangulo': numbers n = [a, b, c, x, y, z] (
 // loop #36 (20 Dec 2026) · Nivel 4 · Mates T4 L1-2 división larga (bajar cifras, restos) + T3 multiplicación + twist: dividir 111…1 entre 7 bajando unos hasta que el resto sea 0
 // --- loop helpers: segundos ---
 // loop #37 (20 Dec 2026) · Nivel 1 · Mates T1 el millón + T3 L1-3 multiplicación (60 × 60 × 24) + twist: un millón «suena» a muchísimo, pero en segundos son menos de 12 días
+// --- loop helpers: sesentaycuatro ---
+// loop #38 (20 Dec 2026) · Nivel 2 · Mates T3 L7 Potencias (base, exponente, 2⁵ = 2 × 2 × 2 × 2 × 2) + twist: un mismo número con muchas caras; agrupar los factores (2⁶ = (2 × 2)³ = (2 × 2 × 2)²)
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3824,6 +3826,32 @@ window.OL_BANK = [
     { say: 'Ahora vamos sumando días. Once días son novecientos cincuenta mil cuatrocientos segundos: todavía no llega al millón. Doce días ya se pasan.', show: [{ t: 'tbl', k: 't', head: true, rows: [['días', 'segundos'], ['10', '864 000'], ['11', '!950 400'], ['12', '~1 036 800']] }] },
     { say: 'Así que antes de llegar al millón pasan once días completos. Sobran cuarenta y nueve mil seiscientos segundos: unas trece horas y media.', show: [{ t: 'ans', x: '11 días completos' }] },
     { clear: true, say: 'La idea clave: cambia de unidad. Un millón de segundos son menos de doce días.', show: [{ t: 'ans', x: '11 días completos' }, { t: 'idea', x: '**Cambia de unidad**: un millón parece muchísimo, pero los segundos son muy pequeños. Agrupa: 60 segundos → 1 minuto, 60 minutos → 1 hora, 24 horas → 1 día.' }] },
+  ] },
+
+{ id: 'sesentaycuatro', level: 2, emoji: '🎭', title: 'El número de muchas caras', cat: 'Agrupa los factores',
+  q: '**2⁶** es multiplicar seis doses: 2 × 2 × 2 × 2 × 2 × 2.\n\nMira estas potencias:\n\n**4³,  8²,  3⁴,  6²,  2⁸,  64¹,  16²**\n\n¿**Cuántas** de ellas valen **exactamente lo mismo** que 2⁶? Responde con un número.',
+  qSay: 'Dos elevado a seis es multiplicar seis doses. Mira estas potencias: cuatro al cubo, ocho al cuadrado, tres a la cuarta, seis al cuadrado, dos a la octava, sesenta y cuatro elevado a uno y dieciséis al cuadrado. ¿Cuántas de ellas valen exactamente lo mismo que dos elevado a seis?',
+  ask: '¿Cuántas?', ph: 'Un número', ans: { num: 3, also: [64, 2, 6, 4, 8, 81, 36, 256, 16] },
+  traps: [{ v: 2, m: '¡Casi! Mira la de exponente 1.' },
+    { v: 64, m: '64 es lo que vale 2⁶, ¡bien! Ahora cuenta **cuántas** de la lista valen 64.' },
+    { v: 4, m: 'Te sobra una. Calcula cada potencia, sin adivinar.' },
+    { v: 5, m: 'Te sobran. Calcula con cuidado: 6² = 6 × 6, no 6 × 2.' },
+    { v: 1, m: 'Te faltan. Calcula todas, también la que tiene exponente 1.' },
+    { v: 0, m: '2⁶ = 64. ¿Ninguna vale 64? Prueba 4³ = 4 × 4 × 4.' },
+    { v: 6, m: '6 es el exponente de 2⁶. Cuenta cuántas potencias de la lista valen 64.' },
+    { v: 7, m: 'No todas valen lo mismo: 6² = 36, por ejemplo.' }],
+  why: '¿Cuántas formas hay de escribir **729** como potencia (base y exponente mayores que 1)?',
+  hints: ['Primero calcula 2⁶: 2 × 2 × 2 × 2 × 2 × 2 = **64**.',
+    'Ahora calcula cada potencia de la lista. Por ejemplo, 4³ = 4 × 4 × 4. Recuerda: un número elevado a 1 es él mismo.',
+    'Truco: **agrupa** los seis doses. De dos en dos: (2 × 2) × (2 × 2) × (2 × 2) = 4 × 4 × 4 = 4³. De tres en tres: (2 × 2 × 2) × (2 × 2 × 2) = 8 × 8 = 8².',
+    '4³ = 64 ✓, 8² = 64 ✓, 64¹ = 64 ✓. Las demás: 3⁴ = 81, 6² = 36, 2⁸ = 256, 16² = 256.'],
+  answer: '3 (4³, 8² y 64¹)', idea: '**Agrupa los factores**: seis doses se pueden juntar de dos en dos (4 × 4 × 4 = 4³) o de tres en tres (8 × 8 = 8²). ¡El 64 es a la vez un cuadrado y un cubo!',
+  steps: ['2⁶ = 2 × 2 × 2 × 2 × 2 × 2 = **64**.', 'De dos en dos: (2·2)(2·2)(2·2) = 4 × 4 × 4 = **4³** = 64 ✓. De tres en tres: (2·2·2)(2·2·2) = 8 × 8 = **8²** = 64 ✓. Y **64¹** = 64 ✓.', 'Las demás no: 3⁴ = 81, 6² = 36, 2⁸ = 256, 16² = 256.', 'Valen lo mismo que 2⁶: **3** potencias.'],
+  film: [
+    { clear: true, say: 'Dos elevado a seis son seis doses multiplicados: sesenta y cuatro.', show: [{ t: 'eq', k: 'a', x: '2⁶ = 2 × 2 × 2 × 2 × 2 × 2 = **64**' }] },
+    { say: 'Si juntamos los doses de dos en dos, salen tres cuatros: cuatro al cubo. Si los juntamos de tres en tres, salen dos ochos: ocho al cuadrado. Y un número elevado a uno es él mismo: sesenta y cuatro elevado a uno es sesenta y cuatro.', show: [{ t: 'eq', k: 'b', x: '(2·2)(2·2)(2·2) = 4 × 4 × 4 = **4³**' }, { t: 'eq', k: 'c', x: '(2·2·2)(2·2·2) = 8 × 8 = **8²**' }] },
+    { say: 'Las demás no valen sesenta y cuatro. Así que son tres.', show: [{ t: 'tbl', k: 't', head: true, rows: [['potencia', '4³', '8²', '64¹', '3⁴', '6²', '2⁸', '16²'], ['vale', '+64', '+64', '+64', '81', '36', '256', '256']] }, { t: 'ans', x: '3 potencias' }] },
+    { clear: true, say: 'La idea clave: agrupa los factores. El sesenta y cuatro es a la vez un cuadrado y un cubo.', show: [{ t: 'ans', x: '3 potencias' }, { t: 'idea', x: '**Agrupa los factores**: seis doses se pueden juntar de dos en dos (4 × 4 × 4 = 4³) o de tres en tres (8 × 8 = 8²). ¡El 64 es a la vez un cuadrado y un cubo!' }] },
   ] },
 ];
 })();
