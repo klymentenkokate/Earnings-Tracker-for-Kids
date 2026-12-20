@@ -484,6 +484,8 @@ function triMag(n, hl) {   // loop 'triangulo': numbers n = [a, b, c, x, y, z] (
 // loop #32 (20 Dec 2026) · Nivel 4 · Mates T3 multiplicación (tablas, cálculo mental) + twist: la «persistencia» de un número; buscar con orden en vez de probar los 90
 // --- loop helpers: ochos ---
 // loop #33 (20 Dec 2026) · Nivel 1 · Mates T2 L1-3 La suma (sumas en columna, llevar) + twist: juntar ochos para formar 888 y 88; la cifra de las unidades manda
+// --- loop helpers: lunes ---
+// loop #34 (20 Dec 2026) · Nivel 2 · Mates T4 L1 división con divisor de dos cifras / resto (365 : 7 = 52 r 1) + twist: el resto también cuenta; 52 semanas + 1 día que vuelve a ser lunes
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3711,6 +3713,31 @@ window.OL_BANK = [
     { say: 'Ponemos un ochenta y ocho: faltan veinticuatro, con tres ochos. Ocho más ocho más ocho, veinticuatro.', show: [{ t: 'eq', k: 'b', x: '112 − 88 = 24 = 8 + 8 + 8' }] },
     { say: 'Ochocientos ochenta y ocho, más ochenta y ocho, más ocho, más ocho, más ocho: mil. Cinco números, cuatro signos más.', show: [{ t: 'row', k: 'r', items: ['888', '!+', '88', '!+', '8', '!+', '8', '!+', '8', '= 1000'] }, { t: 'ans', x: '4 signos +' }] },
     { clear: true, say: 'La idea clave: mira las unidades. Cinco números que acaban en ocho suman algo que acaba en cero.', show: [{ t: 'ans', x: '4 signos +' }, { t: 'idea', x: '**Mira las unidades**: 1, 2, 3, 4, 5… números que acaban en 8 dan unidades de 8, 16, 24, 32, 40: solo con 5 acaba en 0. Con ocho ochos hay como mucho 8 números, así que tienen que ser exactamente **cinco**, y cinco números llevan **4** signos.' }] },
+  ] },
+
+{ id: 'lunes', level: 2, emoji: '📅', title: 'Un año de lunes', cat: 'El resto también cuenta',
+  q: 'Un año normal tiene **365 días**. Imagina un año que **empieza en lunes** (el 1 de enero es lunes).\n\n¿Cuántos **lunes** tiene ese año?',
+  qSay: 'Un año normal tiene trescientos sesenta y cinco días. Imagina un año que empieza en lunes: el uno de enero es lunes. ¿Cuántos lunes tiene ese año?',
+  ask: '¿Cuántos lunes?', ph: 'Un número', ans: { num: 53, also: [365, 7, 52, 1, 364] },
+  traps: [{ v: 52, m: 'Eso son las 52 semanas completas. Pero 52 × 7 = 364, y el año tiene 365 días. ¿Qué pasa con el día que sobra?' },
+    { v: 51, m: 'Te faltan lunes. Cada semana completa trae uno, y hay más de 50 semanas.' },
+    { v: 54, m: 'Te pasas. El lunes número 54 caería en el día 372, y el año solo tiene 365 días.' },
+    { v: 48, m: '12 meses × 4 lunes = 48, pero los meses no tienen 4 semanas justas: muchos tienen 5 lunes. Cuenta las semanas del año.' },
+    { v: 365, m: '365 son los días. ¿Cuántos de ellos son lunes?' },
+    { v: 1, m: 'El 1 es lo que sobra al dividir. ¿Cuántos lunes tiene el año?' },
+    { v: 7, m: 'Una semana tiene 7 días. ¿Cuántas semanas hay en 365 días?' }],
+  why: '¿Y si fuera un año **bisiesto** (366 días) que empieza en lunes? ¿Qué días de la semana salen 53 veces? (Pista: 366 = 52 × 7 + 2.)',
+  hints: ['Cada **7 días** hay un lunes. ¿Cuántas semanas completas caben en 365 días?',
+    '365 : 7 = **52** y sobra **1** día.',
+    'Las 52 semanas completas, empezando en lunes, traen 52 lunes. ¿Y el día que sobra, el día 365?',
+    'El día 365 viene justo después de 52 semanas exactas desde el 1 de enero (el día 364 es domingo), así que es lunes. ¿Cuánto es 52 + 1?'],
+  answer: '53 lunes', idea: '**El resto también cuenta**: 365 = 52 × 7 + 1. Las 52 semanas traen 52 lunes, y el día que sobra vuelve a ser **lunes**: 53.',
+  steps: ['365 : 7 = **52**, resto **1**: 52 semanas completas y 1 día más.', 'La semana 1 va del lunes 1 al domingo 7; las 52 semanas acaban en domingo, el día 364. Eso son **52 lunes**.', 'El día que sobra, el 365, es el siguiente a un domingo: **¡lunes!**', '52 + 1 = **53** lunes.'],
+  film: [
+    { clear: true, say: 'Trescientos sesenta y cinco entre siete: cincuenta y dos semanas, y sobra un día.', show: [{ t: 'eq', k: 'a', x: '365 : 7 = **52**, resto **1**' }] },
+    { say: 'Cada semana empieza en lunes y acaba en domingo. Las cincuenta y dos semanas traen cincuenta y dos lunes, y acaban el día trescientos sesenta y cuatro, en domingo.', show: [{ t: 'tbl', k: 't', head: true, rows: [['semana', 'L', '…', 'D'], ['1', '1', '…', '7'], ['2', '8', '…', '14'], ['…', '…', '…', '…'], ['52', '358', '…', '364']] }] },
+    { say: 'El día que sobra, el trescientos sesenta y cinco, va después de un domingo: es lunes. Cincuenta y dos más uno, cincuenta y tres lunes.', show: [{ t: 'eq', k: 'b', x: 'día 365 = **lunes** → 52 + 1 = **53**' }, { t: 'ans', x: '53 lunes' }] },
+    { clear: true, say: 'La idea clave: el resto también cuenta. El día que sobra vuelve a ser lunes.', show: [{ t: 'ans', x: '53 lunes' }, { t: 'idea', x: '**El resto también cuenta**: 365 = 52 × 7 + 1. Las 52 semanas traen 52 lunes, y el día que sobra vuelve a ser **lunes**: 53.' }] },
   ] },
 ];
 })();
