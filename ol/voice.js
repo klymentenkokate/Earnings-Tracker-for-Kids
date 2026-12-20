@@ -893,5 +893,10 @@ window.OL_VOICE = {
 "manchas:0": "95c0f431062d0e96.mp3",
 "manchas:1": "f9128058f4a4e315.mp3",
 "manchas:2": "baa46d74face883b.mp3",
-"manchas:3": "acbdec0ab21e018e.mp3"
+"manchas:3": "acbdec0ab21e018e.mp3",
+"examen:q": "8cdaa98f6bd6861f.mp3",
+"examen:0": "1dc8808603051620.mp3",
+"examen:1": "51b9ae421c69062e.mp3",
+"examen:2": "f6521cb73d2d3460.mp3",
+"examen:3": "265bb5792e3f9983.mp3"
 };

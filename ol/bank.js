@@ -470,6 +470,8 @@ function triMag(n, hl) {   // loop 'triangulo': numbers n = [a, b, c, x, y, z] (
 // loop #25 (20 Dec 2026) · Nivel 1 · Mates T4 división con resto + T5 p31 (Asier 1.270 : 18 = 70 r 10 → faltan 8) + twist: lo que falta no es el resto, es divisor − resto
 // --- loop helpers: manchas ---
 // loop #26 (20 Dec 2026) · Nivel 2 · Mates T3 L4 multiplicación por una cifra (llevadas) + T3 L2 "factor que falta" + twist: dos cifras tapadas; acotar entre qué números cae el producto
+// --- loop helpers: examen ---
+// loop #27 (20 Dec 2026) · Nivel 3 · Mates T5 p30 (Pau 13 + 12 = 25, Marc 17 + 17 = 34: comparar puntuaciones) + T3 L6 operaciones combinadas + twist: cambiar un fallo por un acierto suma 7, no 5
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3510,6 +3512,34 @@ window.OL_BANK = [
     { say: 'Sesenta y siete por nueve, seiscientos tres. Setenta y siete por nueve, seiscientos noventa y tres. Sesenta y seis por nueve se queda corto y setenta y ocho se pasa. Así que el número está entre sesenta y siete y setenta y siete.', show: [{ t: 'eq', k: 'e', x: '■4 × 9 = **6**■6 → entre 600 y 699' }, { t: 'eq', k: 'f', x: '66 × 9 = 594 ✗ · 67 × 9 = 603 · 77 × 9 = 693 · 78 × 9 = 702 ✗' }] },
     { say: 'Y tiene que acabar en cuatro. Entre sesenta y siete y setenta y siete solo está el setenta y cuatro. Setenta y cuatro por nueve, seiscientos sesenta y seis.', show: [{ t: 'row', k: 'r', items: ['~64', '!74', '~84'] }, { t: 'eq', k: 'g', x: '**74** × 9 = **666** ✓' }, { t: 'ans', x: '74' }] },
     { clear: true, say: 'La idea clave: acotar. Si sabes dónde cae el resultado, sabes dónde está el factor.', show: [{ t: 'ans', x: '74' }, { t: 'idea', x: '**Acotar**: si sabes entre qué números está el resultado, sabes entre qué números está el factor. Luego solo quedan uno o dos candidatos.' }] },
+  ] },
+
+{ id: 'examen', level: 3, emoji: '📝', title: 'El concurso con puntos negativos', cat: 'Cambiar uno por otro',
+  q: 'En un concurso de **20 preguntas**, cada **acierto** suma **5 puntos** y cada **fallo** resta **2 puntos**.\n\nLucía contestó **las 20** preguntas y sacó **51 puntos**.\n\n¿Cuántas preguntas **acertó**?',
+  qSay: 'En un concurso de veinte preguntas, cada acierto suma cinco puntos y cada fallo resta dos puntos. Lucía contestó las veinte preguntas y sacó cincuenta y un puntos. ¿Cuántas preguntas acertó?',
+  ask: '¿Cuántas acertó?', ph: 'Un número', ans: { num: 13, also: [7, 20, 65, 14, 51, 100, 49, 5] },
+  traps: [{ v: 10, m: 'Ojo: 51 : 5 no sirve, porque los fallos **restan**. Prueba con 10 aciertos y mira cuántos puntos salen.' },
+    { v: 11, m: 'Comprueba: 11 aciertos y 9 fallos dan 55 − 18 = 37 puntos. Le faltan.' },
+    { v: 7, m: 'Has encontrado los **fallos**, ¡bien! Te preguntan los **aciertos**.' },
+    { v: 15, m: 'Comprueba: 15 aciertos y 5 fallos dan 75 − 10 = 65 puntos. Se pasa.' },
+    { v: 12, m: 'Comprueba: 12 aciertos y 8 fallos dan 60 − 16 = 44 puntos. Todavía le faltan puntos.' },
+    { v: 14, m: 'Comprueba: 14 aciertos y 6 fallos dan 70 − 12 = 58 puntos. Se pasa.' },
+    { v: 49, m: '49 son los puntos que le **faltan** para los 100, no las preguntas acertadas. ¿Cuánto pierde cada vez que un acierto pasa a fallo?' },
+    { v: 17, m: 'Acierto y fallo no se compensan 5 − 2. Un fallo no solo resta 2: también te quita los 5 que sumaba el acierto.' },
+    { v: 100, m: '100 serían los puntos si acertara todas. ¿Cuántas acertó de verdad?' },
+    { v: 51, m: '51 son los puntos, no las preguntas acertadas.' }],
+  why: '¿Y si hubiera sacado **23 puntos**?',
+  hints: ['Imagina que las acierta **todas**: ¿cuántos puntos tendría?',
+    'Con 20 aciertos tendría 100 puntos. Pero tiene 51: le faltan **49**.',
+    'Cada vez que un acierto se convierte en fallo, pierde los 5 que sumaba **y además** le restan 2: pierde **7** puntos.',
+    '49 : 7 = 7 fallos. Entonces, aciertos = 20 − 7 = …'],
+  answer: '13 aciertos', idea: '**Cambiar uno por otro**: empieza suponiendo que todo es acierto y mira cuánto pierdes cada vez que cambias un acierto por un fallo (5 + 2 = 7).',
+  steps: ['Si acertara las 20: 20 × 5 = **100** puntos.', 'Tiene 51 → le faltan 100 − 51 = **49**.', 'Cada fallo en vez de acierto quita 5 + 2 = **7** → 49 : 7 = **7** fallos.', 'Aciertos = 20 − 7 = **13**. Prueba: 13 × 5 − 7 × 2 = 65 − 14 = 51 ✓.'],
+  film: [
+    { clear: true, say: 'Imaginemos que Lucía las acierta todas: veinte por cinco, cien puntos. Pero tiene cincuenta y uno. Le faltan cuarenta y nueve.', show: [{ t: 'eq', k: 'a', x: '20 aciertos → 20 × 5 = **100**' }, { t: 'eq', k: 'b', x: '100 − 51 = **49** de menos' }] },
+    { say: 'Cada vez que cambiamos un acierto por un fallo, pierde los cinco que ganaba y además le restan dos. Pierde siete. Cuarenta y nueve entre siete, siete fallos.', show: [{ t: 'eq', k: 'b', x: '100 − 51 = **49** de menos' }, { t: 'row', k: 'r', items: ['acierto → fallo', '− 5', '− 2', '!= − 7'] }, { t: 'eq', k: 'c', x: '49 : 7 = **7** fallos' }] },
+    { say: 'Veinte menos siete, trece aciertos. Comprobamos: trece por cinco, sesenta y cinco; menos siete por dos, catorce. Cincuenta y uno.', show: [{ t: 'eq', k: 'c', x: '49 : 7 = **7** fallos → 20 − 7 = **13** aciertos' }, { t: 'eq', k: 'd', x: '13 × 5 − 7 × 2 = 65 − 14 = **51** ✓' }, { t: 'ans', x: '13 aciertos' }] },
+    { clear: true, say: 'La idea clave: supón que todo es acierto y cuenta cuánto pierdes con cada cambio. ¡Siete, no cinco!', show: [{ t: 'ans', x: '13 aciertos' }, { t: 'idea', x: '**Cambiar uno por otro**: empieza suponiendo que todo es acierto y mira cuánto pierdes cada vez que cambias un acierto por un fallo (5 + 2 = 7).' }] },
   ] },
 ];
 })();
