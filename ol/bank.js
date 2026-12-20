@@ -486,6 +486,8 @@ function triMag(n, hl) {   // loop 'triangulo': numbers n = [a, b, c, x, y, z] (
 // loop #33 (20 Dec 2026) · Nivel 1 · Mates T2 L1-3 La suma (sumas en columna, llevar) + twist: juntar ochos para formar 888 y 88; la cifra de las unidades manda
 // --- loop helpers: lunes ---
 // loop #34 (20 Dec 2026) · Nivel 2 · Mates T4 L1 división con divisor de dos cifras / resto (365 : 7 = 52 r 1) + twist: el resto también cuenta; 52 semanas + 1 día que vuelve a ser lunes
+// --- loop helpers: ahorro ---
+// loop #35 (20 Dec 2026) · Nivel 3 · Mates T5 Problemas (varios pasos) + T4 división exacta + twist: la diferencia se acorta 4 + 6 = 10 € cada semana (una sube y la otra baja)
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3738,6 +3740,33 @@ window.OL_BANK = [
     { say: 'Cada semana empieza en lunes y acaba en domingo. Las cincuenta y dos semanas traen cincuenta y dos lunes, y acaban el día trescientos sesenta y cuatro, en domingo.', show: [{ t: 'tbl', k: 't', head: true, rows: [['semana', 'L', '…', 'D'], ['1', '1', '…', '7'], ['2', '8', '…', '14'], ['…', '…', '…', '…'], ['52', '358', '…', '364']] }] },
     { say: 'El día que sobra, el trescientos sesenta y cinco, va después de un domingo: es lunes. Cincuenta y dos más uno, cincuenta y tres lunes.', show: [{ t: 'eq', k: 'b', x: 'día 365 = **lunes** → 52 + 1 = **53**' }, { t: 'ans', x: '53 lunes' }] },
     { clear: true, say: 'La idea clave: el resto también cuenta. El día que sobra vuelve a ser lunes.', show: [{ t: 'ans', x: '53 lunes' }, { t: 'idea', x: '**El resto también cuenta**: 365 = 52 × 7 + 1. Las 52 semanas traen 52 lunes, y el día que sobra vuelve a ser **lunes**: 53.' }] },
+  ] },
+
+{ id: 'ahorro', level: 3, emoji: '🐷', title: 'Una ahorra, la otra gasta', cat: 'Mira la diferencia',
+  q: '**Ana** tiene **35 €** y cada semana **ahorra 4 €**.\n**Bea** tiene **95 €** y cada semana **gasta 6 €**.\n\n¿Dentro de **cuántas semanas** tendrán las dos **el mismo dinero**?',
+  qSay: 'Ana tiene treinta y cinco euros y cada semana ahorra cuatro euros. Bea tiene noventa y cinco euros y cada semana gasta seis euros. ¿Dentro de cuántas semanas tendrán las dos el mismo dinero?',
+  ask: '¿Cuántas semanas?', ph: 'Un número', ans: { num: 6, also: [60, 10, 59, 35, 95, 4, 24, 36, 20] },
+  traps: [{ v: 30, m: 'Has restado 6 − 4 = 2 (60 : 2). Pero una sube y la otra baja: ¿se acercan restando o sumando?' },
+    { v: 15, m: 'Has contado solo lo que ahorra Ana (60 : 4). Pero Bea también se acerca, porque gasta 6 € cada semana.' },
+    { v: 10, m: 'Has contado solo lo que gasta Bea (60 : 6). Pero Ana también se acerca, porque ahorra 4 € cada semana.' },
+    { v: 59, m: '59 € es lo que tendrá cada una ese día, ¡bien! Pero te preguntan **cuántas semanas** pasan.' },
+    { v: 60, m: '60 € es la diferencia de hoy. ¿Cuántas semanas tarda en desaparecer?' },
+    { v: 24, m: 'Eso es dinero, no semanas.' },
+    { v: 36, m: 'Eso es dinero, no semanas.' },
+    { v: 5, m: 'Comprueba: en 5 semanas Ana tiene 35 + 20 = 55 € y Bea 95 − 30 = 65 €. Todavía no.' },
+    { v: 7, m: 'Comprueba: en 7 semanas Ana tiene 35 + 28 = 63 € y Bea 95 − 42 = 53 €. Ya se han cruzado.' }],
+  why: '¿Y si Bea, en vez de gastar 6 €, **ahorrara 1 €** cada semana?',
+  hints: ['Hoy, ¿cuánto dinero **más** tiene Bea que Ana?',
+    'Bea tiene 95 − 35 = **60 €** más.',
+    'Cada semana Ana sube 4 € y Bea baja 6 €. ¿En cuánto se acorta la diferencia cada semana?',
+    'Se acorta 4 + 6 = **10 €** cada semana. 60 : 10 = …'],
+  answer: '6 semanas (las dos tendrán 59 €)', idea: '**Mira la diferencia**: en vez de seguir a cada una, sigue la **distancia** entre las dos. Si una sube y la otra baja, se acercan tanto como la **suma** de lo que cambia cada una.',
+  steps: ['Hoy la diferencia es 95 − 35 = **60 €**.', 'Cada semana Ana sube 4 y Bea baja 6: se acercan 4 + 6 = **10 €**.', '60 : 10 = **6** semanas.', 'Comprobación: Ana 35 + 6 × 4 = 59 €, Bea 95 − 6 × 6 = 59 € ✓.'],
+  film: [
+    { clear: true, say: 'Hoy Bea tiene sesenta euros más que Ana.', show: [{ t: 'eq', k: 'a', x: '95 − 35 = **60 €** de diferencia' }] },
+    { say: 'Cada semana Ana sube cuatro y Bea baja seis. Se acercan diez euros por semana.', show: [{ t: 'tbl', k: 't', head: true, rows: [['semana', '0', '1', '2', '3', '…', '6'], ['Ana', '35', '39', '43', '47', '…', '!59'], ['Bea', '95', '89', '83', '77', '…', '!59'], ['diferencia', '60', '50', '40', '30', '…', '!0']] }] },
+    { say: 'Sesenta entre diez, seis semanas. Y ese día las dos tienen cincuenta y nueve euros.', show: [{ t: 'eq', k: 'b', x: '60 : (4 + 6) = 60 : 10 = **6** semanas' }, { t: 'ans', x: '6 semanas' }] },
+    { clear: true, say: 'La idea clave: mira la diferencia. Si una sube y la otra baja, se acercan la suma de lo que cambian.', show: [{ t: 'ans', x: '6 semanas' }, { t: 'idea', x: '**Mira la diferencia**: en vez de seguir a cada una, sigue la **distancia** entre las dos. Si una sube y la otra baja, se acercan tanto como la **suma** de lo que cambia cada una.' }] },
   ] },
 ];
 })();
