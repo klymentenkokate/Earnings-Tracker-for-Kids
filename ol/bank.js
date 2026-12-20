@@ -421,6 +421,8 @@ function peri(stage) {   // batch 9 'perimetro': 3 equal squares in a row; 1 = n
 // loop #4 (20 Dec 2026) · Nivel 4 · Mates T4 L2 "División con divisor de dos cifras (II)" (tabla D/d/c/r; D = d × c + r; el resto es menor que el divisor) + twist: contar todos los divisores posibles
 // --- loop helpers: abaco3 ---
 // loop #5 (20 Dec 2026) · Nivel 1 · Mates T1 L2 "Los números de hasta siete cifras (I)" (ábacos, valor de posición) + twist: contar todos los números con 3 cuentas, sin dejarse ninguno
+// --- loop helpers: restocrece ---
+// loop #6 (20 Dec 2026) · Nivel 2 · Mates T4 L3 "Propiedad fundamental de la división" (24:6 = 12:3 = 72:18; 441:7 → 882:14) + twist: el cociente no cambia… pero el resto sí
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -2863,6 +2865,35 @@ window.OL_BANK = [
     { clear: true, say: 'Con una cuenta en la C, las otras dos se reparten: ciento veinte, ciento once, ciento dos. Y sin ninguna en la C: treinta, veintiuno, doce y tres.', show: [{ t: 'tbl', k: 't', head: true, rows: [['en la C', 'números', '¿cuántos?'], ['3 cuentas', '300', '1'], ['2 cuentas', '210 · 201', '2'], ['1 cuenta', '!120 · 111 · 102', '!3'], ['0 cuentas', '!30 · 21 · 12 · 3', '!4']] }] },
     { say: 'Uno, más dos, más tres, más cuatro: diez números distintos.', show: [{ t: 'tbl', k: 't', head: true, rows: [['en la C', 'números', '¿cuántos?'], ['3 cuentas', '300', '1'], ['2 cuentas', '210 · 201', '2'], ['1 cuenta', '120 · 111 · 102', '3'], ['0 cuentas', '30 · 21 · 12 · 3', '4']] }, { t: 'eq', k: 'e', x: '1 + 2 + 3 + 4 = **10**' }, { t: 'ans', x: '10 números' }] },
     { clear: true, say: 'La idea clave: cuenta con orden. Fija primero una varilla y reparte el resto. Así no te dejas ninguno ni repites.', show: [{ t: 'ans', x: '10 números' }, { t: 'idea', x: '**Cuenta con orden**: fija primero una varilla (3, 2, 1, 0 cuentas) y reparte el resto. Así no te dejas ninguno ni repites.' }] },
+  ] },
+
+{ id: 'restocrece', level: 2, emoji: '🔍', title: 'El resto que crece', cat: 'Comprobar con la prueba',
+  q: 'Bruno sabe que **47 : 5** da **9** de cociente y **2** de resto.\n\nEn clase ha visto con divisiones exactas (**24 : 6 = 12 : 3**) que si multiplicas el dividendo y el divisor **por el mismo número**, el cociente **no cambia**. Así que dice: «**470 : 50** también da 9, y el resto será 2».\n\n¿Cuál es el **resto** de verdad de **470 : 50**?',
+  qSay: 'Bruno sabe que cuarenta y siete entre cinco da nueve de cociente y dos de resto. En clase ha visto con divisiones exactas, como veinticuatro entre seis igual a doce entre tres, que si multiplicas el dividendo y el divisor por el mismo número, el cociente no cambia. Así que dice: cuatrocientos setenta entre cincuenta también da nueve, y el resto será dos. ¿Cuál es el resto de verdad de cuatrocientos setenta entre cincuenta?',
+  ask: '¿Cuál es el resto?', ph: 'Un número', ans: { num: 20, also: [470, 50, 9, 450, 452, 2, 10, 5, 47] },
+  traps: [{ v: 2, m: 'Haz la **prueba de la división**: 50 × 9 + 2 = ¿470?' },
+    { v: 9, m: 'Ese es el **cociente** (y es verdad que no cambia). Te preguntan el **resto**.' },
+    { v: 0, m: '¿Es exacta? Prueba: 50 × 9 = 450. ¿Llega a 470?' },
+    { v: 70, m: 'El resto tiene que ser **menor que el divisor** (50). ¿Cabe otro 50 más?' },
+    { v: 10, m: 'Comprueba: 50 × 9 = 450. ¿Cuánto falta hasta 470?' },
+    { v: 45, m: 'Comprueba: 50 × 9 = 450, y 470 − 450 = …' },
+    { v: 18, m: 'Ese 18 sale de 470 − 452, pero el 2 era el resto de 47 : 5. ¿Qué resto necesita **esta** división para que la prueba dé 470?' },
+    { v: 450, m: '450 es 50 × 9, lo que ya cabe. Te piden lo que **sobra** hasta 470.' },
+    { v: 200, m: 'El resto tiene que ser **menor que el divisor** (50).' },
+    { v: 5, m: 'El 5 era el divisor de 47 : 5. Mira ahora 470 : 50.' }],
+  why: '¿Y cuál será el resto de **4700 : 500**? ¿Ves la regla?',
+  hints: ['Usa la **prueba de la división**: dividendo = divisor × cociente + resto.',
+    'El cociente sí es 9. ¿Cuánto es 50 × 9?',
+    '¿Cuánto falta de 450 a 470?',
+    'Fíjate: el dividendo y el divisor se multiplicaron por 10… ¿y el resto?'],
+  answer: '20', idea: '**Comprueba con la prueba**: dividendo = divisor × cociente + resto. Al multiplicar dividendo y divisor por 10, el cociente queda igual… ¡pero el resto también se multiplica por 10!',
+  steps: ['47 = 5 × 9 + **2**.', 'Multiplicamos todo por 10: 470 = 50 × 9 + **20**.', 'Prueba: 50 × 9 = 450, y 470 − 450 = **20**. Y 20 es menor que 50 ✓', 'El cociente no cambia (9), pero el resto sí: 2 × 10 = **20**.'],
+  film: [
+    { clear: true, say: 'Cuarenta y siete entre cinco: nueve de cociente y dos de resto. Lo comprobamos con la prueba: cinco por nueve, cuarenta y cinco, más dos, cuarenta y siete.', show: [{ t: 'eq', k: 'a', x: '47 = 5 × 9 + **2**' }] },
+    { say: 'Ahora cuatrocientos setenta entre cincuenta. Es verdad que el cociente sigue siendo nueve. Pero hagamos la prueba con resto dos: cincuenta por nueve, cuatrocientos cincuenta, más dos… cuatrocientos cincuenta y dos. ¡No llega a cuatrocientos setenta!', show: [{ t: 'eq', k: 'a', x: '47 = 5 × 9 + **2**' }, { t: 'eq', k: 'b', x: '50 × 9 + 2 = 452 ≠ 470 ✗' }] },
+    { say: 'Faltan veinte. El resto de verdad es veinte, que además es menor que cincuenta.', show: [{ t: 'eq', k: 'a', x: '47 = 5 × 9 + **2**' }, { t: 'eq', k: 'b', x: '470 = 50 × 9 + **20** ✓' }, { t: 'ans', x: '20' }] },
+    { say: '¿Por qué? Si multiplicamos todo por diez, cada parte de la prueba se multiplica por diez: también el resto. Dos por diez, veinte.', show: [{ t: 'tbl', k: 't', head: true, rows: [['', 'dividendo', 'divisor', 'cociente', 'resto'], ['antes', '47', '5', '9', '2'], ['× 10', '470', '50', '!9', '!20']] }] },
+    { clear: true, say: 'La idea clave: comprueba con la prueba de la división. El cociente se queda igual, pero el resto también se multiplica.', show: [{ t: 'ans', x: '20' }, { t: 'idea', x: '**Comprueba con la prueba**: dividendo = divisor × cociente + resto. Al multiplicar dividendo y divisor por 10, el cociente queda igual… ¡pero el resto también se multiplica por 10!' }] },
   ] },
 ];
 })();
