@@ -466,6 +466,8 @@ function triMag(n, hl) {   // loop 'triangulo': numbers n = [a, b, c, x, y, z] (
 // loop #23 (20 Dec 2026) · Nivel 3 · Mates T1 L5 "Aproximo" (redondear a las centenas) + T5 p25 (fresas 1.079.710 kg ≈ 1.100.000) + twist: ¿hasta dónde puede llegar la suma real si solo conoces los redondeos? (449 sí, 450 no)
 // --- loop helpers: alreves ---
 // loop #24 (20 Dec 2026) · Nivel 4 · Mates T2 L3 restas (y prueba) + T1 L3 valor de posición (D y U) + twist: AB − BA = 9 × (A − B), así que solo importa la diferencia entre las cifras
+// --- loop helpers: hueveras ---
+// loop #25 (20 Dec 2026) · Nivel 1 · Mates T4 división con resto + T5 p31 (Asier 1.270 : 18 = 70 r 10 → faltan 8) + twist: lo que falta no es el resto, es divisor − resto
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3449,6 +3451,34 @@ window.OL_BANK = [
     { say: 'La resta es siempre nueve por la diferencia de las cifras. Cincuenta y cuatro es nueve por seis. Treinta y seis es nueve por cuatro.', show: [{ t: 'eq', k: 'e', x: 'número − revés = **9 ×** (decenas − unidades)' }, { t: 'eq', k: 'f', x: '36 = 9 × **4** → las cifras se diferencian en 4' }] },
     { say: '¿Por qué? Ochenta y dos menos veintiocho: ochenta menos veinte son sesenta, y dos menos ocho son menos seis. Sesenta menos seis, cincuenta y cuatro: nueve veces seis. Así que buscamos números con las decenas cuatro más grandes que las unidades, para que el número sea el mayor, y sin ceros.', show: [{ t: 'eq', k: 'f', x: '36 = 9 × **4** → las cifras se diferencian en 4' }, { t: 'row', k: 'r', items: ['!51', '!62', '!73', '!84', '!95'] }, { t: 'ans', x: '5 números' }] },
     { clear: true, say: 'La idea clave: decenas y unidades. Un número menos su revés es siempre nueve por la diferencia de sus cifras.', show: [{ t: 'ans', x: '5 números' }, { t: 'idea', x: '**Decenas y unidades**: al restar un número de dos cifras y su revés, las decenas valen 10 y las unidades 1, así que siempre sale **9 × la diferencia de las cifras**.' }] },
+  ] },
+
+{ id: 'hueveras', level: 1, emoji: '🥚', title: 'Las hueveras llenas', cat: 'Lo que falta',
+  q: 'La granjera tiene **50 huevos** y los guarda en **hueveras de 12**.\n\nQuiere guardar **todos** los huevos y que **todas** las hueveras que use queden **llenas**, sin ningún huevo suelto.\n\n¿Cuántos huevos **más** necesita, como **mínimo**?',
+  qSay: 'La granjera tiene cincuenta huevos y los guarda en hueveras de doce. Quiere guardar todos los huevos y que todas las hueveras que use queden llenas, sin ningún huevo suelto. ¿Cuántos huevos más necesita, como mínimo?',
+  ask: '¿Cuántos huevos más?', ph: 'Un número', ans: { num: 10, also: [4, 2, 5, 60, 12] },
+  traps: [{ v: 2, m: '2 son los huevos que **sobran**. Pero te preguntan cuántos huevos **más** necesita para que no sobre ninguno.' },
+    { v: 4, m: '4 son las hueveras que se llenan. Te preguntan cuántos huevos **más** necesita.' },
+    { v: 5, m: '5 hueveras harían falta, ¡bien! Pero te preguntan cuántos **huevos** más.' },
+    { v: 60, m: '60 huevos llenan 5 hueveras, ¡bien! Pero ya tiene 50: ¿cuántos le **faltan**?' },
+    { v: 12, m: 'Una huevera entera no hace falta: la quinta ya tiene algunos huevos. ¿Cuántos?' },
+    { v: 48, m: '48 son los huevos de las 4 hueveras llenas. ¿Cuántos **más** hacen falta?' },
+    { v: 8, m: 'Revisa qué número **sobra** al dividir 50 : 12.' },
+    { v: 38, m: 'Has restado 50 − 12. Mejor: ¿cuántas hueveras llenas salen y cuántos huevos sobran?' },
+    { v: 14, m: 'Revisa: 4 hueveras llenas son 48 huevos. Sobran 2. ¿Cuántos faltan para llegar a 12?' },
+    { v: 22, m: 'Se puede con menos: no hace falta llenar 6 hueveras, basta con completar la quinta.' }],
+  why: '¿Y si tuviera **75 huevos**?',
+  hints: ['¿Cuántas hueveras llenas puede hacer con 50 huevos? ¿Le sobra alguno?',
+    '50 : 12 = 4 y sobran **2** (4 × 12 = 48).',
+    'Esos 2 huevos sueltos van a una quinta huevera. ¿Cuántos le faltan para tener 12?',
+    'Faltan 12 − 2 = …'],
+  answer: '10 huevos', idea: '**Lo que falta** para llenar otra huevera no es el resto: es lo que le falta al resto para llegar al divisor (12 − 2).',
+  steps: ['50 : 12 = 4 hueveras llenas y sobran **2** huevos.', 'Los 2 sueltos van a una quinta huevera.', 'Le faltan 12 − 2 = **10** huevos.', 'Prueba: 50 + 10 = 60 = 5 × 12 ✓.'],
+  film: [
+    { clear: true, say: 'Repartimos cincuenta huevos en hueveras de doce: caben cuatro hueveras llenas, cuarenta y ocho huevos, y sobran dos.', show: [{ t: 'eq', k: 'e', x: '50 : 12 = **4** y sobran **2**' }, { t: 'row', k: 'r', items: ['12', '12', '12', '12', '!2'] }] },
+    { say: 'Esos dos huevos van a una quinta huevera. Para llenarla le faltan diez: doce menos dos.', show: [{ t: 'row', k: 'r', items: ['12', '12', '12', '12', '!2 + 10'] }, { t: 'eq', k: 'f', x: '12 − 2 = **10**' }] },
+    { say: 'Comprobamos: cincuenta más diez, sesenta, que son cinco hueveras justas.', show: [{ t: 'eq', k: 'g', x: '50 + 10 = 60 = 5 × 12 ✓' }, { t: 'ans', x: '10 huevos' }] },
+    { clear: true, say: 'La idea clave: lo que falta no es el resto, es lo que le falta al resto para llegar a doce.', show: [{ t: 'ans', x: '10 huevos' }, { t: 'idea', x: '**Lo que falta** para llenar otra huevera no es el resto: es lo que le falta al resto para llegar al divisor (12 − 2).' }] },
   ] },
 ];
 })();
