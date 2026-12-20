@@ -792,5 +792,10 @@ window.OL_VOICE = {
 "signos:0": "2f474b72ee9ecf30.mp3",
 "signos:1": "ece8c4de61792d75.mp3",
 "signos:2": "3ce7845988e90550.mp3",
-"signos:3": "9ecaa82e77a589fd.mp3"
+"signos:3": "9ecaa82e77a589fd.mp3",
+"redondeos:q": "64e3a6bf529d9b5b.mp3",
+"redondeos:0": "54e398219e34c910.mp3",
+"redondeos:1": "bf55578dcec57ff8.mp3",
+"redondeos:2": "4561dd1056e2ca2a.mp3",
+"redondeos:3": "d171c1829183cc47.mp3"
 };

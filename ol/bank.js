@@ -425,6 +425,9 @@ function peri(stage) {   // batch 9 'perimetro': 3 equal squares in a row; 1 = n
 // loop #6 (20 Dec 2026) · Nivel 2 · Mates T4 L3 "Propiedad fundamental de la división" (24:6 = 12:3 = 72:18; 441:7 → 882:14) + twist: el cociente no cambia… pero el resto sí
 // --- loop helpers: signos ---
 // loop #7 (20 Dec 2026) · Nivel 3 · Mates T4 L5 "Operaciones combinadas" (primero × y :, luego + y −: 53 + 12 : 2 = 59; 33 − 15 : 5 + 10 × 2 = 50) + twist: elegir los signos para el mayor resultado; multiplicar por 1 no sirve
+// --- loop helpers: redondeos ---
+// loop #8 (20 Dec 2026) · Nivel 4 · Mates T1 L5 "Aproximo números" (rectas numéricas, redondeo a D, C, UM…) + twist: tres redondeos a la vez y cada uno recorta; el 2500 sube a 3000
+// (after review: 2350/2300/2000 -> 2500/2500/2000 so the UM clue matters too)
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -2924,6 +2927,37 @@ window.OL_BANK = [
     { say: 'Ciento veinte. Pero fíjate en el uno: multiplicar por uno deja el número igual. Ese primer por no aporta nada.', show: [{ t: 'tbl', k: 't', head: true, rows: [['signos', 'resultado'], ['1 + 2 + 3 + 4 + 5', '15'], ['1 × 2 × 3 × 4 × 5', '120']] }, { t: 'eq', k: 'e', x: '1 × 120 = 120 → ¡el × 1 no hace nada!' }] },
     { say: 'Si en vez de multiplicar el uno lo sumamos, primero se hace la multiplicación, dos por tres por cuatro por cinco, ciento veinte, y luego más uno: ciento veintiuno.', show: [{ t: 'tbl', k: 't', head: true, rows: [['signos', 'resultado'], ['1 + 2 + 3 + 4 + 5', '15'], ['1 × 2 × 3 × 4 × 5', '120'], ['1 + 2 × 3 × 4 × 5', '!121']] }, { t: 'eq', k: 'e', x: '1 + 2 × 3 × 4 × 5 = 1 + 120 = **121**' }, { t: 'ans', x: '121' }] },
     { clear: true, say: 'La idea clave: cuidado con el uno. Multiplicar por uno no cambia nada, pero sumar uno sí suma.', show: [{ t: 'ans', x: '121 (1 + 2 × 3 × 4 × 5)' }, { t: 'idea', x: '**Cuidado con el 1**: multiplicar por 1 no cambia nada, pero sumar 1 sí suma. Y recuerda: primero las multiplicaciones.' }] },
+  ] },
+
+{ id: 'redondeos', level: 4, emoji: '🎯', title: 'Tres redondeos a la vez', cat: 'Dibujar las ventanas',
+  q: 'Pienso un número entero. Si lo redondeo:\n\n• a la **decena**, sale **2500**;\n• a la **centena**, sale **2500**;\n• a la **unidad de millar**, sale **2000**.\n\n¿Cuántos números distintos puedo haber pensado?',
+  qSay: 'Pienso un número entero. Si lo redondeo a la decena, sale dos mil quinientos. A la centena, también sale dos mil quinientos. Y a la unidad de millar, sale dos mil. ¿Cuántos números distintos puedo haber pensado?',
+  ask: '¿Cuántos números?', ph: 'Un número', ans: { num: 5, also: [2495, 2496, 2497, 2498, 2499] },
+  traps: [{ v: 10, m: 'Del 2495 al 2504 todos redondean a 2500 en la decena y en la centena. Pero ¿todos dan **2000** al redondear a la unidad de millar?' },
+    { v: 0, m: '¿Seguro que no hay ninguno? Prueba con un número un poco **menor** que 2500 y comprueba las tres ventanas.' },
+    { v: 6, m: '¿Has contado el **2500**? Redondeado a la unidad de millar, ¿da 2000 o 3000?' },
+    { v: 4, m: 'Te falta uno. Los extremos cuentan: ¿en qué número **empieza** la ventana de la decena?' },
+    { v: 3, m: 'Te faltan algunos. Los extremos cuentan: ¿en qué número empieza la ventana de la decena?' },
+    { v: 9, m: 'Revisa los extremos: ¿el 2495 vale? ¿Y el 2500?' },
+    { v: 100, m: 'Esos son los que dan 2500 en la centena. Pero además tienen que dar **2500** en la decena y **2000** en el millar.' },
+    { v: 50, m: 'Esos son los que dan 2500 en la centena **y** 2000 en el millar. ¿Y la decena?' },
+    { v: 7, m: 'Te pasas: algunos de esos ya redondean a **3000** en la unidad de millar.' },
+    { v: 8, m: 'Te pasas: algunos de esos ya redondean a **3000** en la unidad de millar.' },
+    { v: 2499, m: 'Te piden **cuántos** números, no cuáles.' },
+    { v: 2495, m: 'Te piden **cuántos** números, no cuáles.' },
+    { v: 1, m: 'Hay más de uno. Busca **todos** los que están en las tres ventanas.' }],
+  why: '¿Y si a la unidad de millar saliera **3000** (y el resto igual)?',
+  hints: ['Escribe, para cada redondeo, **qué números** lo cumplen (una «ventana»).',
+    'A la decena da 2500: del **2495** al **2504** (el 5 de las unidades sube).',
+    'A la centena da 2500: del 2450 al 2549. A la unidad de millar da 2000: del 1500 al **2499**. ¡Ojo con el 2500: sube a 3000!',
+    'Mira dónde **empieza** la ventana de la decena y dónde **acaba** la del millar, y cuenta los números entre esos dos extremos (incluidos).'],
+  answer: '5 números (2495 a 2499)', idea: '**Dibuja las ventanas**: escribe los números que cumplen cada redondeo y quédate solo con los que están en **todas** a la vez. ¡Mira bien los extremos!',
+  steps: ['Decena → 2500: del **2495** al **2504**.', 'Centena → 2500: del 2450 al 2549: no quita ninguno de esos.', 'UM → 2000: del 1500 al **2499**. ¡El 2500 ya sube a 3000! Quita del 2500 al 2504.', 'En las tres ventanas: 2495, 2496, 2497, 2498, 2499 → **5** números.'],
+  film: [
+    { clear: true, say: 'Escribamos qué números cumplen cada redondeo. A la decena, dos mil quinientos: desde el dos mil cuatrocientos noventa y cinco, porque el cinco sube, hasta el dos mil quinientos cuatro.', show: [{ t: 'row', k: 'r', sm: true, items: ['2495', '2496', '2497', '2498', '2499', '2500', '2501', '2502', '2503', '2504'] }, { t: 'eq', k: 'e', x: 'decena → 2500: del **2495** al **2504**' }] },
+    { say: 'A la centena, dos mil quinientos: del dos mil cuatrocientos cincuenta al dos mil quinientos cuarenta y nueve. Esa ventana los contiene a todos: no quita ninguno.', show: [{ t: 'row', k: 'r', sm: true, items: ['2495', '2496', '2497', '2498', '2499', '2500', '2501', '2502', '2503', '2504'] }, { t: 'eq', k: 'e', x: 'centena → 2500: del 2450 al 2549 ✓' }] },
+    { say: 'Y a la unidad de millar tiene que dar dos mil: del mil quinientos al dos mil cuatrocientos noventa y nueve. ¡El dos mil quinientos ya sube a tres mil! Así que quitamos del dos mil quinientos en adelante. Quedan cinco números.', show: [{ t: 'row', k: 'r', sm: true, items: ['!2495', '!2496', '!2497', '!2498', '!2499', '2500 ✗', '2501 ✗', '2502 ✗', '2503 ✗', '2504 ✗'] }, { t: 'eq', k: 'e', x: 'UM → 2000: del 1500 al **2499**' }, { t: 'ans', x: '5 números' }] },
+    { clear: true, say: 'La idea clave: dibuja las ventanas de cada redondeo y quédate con los números que están en todas. Y mira bien los extremos.', show: [{ t: 'ans', x: '5 números (2495 a 2499)' }, { t: 'idea', x: '**Dibuja las ventanas**: escribe los números que cumplen cada redondeo y quédate solo con los que están en **todas** a la vez. ¡Mira bien los extremos!' }] },
   ] },
 ];
 })();
