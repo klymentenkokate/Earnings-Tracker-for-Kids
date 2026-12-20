@@ -857,5 +857,11 @@ window.OL_VOICE = {
 "cercano:1": "ba0bce57600c6382.mp3",
 "cercano:2": "7f81e62be4db805f.mp3",
 "cercano:3": "d6d6361e3f46b03e.mp3",
-"cercano:4": "c6a6464f93fa14aa.mp3"
+"cercano:4": "c6a6464f93fa14aa.mp3",
+"calculadora:q": "4fb72de7eeefc330.mp3",
+"calculadora:0": "b7e85e278d8247d3.mp3",
+"calculadora:1": "eaf9182bacd30f04.mp3",
+"calculadora:2": "be6a6f446b31aed1.mp3",
+"calculadora:3": "ba6c111467c5c6fe.mp3",
+"calculadora:4": "95840ac2ce9f8448.mp3"
 };

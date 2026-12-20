@@ -456,6 +456,8 @@ function triMag(n, hl) {   // loop 'triangulo': numbers n = [a, b, c, x, y, z] (
 // loop #18 (20 Dec 2026) · Nivel 2 · Mates T3 L1 "estrellas" (la estrella del cuaderno: arriba la suma, abajo el producto de los dos del medio; puzzles [11 arriba, 24 abajo], [18, 81]) + twist: números grandes → listar las parejas del producto, no adivinar
 // --- loop helpers: cercano ---
 // loop #19 (20 Dec 2026) · Nivel 3 · Mates T1 L4 "Comparo números" + T1 L5 "Aproximo" (números de hasta siete cifras) + twist: el más cercano puede estar por encima; comparar las dos distancias
+// --- loop helpers: calculadora ---
+// loop #20 (20 Dec 2026) · Nivel 4 · Mates T2 L5 "Uso de la calculadora" + twist: calculadora rota con solo dos teclas; el camino más corto se encuentra marcha atrás desde 100 (par → mitad, impar → restar 1)
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3307,6 +3309,32 @@ window.OL_BANK = [
     { say: 'Por encima: empieza por cuatro y el resto lo más pequeño posible. Cuatro millones ciento veintitrés mil quinientos sesenta y siete. Se pasa solo en ciento veintitrés mil quinientos sesenta y siete.', show: [{ t: 'row', k: 'a', label: 'por debajo', items: ['3 765 421', '→ faltan 234 579'] }, { t: 'row', k: 'b', label: 'por encima', items: ['!4 123 567', '→ sobran 123 567'] }] },
     { say: 'Ciento veintitrés mil es menos que doscientos treinta y cuatro mil. El más cercano es el de arriba.', show: [{ t: 'eq', k: 'c', x: '123 567 **<** 234 579' }, { t: 'ans', x: '4 123 567' }] },
     { clear: true, say: 'La idea clave: mira por arriba y por abajo, y compara las dos distancias.', show: [{ t: 'ans', x: '4 123 567' }, { t: 'idea', x: '**Por arriba y por abajo**: el número más cercano puede estar por encima o por debajo. Busca el mejor de cada lado y compara las dos distancias.' }] },
+  ] },
+
+{ id: 'calculadora', level: 4, emoji: '🧮', title: 'La calculadora rota', cat: 'Empieza por el final',
+  q: 'A tu calculadora solo le funcionan **dos teclas**:\n\n• **+1** (suma 1 a lo que hay en la pantalla)\n• **×2** (multiplica por 2 lo que hay en la pantalla)\n\nEn la pantalla hay un **1**. ¿Cuántas teclas tienes que pulsar **como mínimo** para que aparezca el **100**? (El 1 que ya está en la pantalla no cuenta como tecla.)',
+  qSay: 'A tu calculadora solo le funcionan dos teclas: más uno, que suma uno a lo que hay en la pantalla, y por dos, que multiplica por dos lo que hay en la pantalla. En la pantalla hay un uno. ¿Cuántas teclas tienes que pulsar como mínimo para que aparezca el cien? El uno que ya está en la pantalla no cuenta como tecla.',
+  ask: '¿Cuántas teclas como mínimo?', ph: 'Un número', ans: { num: 8, also: [100, 1] },
+  traps: [{ v: 99, m: 'Así llegas, pero pulsando +1 una y otra vez. ¡La tecla ×2 va mucho más rápido!' },
+    { v: 42, m: 'Duplicar hasta 64 y luego sumar 1 muchas veces funciona, pero se puede **mucho** mejor. Prueba a ir **marcha atrás** desde el 100.' },
+    { v: 9, m: '¡Casi! ¿Has contado el 1 de la pantalla como tecla? Si no, aún se puede ahorrar una: ve marcha atrás desde el 100.' },
+    { v: 10, m: 'Se puede con menos. Ve marcha atrás desde el 100: si es par, ¿de dónde viene?' },
+    { v: 7, m: 'Cuenta otra vez tecla a tecla. Ve marcha atrás desde el 100 y cuenta cuántos pasos das hasta llegar al 1.' },
+    { v: 6, m: 'Con 6 teclas lo más alto que llegas es 64 (duplicando siempre). No es suficiente.' },
+    { v: 50, m: 'Ese es el número de **antes** del último ×2. Te preguntan cuántas **teclas** pulsas.' }],
+  why: '¿Y para llegar al **200**?',
+  hints: ['Ir hacia delante es difícil. **Empieza por el final**: ¿de qué número puede venir el 100?',
+    'El 100 es par: viene de **50** con ×2 (mejor que de 99 con +1). Y el 50 viene de 25.',
+    'El 25 es impar: solo puede venir de **24** con +1. Sigue: 24 → 12 → …',
+    'Camino: 1 → 2 → 3 → 6 → 12 → 24 → 25 → 50 → 100. Cuenta las flechas.'],
+  answer: '8 teclas', idea: '**Empieza por el final**: desde el 100 hacia atrás, si el número es par lo partes por la mitad (deshaces un ×2) y si es impar le restas 1 (deshaces un +1).',
+  steps: ['Marcha atrás desde 100: par → mitad, impar → restar 1.', '100 → 50 → 25 → 24 → 12 → 6 → 3 → 2 → 1.', 'Hacia delante: ×2, +1, ×2, ×2, ×2, +1, ×2, ×2.', 'Son **8** teclas.'],
+  film: [
+    { clear: true, say: 'Hacia delante hay demasiados caminos. Empezamos por el final: el cien es par, así que lo mejor es que venga de cincuenta con por dos.', show: [{ t: 'row', k: 'a', label: 'marcha atrás', items: ['!100', ': 2', '50'] }] },
+    { say: 'Cincuenta es par: viene de veinticinco. Veinticinco es impar: solo puede venir de veinticuatro con más uno. Y veinticuatro, doce, seis.', show: [{ t: 'row', k: 'a', label: 'marcha atrás', sm: true, items: ['100', '50', '25', '24', '12', '6'] }] },
+    { say: 'Seis viene de tres, tres es impar y viene de dos, y dos viene de uno. ¡Ya estamos en el principio!', show: [{ t: 'row', k: 'a', label: 'marcha atrás', sm: true, items: ['100', '50', '25', '24', '12', '6'] }, { t: 'row', k: 'b', sm: true, items: ['6', '3', '2', '!1'] }] },
+    { clear: true, say: 'Ahora lo leemos hacia delante y contamos las teclas: ocho.', show: [{ t: 'row', k: 'c', sm: true, items: ['1', '×2', '2', '+1', '3', '×2', '6', '×2', '12'] }, { t: 'row', k: 'd', sm: true, items: ['12', '×2', '24', '+1', '25', '×2', '50', '×2', '!100'] }, { t: 'ans', x: '8 teclas' }] },
+    { clear: true, say: 'La idea clave: empieza por el final. Si es par, mitad. Si es impar, resta uno.', show: [{ t: 'ans', x: '8 teclas' }, { t: 'idea', x: '**Empieza por el final**: desde el 100 hacia atrás, si el número es par lo partes por la mitad (deshaces un ×2) y si es impar le restas 1 (deshaces un +1).' }] },
   ] },
 ];
 })();

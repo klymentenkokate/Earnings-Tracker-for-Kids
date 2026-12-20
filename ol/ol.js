@@ -419,7 +419,8 @@ function olScene(F, i) {
 }
 function olTok(s, d) {   // token flags: ! highlight, ~ crossed out, + green, - red; "#hex|x" coloured disc
   let cls = '', m;
-  while (/^[!~+\-]/.test(s) && s.length > 1) { cls += { '!': ' hl', '~': ' off', '+': ' good', '-': ' bad' }[s[0]]; s = s.slice(1); }
+  // a sign before a digit or space is arithmetic (+ 25, -3), not a flag
+  while (s.length > 1 && (/^[!~]/.test(s) || /^[+\-](?![\d\s])/.test(s))) { cls += { '!': ' hl', '~': ' off', '+': ' good', '-': ' bad' }[s[0]]; s = s.slice(1); }
   let bg = ''; if ((m = s.match(/^(#[0-9a-f]{3,6})\|(.*)$/i))) { bg = `background:${m[1]};`; s = m[2]; cls += ' disc'; }
   return `<span class="olf-tok${cls}" style="${bg}--d:${d}ms">${olMd(s)}</span>`;
 }
