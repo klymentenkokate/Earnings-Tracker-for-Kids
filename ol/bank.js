@@ -452,6 +452,8 @@ function triMag(n, hl) {   // loop 'triangulo': numbers n = [a, b, c, x, y, z] (
 // loop #16 (20 Dec 2026) · Nivel 4 · Mates T3 L2 propiedades de la multiplicación (conmutativa y asociativa: 2 × 6 = 6 × 2; 12 = 2 × 2 × 3) + twist: contar ordenaciones, con cuidado con las cifras repetidas
 // --- loop helpers: resta ---
 // loop #17 (20 Dec 2026) · Nivel 1 · Mates T2 L3 ej. 3 (854226 − 485148: sumar 743 a los dos términos y comparar → la diferencia no cambia) + twist: uno sube y el otro baja
+// --- loop helpers: estrella2 ---
+// loop #18 (20 Dec 2026) · Nivel 2 · Mates T3 L1 "estrellas" (la estrella del cuaderno: arriba la suma, abajo el producto de los dos del medio; puzzles [11 arriba, 24 abajo], [18, 81]) + twist: números grandes → listar las parejas del producto, no adivinar
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3241,6 +3243,39 @@ window.OL_BANK = [
     { say: 'Sumamos veinticinco al de arriba: cuatrocientos veinticinco. Y le quitamos veinticinco al que se resta: setenta y cinco. Cuatrocientos veinticinco menos setenta y cinco, trescientos cincuenta.', show: [{ t: 'eq', k: 'a', x: '400 − 100 = **300**' }, { t: 'eq', k: 'b', x: '(400 **+ 25**) − (100 **− 25**) = 425 − 75 = **350**' }] },
     { say: 'La diferencia crece dos veces: veinticinco porque el de arriba es más grande, y otros veinticinco porque se resta menos. Y pasa con cualquier resta que dé trescientos.', show: [{ t: 'row', k: 'r', items: ['300', '+ 25', '+ 25', '!350'] }, { t: 'eq', k: 'c', x: 'con **cualquier** resta que dé 300, sale lo mismo' }, { t: 'ans', x: '350' }] },
     { clear: true, say: 'La idea clave: si los dos términos cambian igual, la diferencia no cambia. Pero si uno sube y el otro baja, ¡la diferencia cambia cincuenta!', show: [{ t: 'ans', x: '350' }, { t: 'idea', x: '**Minuendo y sustraendo**: si el de arriba sube, la diferencia sube; si se quita menos, la diferencia también sube. (Solo si los dos cambian **igual**, la diferencia no cambia.)' }] },
+  ] },
+
+{ id: 'estrella2', level: 2, emoji: '✴️', title: 'La estrella de suma y producto', cat: 'Parejas del producto',
+  q: 'En esta estrella, **arriba** va la **suma** de los dos números del medio, y **abajo** su **producto** (multiplicados).\n\nArriba hay un **19** y abajo un **84**.\n\n¿Qué dos números van en el medio? Escribe el **mayor** de los dos.',
+  qSay: 'En esta estrella, arriba va la suma de los dos números del medio, y abajo su producto, multiplicados. Arriba hay un diecinueve y abajo un ochenta y cuatro. ¿Qué dos números van en el medio? Escribe el mayor de los dos.',
+  pic: `<svg viewBox="0 0 600 300"><polygon points="300,20 420,150 300,280 180,150" fill="#fff8e1" stroke="#e8590c" stroke-width="5" stroke-linejoin="round"/><line x1="180" y1="150" x2="420" y2="150" stroke="#e8590c" stroke-width="3" stroke-dasharray="8 6"/>${[[300, 75, '19'], [235, 150, '?'], [365, 150, '?'], [300, 228, '84']].map(([x, y, t]) => `<circle cx="${x}" cy="${y}" r="34" fill="#fff" stroke="#1d1442" stroke-width="4"/><text x="${x}" y="${y + 11}" font-size="${t.length > 2 ? 26 : 32}" font-weight="900" text-anchor="middle" fill="#1d1442">${t}</text>`).join('')}<text x="470" y="82" font-size="22" font-weight="800" fill="#e8590c">suma</text><text x="455" y="238" font-size="22" font-weight="800" fill="#e8590c">producto</text></svg>`,
+  ask: '¿El mayor de los dos?', ph: 'Un número', ans: { num: 12, also: [7] },
+  traps: [{ v: 7, m: '¡7 es uno de los dos! Pero te piden el **mayor**.' },
+    { v: 19, m: '19 es la **suma**, la de arriba. Busca los dos números del **medio**.' },
+    { v: 84, m: '84 es el **producto**, el de abajo. Busca los dos números del **medio**.' },
+    { v: 21, m: '4 × 21 = 84, ¡bien! Pero 4 + 21 = 25, no 19. Prueba otra pareja.' },
+    { v: 14, m: '6 × 14 = 84, pero 6 + 14 = 20, no 19. ¡Muy cerca! Prueba otra pareja.' },
+    { v: 28, m: '3 × 28 = 84, pero 3 + 28 = 31, no 19. Prueba otra pareja.' },
+    { v: 42, m: '2 × 42 = 84, pero 2 + 42 = 44, no 19. Prueba otra pareja.' },
+    { v: 10, m: '10 + 9 = 19, ¡bien! Pero 10 × 9 = 90, no 84. Prueba otra pareja.' },
+    { v: 9, m: '9 + 10 = 19, pero 9 × 10 = 90, no 84. Prueba otra pareja.' },
+    { v: 11, m: '11 + 8 = 19, pero 11 × 8 = 88, no 84. Prueba otra pareja.' },
+    { v: 13, m: '6 + 13 = 19, pero 6 × 13 = 78, no 84. Prueba otra pareja.' },
+    { v: 8, m: '8 + 11 = 19, pero 8 × 11 = 88, no 84. Prueba otra pareja.' },
+    { v: 103, m: 'Has **sumado** 19 + 84. Busca dos números que **sumen** 19 y **multiplicados** den 84.' },
+    { v: 65, m: 'Has **restado** 84 − 19. Hay que buscar dos números que **sumen** 19 y **multiplicados** den 84.' }],
+  why: '¿Y si arriba hubiera **19** y abajo **60**?',
+  hints: ['Adivinar es difícil: mejor busca todas las **parejas** de números que multiplicados dan **84**.',
+    '1 × 84, 2 × 42, 3 × 28, 4 × 21, 6 × 14, … (el 5 no sirve: 84 no acaba en 0 ni en 5). ¿Cuál más?',
+    'Ahora suma cada pareja: 1 + 84 = 85, 2 + 42 = 44, 3 + 28 = 31, 4 + 21 = 25, 6 + 14 = 20… Sigue.',
+    'Te falta la pareja **7 × 12**. ¿Cuánto suma?'],
+  answer: '12 (los números son 7 y 12)', idea: '**Parejas del producto**: en vez de adivinar, haz la lista de parejas que multiplicadas dan el número de abajo, y busca la que **suma** el de arriba.',
+  steps: ['Parejas que multiplicadas dan 84: 1 × 84, 2 × 42, 3 × 28, 4 × 21, 6 × 14, 7 × 12.', 'Sus sumas: 85, 44, 31, 25, 20, **19**.', 'La pareja que suma 19 es **7 y 12**: 7 + 12 = 19 y 7 × 12 = 84.', 'El mayor es **12**.'],
+  film: [
+    { clear: true, say: 'Adivinar dos números a la vez es difícil. Mejor hacemos la lista de parejas que, multiplicadas, dan ochenta y cuatro.', show: [{ t: 'tbl', k: 't', head: true, rows: [['pareja', '1 × 84', '2 × 42', '3 × 28', '4 × 21', '6 × 14', '7 × 12']] }] },
+    { say: 'Ahora sumamos cada pareja: ochenta y cinco, cuarenta y cuatro, treinta y uno, veinticinco, veinte… y siete más doce, ¡diecinueve!', show: [{ t: 'tbl', k: 't', head: true, rows: [['pareja', '1 × 84', '2 × 42', '3 × 28', '4 × 21', '6 × 14', '7 × 12'], ['suma', '85', '44', '31', '25', '20', '!19']] }] },
+    { say: 'Los números del medio son siete y doce. El mayor es doce.', show: [{ t: 'eq', k: 'e', x: '7 + 12 = **19** · 7 × 12 = **84**' }, { t: 'ans', x: '12' }] },
+    { clear: true, say: 'La idea clave: haz la lista de parejas del producto y busca la que da la suma.', show: [{ t: 'ans', x: '12 (7 y 12)' }, { t: 'idea', x: '**Parejas del producto**: en vez de adivinar, haz la lista de parejas que multiplicadas dan el número de abajo, y busca la que **suma** el de arriba.' }] },
   ] },
 ];
 })();
