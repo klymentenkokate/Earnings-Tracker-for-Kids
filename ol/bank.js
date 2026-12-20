@@ -478,6 +478,8 @@ function triMag(n, hl) {   // loop 'triangulo': numbers n = [a, b, c, x, y, z] (
 // loop #29 (20 Dec 2026) · Nivel 1 · Mates T1 L1 números de hasta siete cifras (el millón) + T3 L3 multiplicación por decenas, centenas y millares + twist: dos pasos; contar los ceros sin perderse
 // --- loop helpers: serie ---
 // loop #30 (20 Dec 2026) · Nivel 2 · Mates T4 división exacta (96 : 4) + T2 suma (contar de 4 en 4) + twist: el «más uno» de la valla (contar saltos ≠ contar números)
+// --- loop helpers: merienda ---
+// loop #31 (20 Dec 2026) · Nivel 3 · Mates T5 Problemas (dos datos, una pregunta) + T4 L5 operaciones combinadas + twist: no hace falta saber cada precio; sumar las dos compras da 5 de cada
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3626,6 +3628,31 @@ window.OL_BANK = [
     { say: '¿Cuántos saltos hay del tres al noventa y nueve? Noventa y nueve menos tres, noventa y seis. Y noventa y seis entre cuatro, veinticuatro saltos.', show: [{ t: 'eq', k: 'e', x: '99 − 3 = 96 → 96 : 4 = **24** saltos' }] },
     { say: 'Veinticuatro saltos, más uno: el lugar veinticinco. Comprobamos: tres más veinticuatro por cuatro, noventa y nueve.', show: [{ t: 'eq', k: 'e', x: '99 − 3 = 96 → 96 : 4 = **24** saltos' }, { t: 'eq', k: 'f', x: 'lugar = 24 + 1 = **25** · 3 + 24 × 4 = 99 ✓' }, { t: 'ans', x: 'Lugar 25' }] },
     { clear: true, say: 'La idea clave: saltos y números no son lo mismo. El lugar es saltos más uno.', show: [{ t: 'ans', x: 'Lugar 25' }, { t: 'idea', x: '**Saltos y números**: en una lista que va de 4 en 4, el lugar de un número es **saltos + 1**, porque el primero ya ocupa un lugar sin saltar.' }] },
+  ] },
+
+{ id: 'merienda', level: 3, emoji: '🥪', title: 'La merienda de Ana y Bea', cat: 'Dos compras, una pregunta',
+  q: 'En la cafetería del cole:\n\n• **Ana** compra **3 bocadillos** y **2 zumos**, y paga **13 €**.\n• **Bea** compra **2 bocadillos** y **3 zumos**, y paga **12 €**.\n\nTodos los bocadillos cuestan lo mismo, y todos los zumos también. ¿Cuántos euros cuestan **1 bocadillo y 1 zumo** juntos?',
+  qSay: 'En la cafetería del cole, Ana compra tres bocadillos y dos zumos, y paga trece euros. Bea compra dos bocadillos y tres zumos, y paga doce euros. Todos los bocadillos cuestan lo mismo, y todos los zumos también. ¿Cuántos euros cuestan un bocadillo y un zumo juntos?',
+  ask: '¿Cuántos euros?', ph: 'Un número', ans: { num: 5, also: [13, 12, 25, 3, 2, 1, 10] },
+  traps: [{ v: 25, m: '25 € es lo que pagan **las dos juntas**. ¿Cuántos bocadillos y cuántos zumos hay en total en esas dos compras?' },
+    { v: 6, m: 'Comprueba tu respuesta con las **dos** compras a la vez.' },
+    { v: 4, m: 'Comprueba tu respuesta con las **dos** compras a la vez.' },
+    { v: 3, m: 'Ese número aparece en el enunciado. Te preguntan por un bocadillo **y** un zumo, juntos.' },
+    { v: 2, m: 'Ese número aparece en el enunciado. Te preguntan por un bocadillo **y** un zumo, juntos.' },
+    { v: 1, m: '13 − 12 = 1 compara lo que pagan Ana y Bea, no lo que cuestan un bocadillo y un zumo. ¿Qué te piden?' },
+    { v: 10, m: '10 son los artículos en total. Piensa en parejas de bocadillo y zumo.' }],
+  why: '¿Y si Ana hubiera pagado **14 €** y Bea **11 €**? ¿Cambia la respuesta?',
+  hints: ['No hace falta saber primero cuánto cuesta cada cosa. Prueba a **juntar** las dos compras.',
+    'Juntas, Ana y Bea han comprado 3 + 2 = **5 bocadillos** y 2 + 3 = **5 zumos**.',
+    'Y han pagado 13 + 12 = **25 €** por 5 bocadillos y 5 zumos.',
+    '5 bocadillos y 5 zumos son **5 veces** «1 bocadillo y 1 zumo». 25 : 5 = …'],
+  answer: '5 €', idea: '**Junta las dos compras**: 3 + 2 bocadillos y 2 + 3 zumos dan 5 de cada. 25 € : 5 = 5 € por cada pareja, sin calcular cada precio.',
+  steps: ['Juntamos las dos compras: 3 + 2 = **5 bocadillos** y 2 + 3 = **5 zumos**.', 'Juntas pagan 13 + 12 = **25 €**.', '5 bocadillos y 5 zumos = 5 parejas de «bocadillo + zumo». 25 : 5 = **5 €**.', '(Si quieres los precios: Ana compra un bocadillo más que Bea y un zumo menos, y paga 1 € más, así que el bocadillo cuesta 1 € más que el zumo. Juntos suman 5, así que bocadillo 3 € y zumo 2 €. Comprueba: 3 × 3 + 2 × 2 = 13 ✓, 2 × 3 + 3 × 2 = 12 ✓.)'],
+  film: [
+    { clear: true, say: 'No hace falta averiguar cada precio. Juntamos las dos compras: tres más dos, cinco bocadillos. Dos más tres, cinco zumos.', show: [{ t: 'tbl', k: 't', head: true, rows: [['', '🥪', '🧃', '€'], ['Ana', '3', '2', '13'], ['Bea', '2', '3', '12'], ['juntas', '!5', '!5', '!25']] }] },
+    { say: 'Cinco bocadillos y cinco zumos son cinco parejas de bocadillo y zumo. Veinticinco entre cinco, cinco euros cada pareja.', show: [{ t: 'eq', k: 'e', x: '5 × (🥪 + 🧃) = 25 € → 🥪 + 🧃 = 25 : 5 = **5 €**' }, { t: 'ans', x: '5 €' }] },
+    { say: 'Y si quieres los precios: Ana se lleva un bocadillo más y un zumo menos que Bea, y paga un euro más. Así que el bocadillo cuesta un euro más que el zumo. Juntos suman cinco: tres euros el bocadillo y dos el zumo.', show: [{ t: 'eq', k: 'f', x: '🥪 = 3 €, 🧃 = 2 € · 3 × 3 + 2 × 2 = 13 ✓ · 2 × 3 + 3 × 2 = 12 ✓' }] },
+    { clear: true, say: 'La idea clave: a veces no hace falta saberlo todo. Junta las dos compras y la pregunta se responde sola.', show: [{ t: 'ans', x: '5 €' }, { t: 'idea', x: '**Junta las dos compras**: 3 + 2 bocadillos y 2 + 3 zumos dan 5 de cada. 25 € : 5 = 5 € por cada pareja, sin calcular cada precio.' }] },
   ] },
 ];
 })();
