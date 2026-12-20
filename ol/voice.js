@@ -841,5 +841,10 @@ window.OL_VOICE = {
 "producto12:0": "6477fb222275cb40.mp3",
 "producto12:1": "34ebacb281db7123.mp3",
 "producto12:2": "85e8654e3acf6b15.mp3",
-"producto12:3": "cdef46ff1970dd79.mp3"
+"producto12:3": "cdef46ff1970dd79.mp3",
+"resta:q": "effda9b468509e63.mp3",
+"resta:0": "6a88be9698308fda.mp3",
+"resta:1": "6fded32acfb0d24a.mp3",
+"resta:2": "2de1c58909cfa83d.mp3",
+"resta:3": "335678d69484e57f.mp3"
 };

@@ -450,6 +450,8 @@ function triMag(n, hl) {   // loop 'triangulo': numbers n = [a, b, c, x, y, z] (
 // loop #15 (20 Dec 2026) · Nivel 3 · Mates T4 L1 prueba de la división (multiplicar y dividir se deshacen) + T2 suma/resta inversas + twist: deshacer un error marcha atrás y luego hacer la cuenta buena
 // --- loop helpers: producto12 ---
 // loop #16 (20 Dec 2026) · Nivel 4 · Mates T3 L2 propiedades de la multiplicación (conmutativa y asociativa: 2 × 6 = 6 × 2; 12 = 2 × 2 × 3) + twist: contar ordenaciones, con cuidado con las cifras repetidas
+// --- loop helpers: resta ---
+// loop #17 (20 Dec 2026) · Nivel 1 · Mates T2 L3 ej. 3 (854226 − 485148: sumar 743 a los dos términos y comparar → la diferencia no cambia) + twist: uno sube y el otro baja
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3213,6 +3215,32 @@ window.OL_BANK = [
     { say: 'Ahora el orden. Uno, dos, seis se puede ordenar de seis formas. Uno, tres, cuatro, también de seis.', show: [{ t: 'row', k: 'a', label: '1 · 2 · 6', sm: true, items: ['126', '162', '216', '261', '612', '621'] }, { t: 'row', k: 'b', label: '1 · 3 · 4', sm: true, items: ['134', '143', '314', '341', '413', '431'] }] },
     { say: 'Pero dos, dos, tres tiene dos cifras iguales: solo salen tres números distintos. En total, seis más seis más tres, quince.', show: [{ t: 'row', k: 'c', label: '2 · 2 · 3', sm: true, items: ['223', '232', '322'] }, { t: 'eq', k: 'f', x: '6 + 6 + 3 = **15**' }, { t: 'ans', x: '15 números' }] },
     { clear: true, say: 'La idea clave: primero los tríos, luego el orden. Y cuidado con las cifras repetidas.', show: [{ t: 'ans', x: '15 números' }, { t: 'idea', x: '**Primero los tríos, luego el orden**: busca qué cifras multiplicadas dan 12 sin fijarte en el orden, y después cuenta de cuántas formas se ordena cada trío, ¡con cuidado si hay cifras repetidas!' }] },
+  ] },
+
+{ id: 'resta', level: 1, emoji: '➖', title: 'La resta que cambia', cat: 'Minuendo y sustraendo',
+  q: 'En una resta, la **diferencia** es **300**.\n\nAhora **sumamos 25** al **minuendo** (el número de arriba) y **le quitamos 25** al **sustraendo** (el número que se resta).\n\n¿Cuánto da ahora la diferencia?',
+  qSay: 'En una resta, la diferencia es trescientos. Ahora sumamos veinticinco al minuendo, el número de arriba, y le quitamos veinticinco al sustraendo, el número que se resta. ¿Cuánto da ahora la diferencia?',
+  ask: '¿Cuánto da ahora?', ph: 'Un número', ans: { num: 350, also: [300, 25, 50] },
+  traps: [{ v: 300, m: 'Eso pasaría si sumaras 25 a **los dos**. Aquí uno **sube** y el otro **baja**. Prueba con una resta inventada.' },
+    { v: 425, m: 'Ese es el nuevo número de arriba; te pido la **diferencia**.' },
+    { v: 75, m: 'Ese es el nuevo número que se resta; te pido la **diferencia**.' },
+    { v: 600, m: 'La diferencia no se duplica: crece una cantidad fija. ¿Cuánto?' },
+    { v: 325, m: 'Has contado solo uno de los dos cambios. Piensa también qué pasa con el sustraendo.' },
+    { v: 275, m: 'Al quitar **menos**, queda **más**. ¿La diferencia crece o se hace más pequeña?' },
+    { v: 250, m: 'Al revés: el número de arriba es **más grande** y se quita **menos**, así que la diferencia **crece**.' },
+    { v: 50, m: 'Eso es lo que **crece** la diferencia, ¡bien! Pero te preguntan cuánto **da** ahora.' }],
+  why: '¿Y si **sumamos 25 a los dos** (minuendo y sustraendo)?',
+  hints: ['Prueba con una resta inventada que dé 300, por ejemplo **400 − 100**.',
+    'Ahora suma 25 al 400 y resta 25 al 100: ¿qué resta te queda?',
+    'Piensa: ¿el de arriba es más grande o más pequeño? ¿Y lo que se resta? Cada cambio mueve la diferencia 25.',
+    '425 − 75 = …'],
+  answer: '350', idea: '**Minuendo y sustraendo**: si el de arriba sube, la diferencia sube; si se quita menos, la diferencia también sube. (Solo si los dos cambian **igual**, la diferencia no cambia.)',
+  steps: ['Probamos con una resta que dé 300: 400 − 100 = 300.', 'Minuendo + 25 → 425. Sustraendo − 25 → 75.', '425 − 75 = **350**.', 'La diferencia crece 25 por el minuendo y 25 por el sustraendo: 300 + 50 = **350**.'],
+  film: [
+    { clear: true, say: 'Probemos con una resta que dé trescientos: cuatrocientos menos cien.', show: [{ t: 'eq', k: 'a', x: '400 − 100 = **300**' }] },
+    { say: 'Sumamos veinticinco al de arriba: cuatrocientos veinticinco. Y le quitamos veinticinco al que se resta: setenta y cinco. Cuatrocientos veinticinco menos setenta y cinco, trescientos cincuenta.', show: [{ t: 'eq', k: 'a', x: '400 − 100 = **300**' }, { t: 'eq', k: 'b', x: '(400 **+ 25**) − (100 **− 25**) = 425 − 75 = **350**' }] },
+    { say: 'La diferencia crece dos veces: veinticinco porque el de arriba es más grande, y otros veinticinco porque se resta menos. Y pasa con cualquier resta que dé trescientos.', show: [{ t: 'row', k: 'r', items: ['300', '+ 25', '+ 25', '!350'] }, { t: 'eq', k: 'c', x: 'con **cualquier** resta que dé 300, sale lo mismo' }, { t: 'ans', x: '350' }] },
+    { clear: true, say: 'La idea clave: si los dos términos cambian igual, la diferencia no cambia. Pero si uno sube y el otro baja, ¡la diferencia cambia cincuenta!', show: [{ t: 'ans', x: '350' }, { t: 'idea', x: '**Minuendo y sustraendo**: si el de arriba sube, la diferencia sube; si se quita menos, la diferencia también sube. (Solo si los dos cambian **igual**, la diferencia no cambia.)' }] },
   ] },
 ];
 })();
