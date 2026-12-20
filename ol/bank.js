@@ -458,6 +458,8 @@ function triMag(n, hl) {   // loop 'triangulo': numbers n = [a, b, c, x, y, z] (
 // loop #19 (20 Dec 2026) · Nivel 3 · Mates T1 L4 "Comparo números" + T1 L5 "Aproximo" (números de hasta siete cifras) + twist: el más cercano puede estar por encima; comparar las dos distancias
 // --- loop helpers: calculadora ---
 // loop #20 (20 Dec 2026) · Nivel 4 · Mates T2 L5 "Uso de la calculadora" + twist: calculadora rota con solo dos teclas; el camino más corto se encuentra marcha atrás desde 100 (par → mitad, impar → restar 1)
+// --- loop helpers: quiensoy ---
+// loop #21 (20 Dec 2026) · Nivel 1 · Mates T1 L3 "Los números de hasta siete cifras (II)" (valor de cada cifra: C, D, U) + twist: tres pistas a la vez; probar con la cifra que más limita (las unidades)
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3335,6 +3337,35 @@ window.OL_BANK = [
     { say: 'Seis viene de tres, tres es impar y viene de dos, y dos viene de uno. ¡Ya estamos en el principio!', show: [{ t: 'row', k: 'a', label: 'marcha atrás', sm: true, items: ['100', '50', '25', '24', '12', '6'] }, { t: 'row', k: 'b', sm: true, items: ['6', '3', '2', '!1'] }] },
     { clear: true, say: 'Ahora lo leemos hacia delante y contamos las teclas: ocho.', show: [{ t: 'row', k: 'c', sm: true, items: ['1', '×2', '2', '+1', '3', '×2', '6', '×2', '12'] }, { t: 'row', k: 'd', sm: true, items: ['12', '×2', '24', '+1', '25', '×2', '50', '×2', '!100'] }, { t: 'ans', x: '8 teclas' }] },
     { clear: true, say: 'La idea clave: empieza por el final. Si es par, mitad. Si es impar, resta uno.', show: [{ t: 'ans', x: '8 teclas' }, { t: 'idea', x: '**Empieza por el final**: desde el 100 hacia atrás, si el número es par lo partes por la mitad (deshaces un ×2) y si es impar le restas 1 (deshaces un +1).' }] },
+  ] },
+
+{ id: 'quiensoy', level: 1, emoji: '🕵️', title: '¿Quién soy?', cat: 'Tres pistas a la vez',
+  q: 'Soy un número de **3 cifras**:\n\n• Mis tres cifras **suman 6**.\n• Mi cifra de las **centenas** es **el doble de** mi cifra de las **unidades**.\n• Soy un número **par**.\n\n¿Quién soy?',
+  qSay: 'Soy un número de tres cifras. Mis tres cifras suman seis. Mi cifra de las centenas es el doble de mi cifra de las unidades. Soy un número par. ¿Quién soy?',
+  ask: '¿Qué número soy?', ph: 'Un número de 3 cifras', ans: { num: 402, also: [] },
+  traps: [{ v: 231, m: 'Cumple las dos primeras pistas, ¡bien! Pero ¿es **par**?' },
+    { v: 204, m: 'Ahí las **unidades** (4) son el doble de las centenas (2). Tiene que ser al revés: las **centenas**, el doble de las unidades.' },
+    { v: 420, m: 'Aquí las unidades son 0, y el doble de 0 es 0, no 4.' },
+    { v: 240, m: 'Suman 6 y es par, pero 2 no es el doble de 0.' },
+    { v: 114, m: 'Suman 6 y es par, pero 1 no es el doble de 4.' },
+    { v: 411, m: 'Suman 6, pero 4 no es el doble de 1. ¿Y es par?' },
+    { v: 123, m: 'Suman 6, pero las centenas (1) no son el doble de las unidades (3). Y no es par.' },
+    { v: 222, m: 'Suman 6 y es par, pero 2 no es el doble de 2.' },
+    { v: 132, m: 'Suman 6 y es par, pero las centenas (1) no son el doble de las unidades (2). ¡Es al revés!' },
+    { v: 600, m: 'Suman 6 y es par, pero 6 no es el doble de 0.' },
+    { v: 312, m: 'Suman 6 y es par, pero 3 no es el doble de 2.' }],
+  why: '¿Y si las cifras sumaran **9** (con las otras dos pistas iguales)?',
+  hints: ['Empieza por la pista que **más limita**: si sabes las unidades, ya sabes las centenas.',
+    'Las unidades no pueden ser 0 (las centenas serían 0). Prueba con unidades **1**, **2**, **3**…',
+    'Con unidades 1: centenas 2, decenas 6 − 3 = 3 → 231. ¿Y con unidades 2? ¿Y con 3?',
+    'Con unidades 3, las centenas serían 6 y ya se pasa de 6. Solo quedan 231 y 402. ¿Cuál es par?'],
+  answer: '402', idea: '**Empieza por la pista que más limita**: elegir las unidades decide también las centenas. Después solo quedan pocas opciones para comprobar.',
+  steps: ['Las unidades deciden las centenas (el doble). Las unidades no pueden ser 0.', 'Unidades 1 → centenas 2 → decenas 3 → **231**. Unidades 2 → centenas 4 → decenas 0 → **402**.', 'Con unidades 3 o más, las centenas (6 o más) ya se pasan de 6.', 'Solo 402 es par → **402**.'],
+  film: [
+    { clear: true, say: 'Empezamos por la pista que más limita: si elegimos las unidades, las centenas son el doble. Las unidades no pueden ser cero, porque entonces el número empezaría por cero.', show: [{ t: 'tbl', k: 't', head: true, rows: [['U', 'C = 2 × U', 'D = 6 − C − U', 'número']] }] },
+    { say: 'Unidades uno: centenas dos, y las decenas tres para sumar seis. Doscientos treinta y uno. Unidades dos: centenas cuatro, decenas cero. Cuatrocientos dos. Unidades tres: centenas seis, ¡ya nos pasamos de seis! Y con más, todavía peor.', show: [{ t: 'tbl', k: 't', head: true, rows: [['U', 'C = 2 × U', 'D = 6 − C − U', 'número'], ['1', '2', '3', '231'], ['2', '4', '0', '402'], ['3', '6', '✗', '—']] }] },
+    { say: 'Quedan dos candidatos. Doscientos treinta y uno es impar. Cuatrocientos dos es par. ¡Ese soy yo!', show: [{ t: 'row', k: 'r', items: ['~231', '!402'] }, { t: 'eq', k: 'e', x: '4 + 0 + 2 = 6 · 4 = 2 × 2 · par ✓' }, { t: 'ans', x: '402' }] },
+    { clear: true, say: 'La idea clave: empieza por la pista que más limita, y luego comprueba las pocas opciones que quedan.', show: [{ t: 'ans', x: '402' }, { t: 'idea', x: '**Empieza por la pista que más limita**: elegir las unidades decide también las centenas. Después solo quedan pocas opciones para comprobar.' }] },
   ] },
 ];
 })();

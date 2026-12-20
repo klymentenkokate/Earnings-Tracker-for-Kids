@@ -863,5 +863,10 @@ window.OL_VOICE = {
 "calculadora:1": "eaf9182bacd30f04.mp3",
 "calculadora:2": "be6a6f446b31aed1.mp3",
 "calculadora:3": "ba6c111467c5c6fe.mp3",
-"calculadora:4": "95840ac2ce9f8448.mp3"
+"calculadora:4": "95840ac2ce9f8448.mp3",
+"quiensoy:q": "066ebe6a512e6f8e.mp3",
+"quiensoy:0": "2b8dde80d71b382b.mp3",
+"quiensoy:1": "82a9f85c20f5b9f8.mp3",
+"quiensoy:2": "a490a5635d0b07ac.mp3",
+"quiensoy:3": "6d025b80ac760f34.mp3"
 };
