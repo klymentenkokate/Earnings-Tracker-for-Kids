@@ -417,6 +417,8 @@ function peri(stage) {   // batch 9 'perimetro': 3 equal squares in a row; 1 = n
 // loop #2 (20 Dec 2026) · Nivel 2 · Mates T4 L1-L2 "División con divisor de dos cifras" (dividendo = divisor × cociente) + twist: solo sabes la suma de dividendo y divisor
 // --- loop helpers: cuadcubo ---
 // loop #3 (20 Dec 2026) · Nivel 3 · Mates T3 L7 "Potencias" (cuadrados y cubos: 6³, 8³, 10³, bases de 49, 64, 121…) + twist: a la vez cuadrado y cubo
+// --- loop helpers: resto4 ---
+// loop #4 (20 Dec 2026) · Nivel 4 · Mates T4 L2 "División con divisor de dos cifras (II)" (tabla D/d/c/r; D = d × c + r; el resto es menor que el divisor) + twist: contar todos los divisores posibles
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -2805,6 +2807,33 @@ window.OL_BANK = [
     { say: 'Ahora preguntamos a cada cubo: ¿eres también un cuadrado? El uno sí: uno por uno. El sesenta y cuatro también: ocho por ocho.', show: [{ t: 'row', k: 'r', sm: true, items: ['!1', '8', '27', '!64', '125', '216', '343', '512', '729', '1000'] }, { t: 'eq', k: 'e', x: '1 = 1 × 1 · 64 = 8 × 8' }] },
     { say: 'Y el setecientos veintinueve, que es nueve al cubo, también es veintisiete por veintisiete. ¿Y el mil? Treinta y uno por treinta y uno da novecientos sesenta y uno, y treinta y dos por treinta y dos ya se pasa. El mil no es cuadrado.', show: [{ t: 'row', k: 'r', sm: true, items: ['!1', '8', '27', '!64', '125', '216', '343', '512', '!729', '1000 ✗'] }, { t: 'eq', k: 'e', x: '729 = 27 × 27 · 31 × 31 = 961, 32 × 32 = 1024' }, { t: 'ans', x: '3 números' }] },
     { clear: true, say: 'La idea clave: cuando un número tiene que cumplir dos cosas, escribe la lista más corta y comprueba la otra condición.', show: [{ t: 'ans', x: '3 números (1, 64 y 729)' }, { t: 'idea', x: '**Haz la lista corta**: cuando un número tiene que cumplir dos cosas, escribe la lista **más corta** y comprueba la otra condición en ella.' }] },
+  ] },
+
+{ id: 'resto4', level: 4, emoji: '🍬', title: 'Siempre sobran 4', cat: 'Quitar lo que sobra',
+  q: 'Marta reparte **100 caramelos** a partes iguales entre unos cuantos amigos, dando a cada uno **todos los que puede**, y le **sobran 4**.\n\n¿Cuántas **cantidades distintas de amigos** puede haber? (Por ejemplo, ¿podrían ser 16 amigos?)',
+  qSay: 'Marta reparte cien caramelos a partes iguales entre unos cuantos amigos, dando a cada uno todos los que puede, y le sobran cuatro. ¿Cuántas cantidades distintas de amigos puede haber? Por ejemplo, ¿podrían ser dieciséis amigos?',
+  ask: '¿Cuántas posibilidades?', ph: 'Un número', ans: { num: 8, also: [6, 12, 16, 24, 32, 48, 96, 100] },
+  traps: [{ v: 12, m: 'El 96 tiene 12 divisores, ¡bien! Pero ¿valen todos? Prueba con 2 amigos.' },
+    { v: 9, m: 'Mira el **4**: si son 4 amigos y sobran 4 caramelos, ¿no podría darle **uno más** a cada uno? ¿O has contado los divisores de 100?' },
+    { v: 11, m: 'Con 2 o 3 amigos, si sobraran 4 caramelos, aún podría dar más a cada uno. El resto tiene que ser **más pequeño** que el número de amigos.' },
+    { v: 10, m: 'Revisa los pequeños: con 3 amigos, ¿pueden sobrar 4? ¿Y con 4 amigos?' },
+    { v: 96, m: '96 = 100 − 4 es la clave… pero te preguntan **cuántos** números de amigos son posibles.' },
+    { v: 1, m: 'Hay más de una posibilidad. Comprueba: 100 : 16 = 6 y sobran 4. ¿Y con 6 amigos?' },
+    { v: 7, m: '¡Casi! ¿Has contado el reparto entre **96 amigos** (1 caramelo cada uno y sobran 4)?' },
+    { v: 5, m: 'Hay más. Si sobran 4, a los amigos les tocan 96 caramelos. ¿Entre cuántos se puede repartir 96 exactamente?' }],
+  why: '¿Y si le sobraran **10** caramelos en lugar de 4?',
+  hints: ['Si sobran 4, los amigos se han llevado 100 − 4 = **96** caramelos, repartidos **exactamente**.',
+    'Así que el número de amigos tiene que dividir a 96 sin resto. Escribe todos los divisores de 96.',
+    'Divisores de 96: 1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 96. Pero ¡ojo! El resto siempre es **menor** que el divisor.',
+    'Si sobran 4, tiene que haber **más de 4** amigos (si no, podría dar uno más a cada uno). Tacha 1, 2, 3 y 4.'],
+  answer: '8 posibilidades', idea: '**Quita lo que sobra**: D − r se reparte exacto, así que el divisor divide a D − r… y además tiene que ser **mayor que el resto**.',
+  steps: ['Sobran 4 → se repartieron exactamente **96** caramelos.', 'El número de amigos divide a 96: 1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 96.', 'El resto (4) tiene que ser **menor** que el divisor: fuera 1, 2, 3 y 4.', 'Quedan 6, 8, 12, 16, 24, 32, 48 y 96 → **8** posibilidades. (Ej.: 100 = 16 × 6 + 4.)'],
+  film: [
+    { clear: true, say: 'Marta reparte cien caramelos y le sobran cuatro. Entonces a los amigos les tocaron noventa y seis, repartidos exactamente.', show: [{ t: 'eq', k: 'e', x: '100 − 4 = **96** → reparto exacto' }] },
+    { say: 'El número de amigos tiene que dividir a noventa y seis. Busquemos todos sus divisores, por parejas: uno por noventa y seis, dos por cuarenta y ocho, tres por treinta y dos, cuatro por veinticuatro, seis por dieciséis, ocho por doce.', show: [{ t: 'tbl', k: 't', rows: [['1 × 96', '2 × 48', '3 × 32'], ['4 × 24', '6 × 16', '8 × 12']] }, { t: 'eq', k: 'e', x: '96 tiene **12** divisores' }] },
+    { say: 'Pero cuidado: en una división, el resto siempre es más pequeño que el divisor. Con cuatro amigos o menos, si sobran cuatro caramelos, Marta podría dar uno más a cada uno. Así que tachamos uno, dos, tres y cuatro.', show: [{ t: 'row', k: 'r', sm: true, items: ['1 ✗', '2 ✗', '3 ✗', '4 ✗', '!6', '!8', '!12', '!16', '!24', '!32', '!48', '!96'] }, { t: 'eq', k: 'e', x: 'resto < divisor → más de **4** amigos' }] },
+    { say: 'Quedan ocho posibilidades. Por ejemplo, con dieciséis amigos: dieciséis por seis, noventa y seis, más cuatro, cien.', show: [{ t: 'eq', k: 'e', x: '100 = 16 × 6 + **4** ✓' }, { t: 'ans', x: '8 posibilidades' }] },
+    { clear: true, say: 'La idea clave: quita lo que sobra. Lo que queda se reparte exacto, y el divisor tiene que ser mayor que el resto.', show: [{ t: 'ans', x: '8 posibilidades' }, { t: 'idea', x: '**Quita lo que sobra**: D − r se reparte exacto, así que el divisor divide a D − r… y además tiene que ser **mayor que el resto**.' }] },
   ] },
 ];
 })();
