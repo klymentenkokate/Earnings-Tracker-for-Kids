@@ -430,6 +430,8 @@ function peri(stage) {   // batch 9 'perimetro': 3 equal squares in a row; 1 = n
 // (after review: 2350/2300/2000 -> 2500/2500/2000 so the UM clue matters too)
 // --- loop helpers: excursion ---
 // loop #9 (20 Dec 2026) · Nivel 1 · Mates T4 L1-L2 división con resto + T5 p31 (Asier: 1270 : 18 = 70 r10, «faltan 8») + twist: el resto también necesita autobús, y los profes también viajan
+// --- loop helpers: menu ---
+// loop #10 (20 Dec 2026) · Nivel 2 · Mates T5 p27-28 (lápices 9 × 9 × 9 = 729, parchís 4 × 4 × 4 = 64: contar combinaciones multiplicando) + twist: una pareja prohibida que hay que restar
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -2987,6 +2989,35 @@ window.OL_BANK = [
     { say: 'Cada autobús lleva treinta. Ciento veintiuno entre treinta da cuatro, y sobra uno.', show: [{ t: 'eq', k: 'e', x: '121 : 30 = **4**, resto **1**' }, { t: 'row', k: 'r', items: ['🚌 30', '🚌 30', '🚌 30', '🚌 30', '🧍 1'] }] },
     { say: 'Esa persona que sobra no puede ir de pie, así que necesita otro autobús. En total, cinco autobuses.', show: [{ t: 'eq', k: 'e', x: '4 + 1 = **5** autobuses' }, { t: 'row', k: 'r', items: ['🚌 30', '🚌 30', '🚌 30', '🚌 30', '!🚌 1'] }, { t: 'ans', x: '5 autobuses' }] },
     { clear: true, say: 'La idea clave: el resto también cuenta. Si sobra alguien, aunque sea uno solo, hace falta un autobús más.', show: [{ t: 'ans', x: '5 autobuses' }, { t: 'idea', x: '**El resto también cuenta**: si sobra alguien, aunque sea uno solo, hace falta un autobús más. ¡Y cuenta a todos los que viajan!' }] },
+  ] },
+
+{ id: 'menu', level: 2, emoji: '🍽️', title: 'El menú del día', cat: 'Contar todo y quitar',
+  q: 'En el comedor puedes elegir **un primero**, **un segundo** y **un postre**:\n\n• Primeros: sopa, ensalada o macarrones (**3**).\n• Segundos: pollo, pescado, tortilla o hamburguesa (**4**).\n• Postres: fruta o helado (**2**).\n\nPero la cocinera dice: «**pescado con helado, no**». ¿Cuántos menús distintos puedes elegir?',
+  qSay: 'En el comedor puedes elegir un primero, un segundo y un postre. Hay tres primeros: sopa, ensalada o macarrones. Cuatro segundos: pollo, pescado, tortilla o hamburguesa. Y dos postres: fruta o helado. Pero la cocinera dice: pescado con helado, no. ¿Cuántos menús distintos puedes elegir?',
+  ask: '¿Cuántos menús?', ph: 'Un número', ans: { num: 21, also: [3, 4, 2, 24] },
+  traps: [{ v: 24, m: '3 × 4 × 2 = 24 cuenta **todos** los menús. ¿Valen todos?' },
+    { v: 9, m: 'Sumar 3 + 4 + 2 cuenta los platos, no los **menús**. Cada primero puede ir con cada segundo…' },
+    { v: 23, m: 'Has quitado **un** menú prohibido. Pero el pescado con helado puede ir con la sopa, con la ensalada **o** con los macarrones.' },
+    { v: 18, m: 'Has quitado demasiados. Solo está prohibido el pescado **junto con** el helado; el pescado con fruta sí vale.' },
+    { v: 22, m: 'Has quitado solo 2. El pescado con helado puede ir con **cada** primero: ¿con cuántos?' },
+    { v: 12, m: 'Eso es primero × segundo. ¿Y el postre? Cada uno puede ir con fruta **o** con helado.' },
+    { v: 20, m: 'Has quitado 4. Piensa: ¿con cuántos primeros puede ir el pescado con helado?' },
+    { v: 3, m: 'Ese número son los menús que **no** valen. ¿Cuántos sí?' },
+    { v: 8, m: 'Falta el primero: sopa, ensalada o macarrones.' },
+    { v: 27, m: 'Los prohibidos se **quitan**, no se suman.' },
+    { v: 6, m: '¿Y el segundo? Cada primero puede ir con cuatro segundos distintos…' }],
+  why: '¿Y si además la cocinera prohibiera **sopa con helado**?',
+  hints: ['Primero cuenta **todos** los menús, sin la prohibición: cada primero va con cada segundo y cada postre.',
+    'Todos: 3 × 4 × 2 = 24 menús.',
+    'Ahora cuenta los **prohibidos**: los que llevan pescado **y** helado. Lo único que cambia es el primero.',
+    'Prohibidos: sopa-pescado-helado, ensalada-pescado-helado, macarrones-pescado-helado. Quítalos de los 24.'],
+  answer: '21 menús', idea: '**Cuenta todo y quita**: a veces es más fácil contar todas las posibilidades y después restar las que no valen.',
+  steps: ['Todos los menús: 3 × 4 × 2 = **24**.', 'Prohibidos: pescado y helado juntos, con cualquiera de los 3 primeros → **3** menús.', 'Menús que valen: 24 − 3 = **21**.'],
+  film: [
+    { clear: true, say: 'Primero contamos todos los menús, sin prohibiciones. Cada primero puede ir con cada segundo: tres por cuatro, doce parejas. Y cada pareja con fruta o con helado: por dos, veinticuatro.', show: [{ t: 'row', k: 'a', label: 'primeros', items: ['🥣', '🥗', '🍝'] }, { t: 'row', k: 'b', label: 'segundos', items: ['🍗', '🐟', '🍳', '🍔'] }, { t: 'row', k: 'c', label: 'postres', items: ['🍎', '🍦'] }, { t: 'eq', k: 'e', x: '3 × 4 × 2 = **24** menús' }] },
+    { clear: true, say: 'Ahora buscamos los prohibidos: los que llevan pescado y helado. El primero puede ser cualquiera: sopa, ensalada o macarrones. Son tres menús prohibidos.', show: [{ t: 'tbl', k: 't', rows: [['🥣', '!🐟', '!🍦'], ['🥗', '!🐟', '!🍦'], ['🍝', '!🐟', '!🍦']] }, { t: 'eq', k: 'e', x: 'prohibidos: **3**' }] },
+    { say: 'Veinticuatro menos tres: veintiún menús que sí puedes elegir.', show: [{ t: 'eq', k: 'e', x: '24 − 3 = **21**' }, { t: 'ans', x: '21 menús' }] },
+    { clear: true, say: 'La idea clave: cuenta todo y quita. A veces es más fácil contar todas las posibilidades y restar las que no valen.', show: [{ t: 'ans', x: '21 menús' }, { t: 'idea', x: '**Cuenta todo y quita**: a veces es más fácil contar todas las posibilidades y después restar las que no valen.' }] },
   ] },
 ];
 })();

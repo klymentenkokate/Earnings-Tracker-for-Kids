@@ -802,5 +802,10 @@ window.OL_VOICE = {
 "excursion:0": "71e56e51c2a2164b.mp3",
 "excursion:1": "90b5002c0d3515da.mp3",
 "excursion:2": "85d325e3a3f0994b.mp3",
-"excursion:3": "34657e49205a2f9a.mp3"
+"excursion:3": "34657e49205a2f9a.mp3",
+"menu:q": "698422730f842c9c.mp3",
+"menu:0": "9bf2f255453bf6d3.mp3",
+"menu:1": "45620181c5ae478a.mp3",
+"menu:2": "710474a8bbfbc24d.mp3",
+"menu:3": "30fed649a8cc0b75.mp3"
 };
