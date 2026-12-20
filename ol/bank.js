@@ -468,6 +468,8 @@ function triMag(n, hl) {   // loop 'triangulo': numbers n = [a, b, c, x, y, z] (
 // loop #24 (20 Dec 2026) · Nivel 4 · Mates T2 L3 restas (y prueba) + T1 L3 valor de posición (D y U) + twist: AB − BA = 9 × (A − B), así que solo importa la diferencia entre las cifras
 // --- loop helpers: hueveras ---
 // loop #25 (20 Dec 2026) · Nivel 1 · Mates T4 división con resto + T5 p31 (Asier 1.270 : 18 = 70 r 10 → faltan 8) + twist: lo que falta no es el resto, es divisor − resto
+// --- loop helpers: manchas ---
+// loop #26 (20 Dec 2026) · Nivel 2 · Mates T3 L4 multiplicación por una cifra (llevadas) + T3 L2 "factor que falta" + twist: dos cifras tapadas; acotar entre qué números cae el producto
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3479,6 +3481,35 @@ window.OL_BANK = [
     { say: 'Esos dos huevos van a una quinta huevera. Para llenarla le faltan diez: doce menos dos.', show: [{ t: 'row', k: 'r', items: ['12', '12', '12', '12', '!2 + 10'] }, { t: 'eq', k: 'f', x: '12 − 2 = **10**' }] },
     { say: 'Comprobamos: cincuenta más diez, sesenta, que son cinco hueveras justas.', show: [{ t: 'eq', k: 'g', x: '50 + 10 = 60 = 5 × 12 ✓' }, { t: 'ans', x: '10 huevos' }] },
     { clear: true, say: 'La idea clave: lo que falta no es el resto, es lo que le falta al resto para llegar a doce.', show: [{ t: 'ans', x: '10 huevos' }, { t: 'idea', x: '**Lo que falta** para llenar otra huevera no es el resto: es lo que le falta al resto para llegar al divisor (12 − 2).' }] },
+  ] },
+
+{ id: 'manchas', level: 2, emoji: '🫗', title: 'Las manchas de tinta', cat: 'Acotar',
+  q: 'Se ha caído tinta sobre la libreta y han quedado **dos cifras tapadas** (■) en esta multiplicación:\n\n**■4 × 9 = 6■6**\n\n¿Cuál es el número **■4** (el primer factor)?',
+  qSay: 'Se ha caído tinta sobre la libreta y han quedado dos cifras tapadas en esta multiplicación: un número de dos cifras que acaba en cuatro, por nueve, da un número de tres cifras que empieza por seis y acaba en seis. ¿Cuál es el primer factor?',
+  ask: '¿Cuál es el primer factor?', ph: 'Un número de 2 cifras', ans: { num: 74, also: [9, 666, 6] },
+  traps: [{ v: 64, m: 'Prueba: 64 × 9 = 576. No empieza por 6.' },
+    { v: 84, m: 'Prueba: 84 × 9 = 756. Se pasa: tiene que empezar por 6.' },
+    { v: 666, m: '666 es el **resultado**, ¡bien! Pero te preguntan el **primer factor**: ■4.' },
+    { v: 7, m: '¡El 7 es la cifra tapada! Escribe el número entero: ■4 con el 7 en su sitio.' },
+    { v: 4, m: 'El 4 ya se ve. Te preguntan el número entero de dos cifras.' },
+    { v: 54, m: 'Prueba: 54 × 9 = 486. Se queda corto: tiene que llegar a seiscientos y pico.' },
+    { v: 94, m: 'Prueba: 94 × 9 = 846. Se pasa mucho.' },
+    { v: 67, m: 'Está en la zona buena, pero tiene que acabar en **4**.' },
+    { v: 77, m: 'Está en la zona buena, pero tiene que acabar en **4**.' },
+    { v: 6, m: 'El 6 es la cifra tapada del **resultado**. Te piden el primer factor.' },
+    { v: 70, m: 'Casi: 70 × 9 = 630 está en la zona buena, pero el número tiene que acabar en **4**.' }],
+  why: '¿Y si fuera **■3 × 8 = 5■4**? ¡Cuidado: puede haber más de una respuesta!',
+  hints: ['El resultado está entre **600** y **699**. ¿Entre qué números tiene que estar ■4?',
+    'Prueba con decenas: 60 × 9 = 540, 70 × 9 = 630, 80 × 9 = 720. ¿Cuál cae entre 600 y 699? Entonces ■4 está en los setenta.',
+    'El único número de los setenta que acaba en 4 es…',
+    'Comprueba: 74 × 9 = …'],
+  answer: '74 (74 × 9 = 666)', idea: '**Acotar**: si sabes entre qué números está el resultado, sabes entre qué números está el factor. Luego solo quedan uno o dos candidatos.',
+  steps: ['El resultado 6■6 está entre 600 y 699.', 'Probando: 66 × 9 = 594 se queda corto y 78 × 9 = 702 se pasa. Así que ■4 está entre 67 y 77.', 'El único que acaba en 4 es **74**.', 'Prueba: 74 × 9 = **666** ✓ (la cifra tapada del resultado es 6).'],
+  film: [
+    { clear: true, say: 'El resultado empieza por seis: está entre seiscientos y seiscientos noventa y nueve. ¿Qué números, multiplicados por nueve, caen ahí?', show: [{ t: 'eq', k: 'e', x: '■4 × 9 = **6**■6 → entre 600 y 699' }] },
+    { say: 'Sesenta y siete por nueve, seiscientos tres. Setenta y siete por nueve, seiscientos noventa y tres. Sesenta y seis por nueve se queda corto y setenta y ocho se pasa. Así que el número está entre sesenta y siete y setenta y siete.', show: [{ t: 'eq', k: 'e', x: '■4 × 9 = **6**■6 → entre 600 y 699' }, { t: 'eq', k: 'f', x: '66 × 9 = 594 ✗ · 67 × 9 = 603 · 77 × 9 = 693 · 78 × 9 = 702 ✗' }] },
+    { say: 'Y tiene que acabar en cuatro. Entre sesenta y siete y setenta y siete solo está el setenta y cuatro. Setenta y cuatro por nueve, seiscientos sesenta y seis.', show: [{ t: 'row', k: 'r', items: ['~64', '!74', '~84'] }, { t: 'eq', k: 'g', x: '**74** × 9 = **666** ✓' }, { t: 'ans', x: '74' }] },
+    { clear: true, say: 'La idea clave: acotar. Si sabes dónde cae el resultado, sabes dónde está el factor.', show: [{ t: 'ans', x: '74' }, { t: 'idea', x: '**Acotar**: si sabes entre qué números está el resultado, sabes entre qué números está el factor. Luego solo quedan uno o dos candidatos.' }] },
   ] },
 ];
 })();
