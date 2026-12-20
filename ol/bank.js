@@ -496,6 +496,8 @@ function triMag(n, hl) {   // loop 'triangulo': numbers n = [a, b, c, x, y, z] (
 // loop #38 (20 Dec 2026) · Nivel 2 · Mates T3 L7 Potencias (base, exponente, 2⁵ = 2 × 2 × 2 × 2 × 2) + twist: un mismo número con muchas caras; agrupar los factores (2⁶ = (2 × 2)³ = (2 × 2 × 2)²)
 // --- loop helpers: peldanos ---
 // loop #39 (20 Dec 2026) · Nivel 3 · Mates T2 L1-3 la suma (sumas largas, propiedad asociativa: emparejar) + twist: suma 1 + 2 + … + n al revés; parar justo antes de pasarse
+// --- loop helpers: sumaproducto ---
+// loop #40 (20 Dec 2026) · Nivel 4 · Mates T1 valor posicional (ab = 10 × a + b) + T3 propiedad distributiva + twist: 10a + b = a + b + a × b se simplifica a 9 × a = a × b → la segunda cifra tiene que ser 9
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3880,6 +3882,30 @@ window.OL_BANK = [
     { say: 'Con trece peldaños: noventa y uno. Cabe. Con catorce: ciento cinco. Se pasa de cien.', show: [{ t: 'tbl', k: 't', head: true, rows: [['peldaños', '10', '11', '12', '13', '14'], ['cubos', '55', '66', '78', '!91', '~105']] }] },
     { say: 'Comprobamos con el truco de emparejar: uno más trece, catorce, por trece, entre dos: noventa y uno. Le sobran nueve cubos. La escalera más alta tiene trece peldaños.', show: [{ t: 'eq', k: 'e', x: '1 + 2 + … + 13 = (1 + 13) × 13 : 2 = **91** ≤ 100' }, { t: 'ans', x: '13 peldaños' }] },
     { clear: true, say: 'La idea clave: empareja para sumar rápido, estima y ajusta hasta quedarte justo debajo de cien.', show: [{ t: 'ans', x: '13 peldaños' }, { t: 'idea', x: '**Empareja y estima**: 1 + 2 + … + n se calcula emparejando el primero con el último: (1 + n) × n : 2. Estima un n cercano y ajusta hasta quedarte justo debajo de 100.' }] },
+  ] },
+
+{ id: 'sumaproducto', level: 4, emoji: '🧮', title: 'Suma más producto', cat: 'Valor de posición',
+  q: 'Fíjate en el **39**: la **suma** de sus cifras es 3 + 9 = 12, el **producto** es 3 × 9 = 27, y 12 + 27 = **39**. ¡Sale el mismo número!\n\n¿**Cuántos** números de **dos cifras** cumplen esto (suma de cifras + producto de cifras = el número)?',
+  qSay: 'Fíjate en el treinta y nueve: la suma de sus cifras es tres más nueve, doce; el producto es tres por nueve, veintisiete; y doce más veintisiete es treinta y nueve. ¡Sale el mismo número! ¿Cuántos números de dos cifras cumplen esto?',
+  ask: '¿Cuántos números?', ph: 'Un número', ans: { num: 9, also: [19, 29, 39, 49, 59, 69, 79, 89, 99, 12, 27] },
+  traps: [{ v: 1, m: 'El 39 no es el único. Prueba con 29: 2 + 9 + 2 × 9 = …' },
+    { v: 8, m: 'Te falta uno. ¿Has probado el **19** y el **99**?' },
+    { v: 10, m: 'Te sobra uno. Ojo: el **9** no cuenta, ¡solo tiene una cifra!' },
+    { v: 90, m: 'Hay 90 números de dos cifras, pero no todos cumplen la regla. Prueba el 25: 7 + 10 = 17, no 25.' },
+    { v: 2, m: 'Hay más. Prueba números que acaben en la misma cifra que el 39.' },
+    { v: 99, m: 'El 99 cumple, ¡bien! Pero te preguntan **cuántos** números cumplen.' }],
+  why: '¿Funciona el mismo truco con números de **tres** cifras? Prueba con el 199.',
+  hints: ['Prueba el 29 y el 25: ¿funcionan los dos?',
+    'Escribe el número como **decenas y unidades**: si las cifras son a y b, el número vale 10 × a + b.',
+    'En 10 × a + b la decena cuenta 10 × a, pero en la suma de cifras solo cuenta a: faltan **9 × a**. Ese hueco lo tiene que rellenar el producto a × b.',
+    'a × b = 9 × a solo si **b = 9**. Así que valen 19, 29, 39, … 99. ¿Cuántos son?'],
+  answer: '9 números: 19, 29, 39, 49, 59, 69, 79, 89 y 99', idea: '**Valor de posición**: un número de dos cifras con decenas a y unidades b vale 10 × a + b. Comparando, la decena «sobra» 9 × a, y eso solo lo compensa el producto si **b = 9**.',
+  steps: ['Si las cifras son a (decenas) y b (unidades), el número vale **10 × a + b**.', 'Queremos 10 × a + b = a + b + a × b. Quitamos a + b de los dos lados: **9 × a = a × b**.', 'Eso solo pasa si **b = 9**: la segunda cifra tiene que ser 9, y la primera puede ser cualquiera de 1 a 9.', 'Valen 19, 29, 39, 49, 59, 69, 79, 89, 99: **9** números.'],
+  film: [
+    { clear: true, say: 'Un número de dos cifras, con la cifra de las decenas y la de las unidades, vale diez veces la decena más la unidad.', show: [{ t: 'eq', k: 'a', x: 'decenas a, unidades b → el número vale **10 × a + b**' }] },
+    { say: 'Queremos que sea igual a la suma más el producto. Quitamos la suma de las dos cifras de los dos lados, y queda: nueve veces la decena es igual a la decena por la unidad.', show: [{ t: 'eq', k: 'a', x: 'decenas a, unidades b → el número vale **10 × a + b**' }, { t: 'eq', k: 'b', x: '10 × a + b = a + b + a × b' }, { t: 'eq', k: 'c', x: '9 × a = a × b → **b = 9**' }] },
+    { say: 'Así que la segunda cifra tiene que ser nueve, y la primera cualquiera del uno al nueve. Son nueve números.', show: [{ t: 'row', k: 'r', items: ['19', '29', '39', '49', '59', '69', '79', '89', '99'] }, { t: 'ans', x: '9 números' }] },
+    { clear: true, say: 'La idea clave: el valor de posición. La decena vale diez, y eso solo se compensa si la unidad es un nueve.', show: [{ t: 'ans', x: '9 números' }, { t: 'idea', x: '**Valor de posición**: un número de dos cifras con decenas a y unidades b vale 10 × a + b. Comparando, la decena «sobra» 9 × a, y eso solo lo compensa el producto si **b = 9**.' }] },
   ] },
 ];
 })();

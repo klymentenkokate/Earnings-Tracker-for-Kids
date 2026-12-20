@@ -958,5 +958,10 @@ window.OL_VOICE = {
 "peldanos:0": "68ed44a8a99637b7.mp3",
 "peldanos:1": "107cacebf3e42de5.mp3",
 "peldanos:2": "740294ebd2a7249e.mp3",
-"peldanos:3": "fd0ad5a684025558.mp3"
+"peldanos:3": "fd0ad5a684025558.mp3",
+"sumaproducto:q": "f6c01910cdf2544f.mp3",
+"sumaproducto:0": "9f922e9fa565fde0.mp3",
+"sumaproducto:1": "2155b39cfee6693a.mp3",
+"sumaproducto:2": "2aee78fe5c4343b3.mp3",
+"sumaproducto:3": "a34eae4b511140b3.mp3"
 };
