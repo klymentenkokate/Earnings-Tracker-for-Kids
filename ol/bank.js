@@ -428,6 +428,8 @@ function peri(stage) {   // batch 9 'perimetro': 3 equal squares in a row; 1 = n
 // --- loop helpers: redondeos ---
 // loop #8 (20 Dec 2026) · Nivel 4 · Mates T1 L5 "Aproximo números" (rectas numéricas, redondeo a D, C, UM…) + twist: tres redondeos a la vez y cada uno recorta; el 2500 sube a 3000
 // (after review: 2350/2300/2000 -> 2500/2500/2000 so the UM clue matters too)
+// --- loop helpers: excursion ---
+// loop #9 (20 Dec 2026) · Nivel 1 · Mates T4 L1-L2 división con resto + T5 p31 (Asier: 1270 : 18 = 70 r10, «faltan 8») + twist: el resto también necesita autobús, y los profes también viajan
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -2958,6 +2960,33 @@ window.OL_BANK = [
     { say: 'A la centena, dos mil quinientos: del dos mil cuatrocientos cincuenta al dos mil quinientos cuarenta y nueve. Esa ventana los contiene a todos: no quita ninguno.', show: [{ t: 'row', k: 'r', sm: true, items: ['2495', '2496', '2497', '2498', '2499', '2500', '2501', '2502', '2503', '2504'] }, { t: 'eq', k: 'e', x: 'centena → 2500: del 2450 al 2549 ✓' }] },
     { say: 'Y a la unidad de millar tiene que dar dos mil: del mil quinientos al dos mil cuatrocientos noventa y nueve. ¡El dos mil quinientos ya sube a tres mil! Así que quitamos del dos mil quinientos en adelante. Quedan cinco números.', show: [{ t: 'row', k: 'r', sm: true, items: ['!2495', '!2496', '!2497', '!2498', '!2499', '2500 ✗', '2501 ✗', '2502 ✗', '2503 ✗', '2504 ✗'] }, { t: 'eq', k: 'e', x: 'UM → 2000: del 1500 al **2499**' }, { t: 'ans', x: '5 números' }] },
     { clear: true, say: 'La idea clave: dibuja las ventanas de cada redondeo y quédate con los números que están en todas. Y mira bien los extremos.', show: [{ t: 'ans', x: '5 números (2495 a 2499)' }, { t: 'idea', x: '**Dibuja las ventanas**: escribe los números que cumplen cada redondeo y quédate solo con los que están en **todas** a la vez. ¡Mira bien los extremos!' }] },
+  ] },
+
+{ id: 'excursion', level: 1, emoji: '🚌', title: 'Autobuses para la excursión', cat: 'El resto también cuenta',
+  q: 'El colegio va de excursión: van **112 alumnos** y **9 profesores**. Cada autobús tiene **30 plazas para viajeros** (los conductores no cuentan), y **nadie** puede ir de pie.\n\n¿Cuántos autobuses hacen falta **como mínimo**?',
+  qSay: 'El colegio va de excursión: van ciento doce alumnos y nueve profesores. Cada autobús tiene treinta plazas para viajeros; los conductores no cuentan, y nadie puede ir de pie. ¿Cuántos autobuses hacen falta como mínimo?',
+  ask: '¿Cuántos autobuses?', ph: 'Un número', ans: { num: 5, also: [112, 9, 121, 30, 4, 1, 120, 150] },
+  traps: [{ v: 4, m: '4 × 30 = 120 plazas. ¿Cuántas personas viajan? ¿Caben todos sentados?' },
+    { v: 3, m: 'Con 3 autobuses hay 3 × 30 = 90 plazas. ¿Caben 112 alumnos?' },
+    { v: 121, m: 'Esas son las **personas** que viajan. Te preguntan cuántos **autobuses** hacen falta.' },
+    { v: 6, m: '¿Hacen falta tantos? Cuenta cuántas plazas hay con **un autobús menos**.' },
+    { v: 1, m: 'Ese 1 es lo que sobra. ¿Qué hacen con esa persona?' },
+    { v: 112, m: 'Esos son solo los alumnos. ¿Quién más viaja?' },
+    { v: 150, m: 'Esas son las **plazas**. Te preguntan cuántos **autobuses**.' },
+    { v: 120, m: 'Esas son las plazas de 4 autobuses. ¿Cuántos autobuses hacen falta?' },
+    { v: 29, m: 'Esas son las plazas que quedarán **libres**. Te preguntan cuántos **autobuses**.' }],
+  why: '¿Cuántas plazas quedarán **libres**? ¿Y si se apuntan **30 alumnos más**?',
+  hints: ['¿Cuántas **personas** viajan en total? ¡Los profesores también van en autobús!',
+    '112 + 9 = 121 personas. Ahora divide entre las 30 plazas de cada autobús.',
+    '121 : 30 = 4 y sobra 1. ¿Qué pasa con esa persona que sobra?',
+    'Con 4 autobuses queda **1 persona** sin sitio… y nadie puede ir de pie.'],
+  answer: '5 autobuses', idea: '**El resto también cuenta**: si sobra alguien, aunque sea uno solo, hace falta un autobús más. ¡Y cuenta a todos los que viajan!',
+  steps: ['Personas: 112 alumnos + 9 profesores = **121**.', '121 : 30 = **4** y resto **1**.', 'Con 4 autobuses (120 plazas) se queda 1 persona fuera.', 'Hace falta uno más: **5** autobuses (150 plazas, 29 libres).'],
+  film: [
+    { clear: true, say: 'Primero contamos a todos los que viajan, también a los profesores: ciento doce más nueve, ciento veintiuna personas.', show: [{ t: 'eq', k: 'e', x: '112 + 9 = **121** personas' }] },
+    { say: 'Cada autobús lleva treinta. Ciento veintiuno entre treinta da cuatro, y sobra uno.', show: [{ t: 'eq', k: 'e', x: '121 : 30 = **4**, resto **1**' }, { t: 'row', k: 'r', items: ['🚌 30', '🚌 30', '🚌 30', '🚌 30', '🧍 1'] }] },
+    { say: 'Esa persona que sobra no puede ir de pie, así que necesita otro autobús. En total, cinco autobuses.', show: [{ t: 'eq', k: 'e', x: '4 + 1 = **5** autobuses' }, { t: 'row', k: 'r', items: ['🚌 30', '🚌 30', '🚌 30', '🚌 30', '!🚌 1'] }, { t: 'ans', x: '5 autobuses' }] },
+    { clear: true, say: 'La idea clave: el resto también cuenta. Si sobra alguien, aunque sea uno solo, hace falta un autobús más.', show: [{ t: 'ans', x: '5 autobuses' }, { t: 'idea', x: '**El resto también cuenta**: si sobra alguien, aunque sea uno solo, hace falta un autobús más. ¡Y cuenta a todos los que viajan!' }] },
   ] },
 ];
 })();

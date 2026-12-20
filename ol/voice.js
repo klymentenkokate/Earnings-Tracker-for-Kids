@@ -797,5 +797,10 @@ window.OL_VOICE = {
 "redondeos:0": "54e398219e34c910.mp3",
 "redondeos:1": "bf55578dcec57ff8.mp3",
 "redondeos:2": "4561dd1056e2ca2a.mp3",
-"redondeos:3": "d171c1829183cc47.mp3"
+"redondeos:3": "d171c1829183cc47.mp3",
+"excursion:q": "0b756f3756551d66.mp3",
+"excursion:0": "71e56e51c2a2164b.mp3",
+"excursion:1": "90b5002c0d3515da.mp3",
+"excursion:2": "85d325e3a3f0994b.mp3",
+"excursion:3": "34657e49205a2f9a.mp3"
 };
