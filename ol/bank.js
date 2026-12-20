@@ -446,6 +446,8 @@ function triMag(n, hl) {   // loop 'triangulo': numbers n = [a, b, c, x, y, z] (
 // loop #13 (20 Dec 2026) · Nivel 1 · Mates T3 L2 propiedades de la multiplicación + T5 p27 teteras (6 × 4 = 4 × 6, conmutativa) + twist: un rectángulo girado es el mismo; no olvidar 1 × 24
 // --- loop helpers: treses ---
 // loop #14 (20 Dec 2026) · Nivel 2 · Mates T1 L3 "Los números de hasta siete cifras (II)" (valor de la cifra 6 / 3, mensaje oculto) + twist: comparar los valores de dos cifras iguales (cuántas veces)
+// --- loop helpers: equivocado ---
+// loop #15 (20 Dec 2026) · Nivel 3 · Mates T4 L1 prueba de la división (multiplicar y dividir se deshacen) + T2 suma/resta inversas + twist: deshacer un error marcha atrás y luego hacer la cuenta buena
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3158,6 +3160,32 @@ window.OL_BANK = [
     { say: 'El último tres está en las unidades: vale tres. El primero está en las unidades de millón: vale tres millones.', show: [{ t: 'tbl', k: 't', head: true, rows: [['UMM', 'CM', 'DM', 'UM', 'C', 'D', 'U'], ['!3', '3', '3', '3', '3', '3', '!3']] }, { t: 'eq', k: 'e', x: 'primero: **3 000 000** · último: **3**' }] },
     { say: 'Cada vez que un tres se mueve un lugar a la izquierda, vale diez veces más. Del último al primero hay seis saltos: diez por diez por diez por diez por diez por diez, un millón.', show: [{ t: 'row', k: 'r', sm: true, items: ['3', '30', '300', '3000', '30 000', '300 000', '!3 000 000'] }, { t: 'eq', k: 'e', x: '6 saltos de × 10 → **1 000 000** de veces' }, { t: 'ans', x: '1 000 000' }] },
     { clear: true, say: 'La idea clave: cada paso a la izquierda, por diez. Seis pasos, un millón de veces.', show: [{ t: 'ans', x: '1 000 000 de veces' }, { t: 'idea', x: '**Cada paso, × 10**: al moverse un lugar a la izquierda, una cifra vale 10 veces más. 6 pasos = 10 × 10 × 10 × 10 × 10 × 10 = 1 000 000.' }] },
+  ] },
+
+{ id: 'equivocado', level: 3, emoji: '🙃', title: 'Las cuentas al revés', cat: 'Marcha atrás',
+  q: 'Lucía tenía que coger un número, **dividirlo entre 6** y luego **sumarle 12**.\n\nPero se equivocó y lo hizo todo al revés: lo **multiplicó por 6** y luego le **restó 12**. Le salió **420**.\n\n¿Qué resultado tendría que haberle salido si lo hubiera hecho bien?',
+  qSay: 'Lucía tenía que coger un número, dividirlo entre seis y luego sumarle doce. Pero se equivocó y lo hizo todo al revés: lo multiplicó por seis y luego le restó doce. Le salió cuatrocientos veinte. ¿Qué resultado tendría que haberle salido si lo hubiera hecho bien?',
+  ask: '¿Qué resultado?', ph: 'Un número', ans: { num: 24, also: [72, 432, 12] },
+  traps: [{ v: 72, m: '¡Ese es el **número** que cogió Lucía, bien! Ahora haz con él la cuenta **buena**: entre 6 y más 12.' },
+    { v: 432, m: 'Bien, has deshecho el «menos 12». Sigue marcha atrás: deshaz también el «por 6».' },
+    { v: 82, m: 'Has hecho la cuenta buena con el 420, pero 420 no es el número de Lucía: primero hay que **deshacer** su error.' },
+    { v: 68, m: 'Para deshacer «− 12» hay que **sumar** 12, no restar. Y se deshace primero lo último que hizo Lucía.' },
+    { v: 12, m: '72 : 6 = 12, ¡bien! Pero aún falta el último paso de la cuenta buena: **sumarle 12**.' },
+    { v: 58, m: 'Has dividido 420 entre 6 y luego has **restado** 12. Pero 420 no es el número de Lucía, y para deshacer una resta hay que **sumar**. Empieza por el final de su cuenta.' },
+    { v: 70, m: 'Has dividido 420 entre 6, pero 420 no es el número de Lucía. Primero hay que **deshacer** su error.' },
+    { v: 84, m: 'Casi: te falta dividir entre 6 antes de sumar 12.' }],
+  why: 'Con el número de Lucía (72): ¿qué saldría si en la cuenta buena primero **sumara 12** y después **dividiera entre 6**?',
+  hints: ['Ve **marcha atrás**: ¿qué número tenía Lucía justo antes de restar 12?',
+    'Antes de restar 12 tenía 420 + 12 = 432. ¿Y antes de multiplicar por 6?',
+    '432 : 6 = 72. Ese es el número del principio. Ahora haz la cuenta **buena** con él.',
+    '72 : 6 = 12, y 12 + 12 = …'],
+  answer: '24', idea: '**Marcha atrás**: para deshacer unas cuentas, se deshace primero la **última**, con la operación contraria (− se deshace con +, × con :).',
+  steps: ['Deshacer «− 12»: 420 + 12 = **432**.', 'Deshacer «× 6»: 432 : 6 = **72** (el número de Lucía). Prueba: 72 × 6 − 12 = 420 ✓.', 'Cuenta buena: 72 : 6 = **12**.', '12 + 12 = **24**.'],
+  film: [
+    { clear: true, say: 'Primero averiguamos el número de Lucía yendo marcha atrás. Lo último que hizo fue restar doce: lo deshacemos sumando doce. Cuatrocientos treinta y dos.', show: [{ t: 'row', k: 'a', label: 'lo que hizo', items: ['?', '× 6', '− 12', '420'] }, { t: 'row', k: 'b', label: 'marcha atrás', items: ['420', '+ 12', '!432'] }] },
+    { say: 'Antes había multiplicado por seis: lo deshacemos dividiendo entre seis. Cuatrocientos treinta y dos entre seis, setenta y dos. Ese es su número.', show: [{ t: 'row', k: 'b', label: 'marcha atrás', items: ['420', '+ 12', '432', ': 6', '!72'] }, { t: 'eq', k: 'e', x: 'prueba: 72 × 6 − 12 = 432 − 12 = **420** ✓' }] },
+    { clear: true, say: 'Ahora hacemos la cuenta buena con el setenta y dos: entre seis, doce; y más doce, veinticuatro.', show: [{ t: 'row', k: 'c', label: 'la cuenta buena', items: ['72', ': 6', '12', '+ 12', '!24'] }, { t: 'ans', x: '24' }] },
+    { clear: true, say: 'La idea clave: para ir marcha atrás, deshaz primero lo último, con la operación contraria.', show: [{ t: 'ans', x: '24' }, { t: 'idea', x: '**Marcha atrás**: para deshacer unas cuentas, se deshace primero la **última**, con la operación contraria (− se deshace con +, × con :).' }] },
   ] },
 ];
 })();
