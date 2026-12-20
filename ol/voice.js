@@ -821,5 +821,10 @@ window.OL_VOICE = {
 "triangulo:3": "3d1184fb9a13513f.mp3",
 "triangulo:4": "247cd26752783b38.mp3",
 "triangulo:5": "98ee7437e5e3a0e3.mp3",
-"triangulo:6": "2fb7d03e194e4514.mp3"
+"triangulo:6": "2fb7d03e194e4514.mp3",
+"baldosas:q": "b6b8a75708df536a.mp3",
+"baldosas:0": "6f232d9dba4f2ce3.mp3",
+"baldosas:1": "4e7fa6db1eed582c.mp3",
+"baldosas:2": "7788d2ae8b1ad3cd.mp3",
+"baldosas:3": "87dda6c7bb4fbb72.mp3"
 };

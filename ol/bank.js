@@ -442,6 +442,8 @@ function triMag(n, hl) {   // loop 'triangulo': numbers n = [a, b, c, x, y, z] (
     P.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="30" fill="${hl && i < 3 ? '#ffd43b' : '#fff'}" stroke="${i < 3 ? '#e8590c' : '#1d1442'}" stroke-width="5"/>` +
       `<text x="${x}" y="${y + 11}" font-size="30" font-weight="900" text-anchor="middle" fill="#1d1442">${n[i] ?? ''}</text>`).join('');
 }
+// --- loop helpers: baldosas ---
+// loop #13 (20 Dec 2026) · Nivel 1 · Mates T3 L2 propiedades de la multiplicación + T5 p27 teteras (6 × 4 = 4 × 6, conmutativa) + twist: un rectángulo girado es el mismo; no olvidar 1 × 24
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3095,6 +3097,34 @@ window.OL_BANK = [
     { clear: true, say: 'Con las esquinas uno, tres y cinco, cada lado suma diez. Y con dos, cuatro y seis, once.', show: [{ t: 'svg', k: 's', vb: '0 0 600 300', h: '42%', x: triMag([1, 3, 5, 6, 2, 4], true) }, { t: 'eq', k: 'e', x: '1 + 6 + 3 = 3 + 2 + 5 = 5 + 4 + 1 = **10**' }, { t: 'eq', k: 'f', x: 'esquinas 2, 4, 6: 2 + 5 + 4 = 4 + 1 + 6 = 6 + 3 + 2 = **11**' }] },
     { clear: true, say: 'Y con las esquinas cuatro, cinco y seis, cada lado suma doce. En total, cuatro sumas posibles.', show: [{ t: 'svg', k: 's', vb: '0 0 600 300', h: '42%', x: triMag([4, 5, 6, 3, 1, 2], true) }, { t: 'eq', k: 'e', x: '4 + 3 + 5 = 5 + 1 + 6 = 6 + 2 + 4 = **12**' }, { t: 'ans', x: '4 sumas' }] },
     { clear: true, say: 'La idea clave: las esquinas cuentan dos veces. Esa cuenta doble nos dice qué sumas son posibles.', show: [{ t: 'ans', x: '4 (9, 10, 11 y 12)' }, { t: 'idea', x: '**Las esquinas cuentan dos veces**: al sumar los tres lados, cada esquina aparece en dos lados. Esa cuenta doble dice qué sumas son posibles.' }] },
+  ] },
+
+{ id: 'baldosas', level: 1, emoji: '🟫', title: 'Las 24 baldosas', cat: 'Buscar las parejas',
+  q: 'Tienes **24 baldosas cuadradas** iguales y quieres colocarlas **todas** formando un **rectángulo** lleno (sin huecos), con filas de la misma longitud.\n\nUn rectángulo de 4 filas de 6 es **el mismo** que uno de 6 filas de 4 (solo está girado). ¿Cuántos rectángulos **distintos** puedes formar?',
+  qSay: 'Tienes veinticuatro baldosas cuadradas iguales y quieres colocarlas todas formando un rectángulo lleno, sin huecos, con filas de la misma longitud. Un rectángulo de cuatro filas de seis es el mismo que uno de seis filas de cuatro, solo está girado. ¿Cuántos rectángulos distintos puedes formar?',
+  pic: `<svg viewBox="0 0 600 220">${[...Array(24)].map((_, i) => `<rect x="${150 + (i % 6) * 50}" y="${10 + Math.floor(i / 6) * 50}" width="46" height="46" rx="6" fill="#e9c46a" stroke="#8d5524" stroke-width="3"/>`).join('')}</svg>`,
+  ask: '¿Cuántos rectángulos?', ph: 'Un número', ans: { num: 4, also: [24, 1, 2, 12, 3] },
+  traps: [{ v: 8, m: '¡Ojo! 4 × 6 y 6 × 4 son **el mismo** rectángulo girado. ¿Has contado alguno dos veces?' },
+    { v: 3, m: '¿Te has dejado alguno? Prueba con una sola fila de 24, y cuenta también el de la imagen (4 × 6).' },
+    { v: 2, m: 'Hay más. Prueba con 1 fila, 2 filas, 3 filas, 4 filas… ¿en cuáles caben las 24 justas?' },
+    { v: 5, m: 'Comprueba cada uno: ¿se pueden repartir 24 baldosas en 5 filas iguales?' },
+    { v: 24, m: 'Esas son las **baldosas**. Te preguntan cuántos **rectángulos** distintos.' },
+    { v: 1, m: 'Hay más de uno. Además de 4 filas de 6, ¿qué otros se pueden hacer?' },
+    { v: 6, m: 'Cuidado con repetidos: ¿has contado 4 × 6 y 6 × 4 como dos? Revisa tu lista y quita los que son el mismo girado. (Y te piden **cuántos** rectángulos.)' },
+    { v: 7, m: 'Parece que has contado todas las filas posibles. Pero 4 × 6 y 6 × 4 son el mismo rectángulo, así que algunas se repiten.' },
+    { v: 12, m: '12 es una de las filas posibles. Te preguntan cuántos rectángulos distintos hay en total.' }],
+  why: '¿Y con **36 baldosas**? ¡Cuidado con el cuadrado!',
+  hints: ['Prueba con **1 fila**, con **2 filas**, con **3 filas**… ¿en cuáles caben las 24 baldosas justas?',
+    'Busca parejas de números que multiplicados den 24: 1 × 24, 2 × …',
+    '1 × 24, 2 × 12, 3 × 8, 4 × 6… ¿y 5? ¿y 6 × 4?',
+    '6 × 4 es el mismo que 4 × 6 girado. A partir de ahí las parejas se repiten.'],
+  answer: '4 rectángulos', idea: '**Busca las parejas**: los rectángulos son parejas de números que multiplicados dan 24. Cuando las parejas empiezan a repetirse al revés, ya las tienes todas.',
+  steps: ['Rectángulos = parejas que multiplicadas dan 24 (filas × baldosas por fila).', '1 × 24, 2 × 12, 3 × 8, 4 × 6. Con 5 filas no sale (24 : 5 no es exacta).', '6 × 4, 8 × 3… son los mismos de antes, girados (6 × 4 = 4 × 6).', 'Son **4** rectángulos distintos.'],
+  film: [
+    { clear: true, say: 'Cada rectángulo es una pareja de números que multiplicados dan veinticuatro: filas por baldosas en cada fila. Empecemos por una sola fila.', show: [{ t: 'tbl', k: 't', head: true, rows: [['filas', 'por fila', '¿vale?'], ['1', '24', '!✓']] }] },
+    { say: 'Dos filas de doce, tres filas de ocho, cuatro filas de seis. ¿Y cinco filas? Veinticuatro entre cinco no es exacta: no vale.', show: [{ t: 'tbl', k: 't', head: true, rows: [['filas', 'por fila', '¿vale?'], ['1', '24', '!✓'], ['2', '12', '!✓'], ['3', '8', '!✓'], ['4', '6', '!✓'], ['5', '—', '✗']] }] },
+    { clear: true, say: 'Y seis filas de cuatro… ¡es el mismo rectángulo que cuatro filas de seis, girado! A partir de aquí todo se repite al revés. Son cuatro rectángulos distintos.', show: [{ t: 'row', k: 'r', items: ['!1 × 24', '!2 × 12', '!3 × 8', '!4 × 6'] }, { t: 'eq', k: 'e', x: '6 × 4 = 4 × 6 → ¡el mismo, girado!' }, { t: 'ans', x: '4 rectángulos' }] },
+    { clear: true, say: 'La idea clave: busca las parejas. Cuando empiezan a repetirse al revés, ya las tienes todas.', show: [{ t: 'ans', x: '4 rectángulos' }, { t: 'idea', x: '**Busca las parejas**: los rectángulos son parejas de números que multiplicados dan 24. Cuando las parejas empiezan a repetirse al revés, ya las tienes todas.' }] },
   ] },
 ];
 })();
