@@ -448,6 +448,8 @@ function triMag(n, hl) {   // loop 'triangulo': numbers n = [a, b, c, x, y, z] (
 // loop #14 (20 Dec 2026) · Nivel 2 · Mates T1 L3 "Los números de hasta siete cifras (II)" (valor de la cifra 6 / 3, mensaje oculto) + twist: comparar los valores de dos cifras iguales (cuántas veces)
 // --- loop helpers: equivocado ---
 // loop #15 (20 Dec 2026) · Nivel 3 · Mates T4 L1 prueba de la división (multiplicar y dividir se deshacen) + T2 suma/resta inversas + twist: deshacer un error marcha atrás y luego hacer la cuenta buena
+// --- loop helpers: producto12 ---
+// loop #16 (20 Dec 2026) · Nivel 4 · Mates T3 L2 propiedades de la multiplicación (conmutativa y asociativa: 2 × 6 = 6 × 2; 12 = 2 × 2 × 3) + twist: contar ordenaciones, con cuidado con las cifras repetidas
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3186,6 +3188,31 @@ window.OL_BANK = [
     { say: 'Antes había multiplicado por seis: lo deshacemos dividiendo entre seis. Cuatrocientos treinta y dos entre seis, setenta y dos. Ese es su número.', show: [{ t: 'row', k: 'b', label: 'marcha atrás', items: ['420', '+ 12', '432', ': 6', '!72'] }, { t: 'eq', k: 'e', x: 'prueba: 72 × 6 − 12 = 432 − 12 = **420** ✓' }] },
     { clear: true, say: 'Ahora hacemos la cuenta buena con el setenta y dos: entre seis, doce; y más doce, veinticuatro.', show: [{ t: 'row', k: 'c', label: 'la cuenta buena', items: ['72', ': 6', '12', '+ 12', '!24'] }, { t: 'ans', x: '24' }] },
     { clear: true, say: 'La idea clave: para ir marcha atrás, deshaz primero lo último, con la operación contraria.', show: [{ t: 'ans', x: '24' }, { t: 'idea', x: '**Marcha atrás**: para deshacer unas cuentas, se deshace primero la **última**, con la operación contraria (− se deshace con +, × con :).' }] },
+  ] },
+
+{ id: 'producto12', level: 4, emoji: '✖️', title: 'Cifras que multiplican 12', cat: 'Cifras y productos',
+  q: 'En el número **261**, si multiplicas sus cifras sale 2 × 6 × 1 = **12**.\n\n¿**Cuántos** números de **3 cifras** hay cuyas cifras, multiplicadas, den **12**? (Cuenta también el 261.)',
+  qSay: 'En el número doscientos sesenta y uno, si multiplicas sus cifras sale dos por seis por uno, doce. ¿Cuántos números de tres cifras hay cuyas cifras, multiplicadas, den doce? Cuenta también el doscientos sesenta y uno.',
+  ask: '¿Cuántos números?', ph: 'Un número', ans: { num: 15, also: [3, 6, 12] },
+  traps: [{ v: 3, m: 'Has encontrado los **tríos** de cifras (1-2-6, 1-3-4, 2-2-3), ¡bien! Pero cada trío se puede **ordenar** de varias formas: 126, 162, 216…' },
+    { v: 18, m: '¡Ojo con el 2-2-3! Tiene **dos cifras iguales**: ¿seguro que se puede ordenar de 6 formas distintas? Escríbelas.' },
+    { v: 12, m: 'Te has dejado algún trío. Busca todas las formas de escribir 12 como producto de **tres** cifras: ¿has pensado en un trío con una cifra **repetida**?' },
+    { v: 6, m: 'Esos son los órdenes de **un solo** trío. ¿Hay más tríos de cifras que multiplicados den 12?' },
+    { v: 9, m: 'Con 1-2-6 salen 6 números y con 2-2-3 salen 3. ¿Seguro que no se te ha escapado algún otro trío?' },
+    { v: 14, m: 'Revisa el 2-2-3: ¿has escrito **todos** sus órdenes? Fíjate en dónde puede ir el 3.' },
+    { v: 2, m: 'Hay más tríos de cifras: piensa también en uno con una cifra **repetida**.' }],
+  why: '¿Y cuántos números de 3 cifras tienen cifras que multiplicadas dan **8**?',
+  hints: ['Primero busca los **tríos** de cifras (sin fijarte en el orden) que multiplicados dan 12. Ninguna cifra puede ser 0.',
+    'Hay **tres** tríos. Uno empieza por 1 y 2, otro por 1 y 3, y el tercero repite una cifra. (Recuerda: el 1 también cuenta, y el 12 no es una cifra.)',
+    'Los tríos son 1-2-6, 1-3-4 y 2-2-3. Un trío con tres cifras **distintas** se ordena de 6 formas: 126, 162, 216, 261, 612, 621.',
+    'El 2-2-3 tiene dos cifras iguales: solo 223, 232 y 322. Suma los tres tríos.'],
+  answer: '15 números', idea: '**Primero los tríos, luego el orden**: busca qué cifras multiplicadas dan 12 sin fijarte en el orden, y después cuenta de cuántas formas se ordena cada trío, ¡con cuidado si hay cifras repetidas!',
+  steps: ['Tríos de cifras que multiplicados dan 12: **1-2-6**, **1-3-4** y **2-2-3**.', '1-2-6 → 6 órdenes (126, 162, 216, 261, 612, 621). 1-3-4 → 6 órdenes.', '2-2-3 tiene dos cifras iguales → solo 3 órdenes (223, 232, 322).', '6 + 6 + 3 = **15** números.'],
+  film: [
+    { clear: true, say: 'Primero buscamos los tríos de cifras, sin fijarnos en el orden, que multiplicados dan doce. Uno, dos y seis. Uno, tres y cuatro. Y dos, dos y tres. El doce no es una cifra, y con un cero el producto sería cero.', show: [{ t: 'row', k: 'r', items: ['!1 · 2 · 6', '!1 · 3 · 4', '!2 · 2 · 3'] }, { t: 'eq', k: 'e', x: 'tres tríos que dan **12**' }] },
+    { say: 'Ahora el orden. Uno, dos, seis se puede ordenar de seis formas. Uno, tres, cuatro, también de seis.', show: [{ t: 'row', k: 'a', label: '1 · 2 · 6', sm: true, items: ['126', '162', '216', '261', '612', '621'] }, { t: 'row', k: 'b', label: '1 · 3 · 4', sm: true, items: ['134', '143', '314', '341', '413', '431'] }] },
+    { say: 'Pero dos, dos, tres tiene dos cifras iguales: solo salen tres números distintos. En total, seis más seis más tres, quince.', show: [{ t: 'row', k: 'c', label: '2 · 2 · 3', sm: true, items: ['223', '232', '322'] }, { t: 'eq', k: 'f', x: '6 + 6 + 3 = **15**' }, { t: 'ans', x: '15 números' }] },
+    { clear: true, say: 'La idea clave: primero los tríos, luego el orden. Y cuidado con las cifras repetidas.', show: [{ t: 'ans', x: '15 números' }, { t: 'idea', x: '**Primero los tríos, luego el orden**: busca qué cifras multiplicadas dan 12 sin fijarte en el orden, y después cuenta de cuántas formas se ordena cada trío, ¡con cuidado si hay cifras repetidas!' }] },
   ] },
 ];
 })();

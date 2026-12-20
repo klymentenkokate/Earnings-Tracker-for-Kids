@@ -836,5 +836,10 @@ window.OL_VOICE = {
 "equivocado:0": "4817501912266a10.mp3",
 "equivocado:1": "24a485e276987eb8.mp3",
 "equivocado:2": "6ec9fbcc52caf99f.mp3",
-"equivocado:3": "ee219a2370de3e32.mp3"
+"equivocado:3": "ee219a2370de3e32.mp3",
+"producto12:q": "08cb81654e7b9ecc.mp3",
+"producto12:0": "6477fb222275cb40.mp3",
+"producto12:1": "34ebacb281db7123.mp3",
+"producto12:2": "85e8654e3acf6b15.mp3",
+"producto12:3": "cdef46ff1970dd79.mp3"
 };
