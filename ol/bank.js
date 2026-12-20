@@ -464,6 +464,8 @@ function triMag(n, hl) {   // loop 'triangulo': numbers n = [a, b, c, x, y, z] (
 // loop #22 (20 Dec 2026) · Nivel 2 · Mates T4 L3 propiedad fundamental de la división + T5 p28 (balones 36 : 12 = 18 : 6, dorsales 180 : 6 = 90 : 3) + twist: el dividendo se duplica Y el divisor se reduce a la mitad → el cociente se multiplica por 4
 // --- loop helpers: estimacion ---
 // loop #23 (20 Dec 2026) · Nivel 3 · Mates T1 L5 "Aproximo" (redondear a las centenas) + T5 p25 (fresas 1.079.710 kg ≈ 1.100.000) + twist: ¿hasta dónde puede llegar la suma real si solo conoces los redondeos? (449 sí, 450 no)
+// --- loop helpers: alreves ---
+// loop #24 (20 Dec 2026) · Nivel 4 · Mates T2 L3 restas (y prueba) + T1 L3 valor de posición (D y U) + twist: AB − BA = 9 × (A − B), así que solo importa la diferencia entre las cifras
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3419,6 +3421,34 @@ window.OL_BANK = [
     { say: 'Para pagar lo máximo, cogemos el mayor de cada grupo: cuatrocientos cuarenta y nueve, quinientos cuarenta y nueve y seiscientos cuarenta y nueve.', show: [{ t: 'tbl', k: 't', head: true, rows: [['redondeo', '400', '500', '600'], ['precio real máximo', '!449', '!549', '!649']] }] },
     { say: 'Sumamos: mil seiscientos cuarenta y siete euros. Ciento cuarenta y siete más que la estimación.', show: [{ t: 'tbl', k: 't', head: true, rows: [['redondeo', '400', '500', '600'], ['precio real máximo', '449', '549', '649']] }, { t: 'eq', k: 'e', x: '449 + 549 + 649 = **1647**' }, { t: 'ans', x: '1647 €' }] },
     { clear: true, say: 'La idea clave: el borde del redondeo. El mayor número que se redondea a cuatrocientos es cuatrocientos cuarenta y nueve, no cuatrocientos cincuenta.', show: [{ t: 'ans', x: '1647 €' }, { t: 'idea', x: '**El borde del redondeo**: a las centenas, un número se queda abajo si su cifra de las decenas es 0, 1, 2, 3 o 4. El mayor que se redondea a 400 es 449, ¡no 450!' }] },
+  ] },
+
+{ id: 'alreves', level: 4, emoji: '🔁', title: 'El número al revés', cat: 'Decenas y unidades',
+  q: 'Coges un número de **dos cifras** y le **restas** el mismo número escrito **al revés**. Por ejemplo: 82 − 28 = 54.\n\n¿**Cuántos** números de dos cifras dan exactamente **36** al hacer esto? (Ninguna de las dos cifras puede ser 0.)',
+  qSay: 'Coges un número de dos cifras y le restas el mismo número escrito al revés. Por ejemplo: ochenta y dos menos veintiocho, cincuenta y cuatro. ¿Cuántos números de dos cifras dan exactamente treinta y seis al hacer esto? Ninguna de las dos cifras puede ser cero.',
+  ask: '¿Cuántos números?', ph: 'Un número', ans: { num: 5, also: [51, 62, 73, 84, 95, 4, 9] },
+  traps: [{ v: 1, m: 'Hay más de uno. Prueba 51 − 15 y 62 − 26: ¿qué pasa?' },
+    { v: 6, m: 'Mira bien: ¿alguno tiene un **0**? Las cifras no pueden ser 0.' },
+    { v: 4, m: '¡Bien visto que las cifras se diferencian en **4**! Pero te preguntan **cuántos** números lo cumplen.' },
+    { v: 9, m: 'El 9 es la clave (cada vez sale un múltiplo de 9), pero te preguntan **cuántos** números dan 36.' },
+    { v: 3, m: 'Te faltan algunos. Si las cifras se diferencian en 4, ¿con qué cifras de las unidades puede funcionar? Prueba desde el 1.' },
+    { v: 10, m: 'Fíjate: el número tiene que ser **mayor** que su revés para que la resta dé 36. ¿Has contado también los de al revés (15, 26…)?' },
+    { v: 51, m: '51 − 15 = 36: ese funciona. Te preguntan **cuántos** números hay: cuéntalos.' },
+    { v: 95, m: '95 − 59 = 36: ese funciona. Te preguntan **cuántos** números hay: cuéntalos.' },
+    { v: 36, m: '36 es lo que tiene que dar la resta. Te preguntan **cuántos** números lo consiguen.' },
+    { v: 54, m: '54 es el resultado del ejemplo. Te preguntan por 36 y por **cuántos** números.' }],
+  why: '¿Y cuántos dan **54**?',
+  hints: ['Prueba con el ejemplo y con alguno más: 82 − 28 = 54, 51 − 15 = 36, 73 − 37 = … ¿Ves algo?',
+    'Fíjate en la **diferencia entre las dos cifras**: en 82 es 8 − 2 = 6, y la resta da 54 = 9 × 6.',
+    'Siempre sale **9 × (cifra de las decenas − cifra de las unidades)**. Para que dé 36, las cifras se tienen que diferenciar en 36 : 9 = 4.',
+    'Las decenas son 4 más que las unidades, y ninguna es 0: 51, 62, … ¿hasta dónde?'],
+  answer: '5 números (51, 62, 73, 84, 95)', idea: '**Decenas y unidades**: al restar un número de dos cifras y su revés, las decenas valen 10 y las unidades 1, así que siempre sale **9 × la diferencia de las cifras**.',
+  steps: ['AB − BA: la cifra A vale 10 en un número y 1 en el otro → 9 × A; la B, al revés → − 9 × B.', 'AB − BA = 9 × (A − B). Para 36: A − B = 4.', 'A − B = 4 sin ceros: 51, 62, 73, 84, 95.', 'Son **5** números.'],
+  film: [
+    { clear: true, say: 'Probemos unos cuantos: ochenta y dos menos veintiocho, cincuenta y cuatro. Setenta y tres menos treinta y siete, treinta y seis. ¿Qué tienen en común?', show: [{ t: 'tbl', k: 't', head: true, rows: [['número', '82', '73', '51'], ['resta', '82 − 28 = 54', '73 − 37 = 36', '51 − 15 = 36'], ['cifras', '8 − 2 = 6', '7 − 3 = 4', '5 − 1 = 4']] }] },
+    { say: 'La resta es siempre nueve por la diferencia de las cifras. Cincuenta y cuatro es nueve por seis. Treinta y seis es nueve por cuatro.', show: [{ t: 'eq', k: 'e', x: 'número − revés = **9 ×** (decenas − unidades)' }, { t: 'eq', k: 'f', x: '36 = 9 × **4** → las cifras se diferencian en 4' }] },
+    { say: '¿Por qué? Ochenta y dos menos veintiocho: ochenta menos veinte son sesenta, y dos menos ocho son menos seis. Sesenta menos seis, cincuenta y cuatro: nueve veces seis. Así que buscamos números con las decenas cuatro más grandes que las unidades, para que el número sea el mayor, y sin ceros.', show: [{ t: 'eq', k: 'f', x: '36 = 9 × **4** → las cifras se diferencian en 4' }, { t: 'row', k: 'r', items: ['!51', '!62', '!73', '!84', '!95'] }, { t: 'ans', x: '5 números' }] },
+    { clear: true, say: 'La idea clave: decenas y unidades. Un número menos su revés es siempre nueve por la diferencia de sus cifras.', show: [{ t: 'ans', x: '5 números' }, { t: 'idea', x: '**Decenas y unidades**: al restar un número de dos cifras y su revés, las decenas valen 10 y las unidades 1, así que siempre sale **9 × la diferencia de las cifras**.' }] },
   ] },
 ];
 })();
