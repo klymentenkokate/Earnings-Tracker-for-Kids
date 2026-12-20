@@ -868,5 +868,10 @@ window.OL_VOICE = {
 "quiensoy:0": "2b8dde80d71b382b.mp3",
 "quiensoy:1": "82a9f85c20f5b9f8.mp3",
 "quiensoy:2": "a490a5635d0b07ac.mp3",
-"quiensoy:3": "6d025b80ac760f34.mp3"
+"quiensoy:3": "6d025b80ac760f34.mp3",
+"cociente:q": "39e2e05e04badf4a.mp3",
+"cociente:0": "12c0e19b2c1f0cbc.mp3",
+"cociente:1": "64bc5fc21b29f1c1.mp3",
+"cociente:2": "e3749bf354c9fb19.mp3",
+"cociente:3": "8f17f08a0488e3f8.mp3"
 };

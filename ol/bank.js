@@ -460,6 +460,8 @@ function triMag(n, hl) {   // loop 'triangulo': numbers n = [a, b, c, x, y, z] (
 // loop #20 (20 Dec 2026) · Nivel 4 · Mates T2 L5 "Uso de la calculadora" + twist: calculadora rota con solo dos teclas; el camino más corto se encuentra marcha atrás desde 100 (par → mitad, impar → restar 1)
 // --- loop helpers: quiensoy ---
 // loop #21 (20 Dec 2026) · Nivel 1 · Mates T1 L3 "Los números de hasta siete cifras (II)" (valor de cada cifra: C, D, U) + twist: tres pistas a la vez; probar con la cifra que más limita (las unidades)
+// --- loop helpers: cociente ---
+// loop #22 (20 Dec 2026) · Nivel 2 · Mates T4 L3 propiedad fundamental de la división + T5 p28 (balones 36 : 12 = 18 : 6, dorsales 180 : 6 = 90 : 3) + twist: el dividendo se duplica Y el divisor se reduce a la mitad → el cociente se multiplica por 4
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3366,6 +3368,30 @@ window.OL_BANK = [
     { say: 'Unidades uno: centenas dos, y las decenas tres para sumar seis. Doscientos treinta y uno. Unidades dos: centenas cuatro, decenas cero. Cuatrocientos dos. Unidades tres: centenas seis, ¡ya nos pasamos de seis! Y con más, todavía peor.', show: [{ t: 'tbl', k: 't', head: true, rows: [['U', 'C = 2 × U', 'D = 6 − C − U', 'número'], ['1', '2', '3', '231'], ['2', '4', '0', '402'], ['3', '6', '✗', '—']] }] },
     { say: 'Quedan dos candidatos. Doscientos treinta y uno es impar. Cuatrocientos dos es par. ¡Ese soy yo!', show: [{ t: 'row', k: 'r', items: ['~231', '!402'] }, { t: 'eq', k: 'e', x: '4 + 0 + 2 = 6 · 4 = 2 × 2 · par ✓' }, { t: 'ans', x: '402' }] },
     { clear: true, say: 'La idea clave: empieza por la pista que más limita, y luego comprueba las pocas opciones que quedan.', show: [{ t: 'ans', x: '402' }, { t: 'idea', x: '**Empieza por la pista que más limita**: elegir las unidades decide también las centenas. Después solo quedan pocas opciones para comprobar.' }] },
+  ] },
+
+{ id: 'cociente', level: 2, emoji: '➗', title: 'La división sin hacerla', cat: 'Dividendo y divisor',
+  q: 'Sabes que **1260 : 36 = 35** (división exacta).\n\nUsa ese resultado, sin hacer la división, para decir cuánto da **2520 : 18**.',
+  qSay: 'Sabes que mil doscientos sesenta entre treinta y seis da treinta y cinco, y es una división exacta. Usa ese resultado, sin hacer la división, para decir cuánto da dos mil quinientos veinte entre dieciocho.',
+  ask: '¿Cuánto da?', ph: 'Un número', ans: { num: 140, also: [35, 70, 2, 4] },
+  traps: [{ v: 35, m: 'Si multiplicas los dos por 2, el cociente no cambia. Aquí no: 1260 → 2520 (el **doble**) y 36 → 18 (la **mitad**).' },
+    { v: 70, m: 'Has contado solo **uno** de los cambios. Mira qué pasa con el dividendo (1260 → 2520) **y** con el divisor (36 → 18).' },
+    { v: 17, m: 'Al dividir entre un número **más pequeño**, el resultado sale **más grande**, no más pequeño.' },
+    { v: 9, m: 'Al dividir entre un número **más pequeño** (entre menos), a cada uno le toca **más**, no menos.' },
+    { v: 280, m: 'Te has pasado: el dividendo se duplica (× 2) y el divisor se hace la mitad (otro × 2). ¿Cuántas veces mayor sale?' },
+    { v: 2520, m: 'Ese es el dividendo. Buscamos el resultado de 2520 : 18.' }],
+  why: '¿Y cuánto da **630 : 9**? (Sin dividir de nuevo.)',
+  hints: ['Compara las dos divisiones: ¿qué le pasa al **dividendo** (1260 → 2520)? ¿Y al **divisor** (36 → 18)?',
+    'El dividendo se **duplica**: si repartes el doble entre los mismos, cada uno recibe el doble.',
+    'El divisor se hace la **mitad**: si repartes lo mismo entre la mitad de personas, cada una recibe el doble.',
+    'Las dos cosas a la vez: el doble del doble. 35 × 2 × 2 = …'],
+  answer: '140', idea: '**Dividendo y divisor**: si el dividendo se duplica, el cociente se duplica; si el divisor se hace la mitad, el cociente también se duplica. Las dos cosas a la vez: × 4.',
+  steps: ['1260 → 2520: el dividendo se **duplica** → el cociente se duplica: 70.', '36 → 18: el divisor se hace la **mitad** → el cociente se duplica otra vez: 140.', 'Prueba: 18 × 140 = 2520 ✓.', 'Resultado: **140**.'],
+  film: [
+    { clear: true, say: 'Comparamos las dos divisiones. El dividendo pasa de mil doscientos sesenta a dos mil quinientos veinte: se duplica. Si repartes el doble, cada parte es el doble.', show: [{ t: 'eq', k: 'a', x: '1260 : 36 = **35**' }, { t: 'eq', k: 'b', x: '**2520** : 36 = 70 (× 2)' }] },
+    { say: 'Y el divisor pasa de treinta y seis a dieciocho: se hace la mitad. Si repartes entre la mitad, cada parte vuelve a ser el doble.', show: [{ t: 'eq', k: 'a', x: '1260 : 36 = **35**' }, { t: 'eq', k: 'b', x: '**2520** : 36 = 70 (× 2)' }, { t: 'eq', k: 'c', x: '2520 : **18** = 140 (× 2 otra vez)' }] },
+    { say: 'El doble del doble: treinta y cinco por cuatro, ciento cuarenta. Comprobamos: dieciocho por ciento cuarenta, dos mil quinientos veinte.', show: [{ t: 'row', k: 'r', items: ['35', '× 2', '70', '× 2', '!140'] }, { t: 'eq', k: 'd', x: 'prueba: 18 × 140 = **2520** ✓' }, { t: 'ans', x: '140' }] },
+    { clear: true, say: 'La idea clave: más dividendo, más cociente; menos divisor, más cociente. Si pasan las dos cosas, se multiplican.', show: [{ t: 'ans', x: '140' }, { t: 'idea', x: '**Dividendo y divisor**: si el dividendo se duplica, el cociente se duplica; si el divisor se hace la mitad, el cociente también se duplica. Las dos cosas a la vez: × 4.' }] },
   ] },
 ];
 })();
