@@ -434,6 +434,14 @@ function peri(stage) {   // batch 9 'perimetro': 3 equal squares in a row; 1 = n
 // loop #10 (20 Dec 2026) · Nivel 2 · Mates T5 p27-28 (lápices 9 × 9 × 9 = 729, parchís 4 × 4 × 4 = 64: contar combinaciones multiplicando) + twist: una pareja prohibida que hay que restar
 // --- loop helpers: balanza ---
 // loop #11 (20 Dec 2026) · Nivel 3 · Mates T2 L1 "La suma y la resta (I)" (móviles en equilibrio: figuras iguales pesan igual, total 640) + twist: cambios en cadena y un platillo que ya tiene algo
+// --- loop helpers: triangulo ---
+// loop #12 (20 Dec 2026) · Nivel 4 · Mates T2 L1-L3 (propiedades de la suma: agrupar y reordenar sumandos; crucigrama de sumas) + twist: las esquinas cuentan dos veces
+function triMag(n, hl) {   // loop 'triangulo': numbers n = [a, b, c, x, y, z] (corners a top, b bottom-left, c bottom-right; x on a-b, y on b-c, z on c-a); hl = highlight corners (viewBox 0 0 600 300)
+  const P = [[300, 40], [110, 260], [490, 260], [205, 150], [300, 260], [395, 150]];
+  return `<polygon points="300,40 110,260 490,260" fill="none" stroke="#1d1442" stroke-width="5" stroke-linejoin="round"/>` +
+    P.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="30" fill="${hl && i < 3 ? '#ffd43b' : '#fff'}" stroke="${i < 3 ? '#e8590c' : '#1d1442'}" stroke-width="5"/>` +
+      `<text x="${x}" y="${y + 11}" font-size="30" font-weight="900" text-anchor="middle" fill="#1d1442">${n[i] ?? ''}</text>`).join('');
+}
 window.OL_BANK = [
 // ===================== NIVEL 1 · Pensador principiante =====================
 { id: 'calcetines', level: 1, emoji: '🧦', title: 'Calcetines a oscuras', cat: 'Pensar en el peor caso',
@@ -3050,6 +3058,43 @@ window.OL_BANK = [
     { say: 'Pero tenemos que poner fresas. Cada pera pesa como cuatro fresas: siete por cuatro, veintiocho fresas.', show: [{ t: 'row', k: 'a', items: ['🍐', '=', '🍓', '🍓', '🍓', '🍓'] }, { t: 'eq', k: 'e', x: '7 × 4 = **28 🍓**' }, { t: 'ans', x: '28 fresas' }] },
     { say: 'Comprobamos con fresas: seis manzanas son nueve peras, treinta y seis fresas. Y dos peras más veintiocho fresas: ocho más veintiocho, treinta y seis. ¡Equilibrio!', show: [{ t: 'eq', k: 'e', x: '6 🍎 = 36 🍓 · 2 🍐 + 28 🍓 = 8 + 28 = **36 🍓** ✓' }] },
     { clear: true, say: 'La idea clave: cambia a una sola fruta. Pásalo todo a la misma unidad, paso a paso, y ya puedes comparar.', show: [{ t: 'ans', x: '28 fresas' }, { t: 'idea', x: '**Cambia a una sola fruta**: pásalo todo a la misma unidad, paso a paso, y entonces ya puedes comparar y restar.' }] },
+  ] },
+
+{ id: 'triangulo', level: 4, emoji: '🔺', title: 'El triángulo mágico', cat: 'Las esquinas cuentan dos veces',
+  q: 'Coloca los números del **1 al 6** en los seis círculos de un triángulo: uno en cada **esquina** y uno en medio de cada **lado** (cada número, una sola vez).\n\nTiene que ser **mágico**: los **tres** números de cada lado suman **lo mismo**.\n\nHay varias formas de hacerlo. ¿Cuántos **valores distintos** puede tener esa suma de cada lado?',
+  qSay: 'Coloca los números del uno al seis en los seis círculos de un triángulo: uno en cada esquina y uno en medio de cada lado, cada número una sola vez. Tiene que ser mágico: los tres números de cada lado suman lo mismo. Hay varias formas de hacerlo. ¿Cuántos valores distintos puede tener esa suma de cada lado?',
+  pic: `<svg viewBox="0 0 600 300">${triMag(['', '', '', '', '', ''], true)}</svg>`,
+  ask: '¿Cuántos valores distintos?', ph: 'Un número', ans: { num: 4, also: [9, 10, 11, 12] },
+  traps: [{ v: 1, m: 'Hay más de una suma posible. Prueba a poner en las esquinas los números **pequeños**… y luego los **grandes**.' },
+    { v: 2, m: 'Hay más. Cambia qué números van en las **esquinas**: ¿qué sumas salen?' },
+    { v: 3, m: '¡Casi! ¿Has probado **todas** las sumas entre la más pequeña y la más grande?' },
+    { v: 12, m: '¡Esa suma sí es posible! Si has escrito varias sumas (9, 10, 11, 12), las tienes todas: ahora **cuéntalas**. Te preguntan **cuántas** hay.' },
+    { v: 10, m: '¡Esa suma sí es posible! Si has escrito varias sumas (9, 10, 11, 12), las tienes todas: ahora **cuéntalas**. Te preguntan **cuántas** hay.' },
+    { v: 11, m: '¡Esa suma sí es posible! Si has escrito varias sumas (9, 10, 11, 12), las tienes todas: ahora **cuéntalas**. Te preguntan **cuántas** hay.' },
+    { v: 15, m: '15 es lo que suman las esquinas más grandes. Pero te preguntan cuántas **sumas de lado** distintas hay.' },
+    { v: 8, m: 'Prueba a conseguir esa suma de lado: ¿de verdad se puede?' },
+    { v: 13, m: 'Prueba a conseguir esa suma de lado: ¿de verdad se puede?' },
+    { v: 14, m: 'Prueba a conseguir esa suma de lado: ¿de verdad se puede?' },
+    { v: 9, m: '9 es la suma **más pequeña** posible, ¡bien! Pero te preguntan **cuántas** sumas distintas hay.' },
+    { v: 21, m: '1 + 2 + … + 6 = 21 es la clave… pero ¡ojo! Al sumar los tres lados, las **esquinas** se cuentan **dos veces**.' },
+    { v: 7, m: 'Ese 7 sale de 21 : 3, pero las esquinas están en **dos** lados a la vez. ¿Cuánto suman entonces los tres lados juntos?' },
+    { v: 5, m: 'Hay menos. Comprueba cada suma: ¿de verdad se puede conseguir?' },
+    { v: 6, m: '6 es lo que suman las esquinas más pequeñas (1 + 2 + 3). Pero te preguntan cuántas **sumas de lado** distintas hay.' }],
+  why: '¿Y si usaras los números del **2 al 7**? ¿Qué sumas saldrían?',
+  hints: ['Si sumas los **tres lados**, ¿cuántas veces cuenta cada esquina? ¿Y cada número del medio?',
+    'Tres lados = (1 + 2 + … + 6) + esquinas = **21 + esquinas**. Y eso tiene que ser **3 veces** la suma de un lado.',
+    'Así que 21 + esquinas tiene que dividirse entre 3. Las esquinas suman como poco 1 + 2 + 3 = 6 y como mucho 4 + 5 + 6 = 15.',
+    'Esquinas posibles: 6, 9, 12 o 15 → sumas de lado 9, 10, 11 o 12. Comprueba que cada una se puede hacer.'],
+  answer: '4 (las sumas 9, 10, 11 y 12)', idea: '**Las esquinas cuentan dos veces**: al sumar los tres lados, cada esquina aparece en dos lados. Esa cuenta doble dice qué sumas son posibles.',
+  steps: ['Sumando los tres lados: los números del medio cuentan 1 vez y las **esquinas 2 veces** → 21 + esquinas = 3 × (suma de un lado).', 'Esquinas: entre 1 + 2 + 3 = **6** y 4 + 5 + 6 = **15**, y 21 + esquinas debe ser múltiplo de 3 → esquinas 6, 9, 12 o 15.', 'Suma de lado: (21 + 6) : 3 = **9**, (21 + 9) : 3 = **10**, (21 + 12) : 3 = **11**, (21 + 15) : 3 = **12**.', 'Las cuatro se pueden construir: esquinas 1-2-3 → 9; 1-3-5 → 10; 2-4-6 → 11; 4-5-6 → 12 → **4** valores.'],
+  film: [
+    { clear: true, say: 'Fíjate en las esquinas: cada una está en dos lados a la vez. Si sumamos los tres lados, los números del medio cuentan una vez, pero las esquinas cuentan dos veces.', show: [{ t: 'svg', k: 's', vb: '0 0 600 300', h: '42%', x: triMag(['', '', '', '', '', ''], true) }, { t: 'eq', k: 'e', x: 'tres lados = 21 + **esquinas** (¡cuentan dos veces!)' }] },
+    { say: 'Y los tres lados juntos son tres veces la suma de un lado. Así que veintiuno más las esquinas tiene que poder dividirse entre tres.', show: [{ t: 'svg', k: 's', vb: '0 0 600 300', h: '42%', x: triMag(['', '', '', '', '', ''], true) }, { t: 'eq', k: 'e', x: '21 + esquinas = 3 × **lado**' }] },
+    { say: 'Las esquinas suman como poco seis, uno más dos más tres, y como mucho quince, cuatro más cinco más seis. Las que hacen el total divisible entre tres son seis, nueve, doce y quince: dan lados de nueve, diez, once y doce.', show: [{ t: 'tbl', k: 't', head: true, rows: [['esquinas', '6', '9', '12', '15'], ['21 + esquinas', '27', '30', '33', '36'], ['lado', '!9', '!10', '!11', '!12']] }] },
+    { clear: true, say: 'Y todas se pueden construir. Por ejemplo, con las esquinas uno, dos y tres, cada lado suma nueve.', show: [{ t: 'svg', k: 's', vb: '0 0 600 300', h: '42%', x: triMag([1, 2, 3, 6, 4, 5], true) }, { t: 'eq', k: 'e', x: '1 + 6 + 2 = 2 + 4 + 3 = 3 + 5 + 1 = **9**' }] },
+    { clear: true, say: 'Con las esquinas uno, tres y cinco, cada lado suma diez. Y con dos, cuatro y seis, once.', show: [{ t: 'svg', k: 's', vb: '0 0 600 300', h: '42%', x: triMag([1, 3, 5, 6, 2, 4], true) }, { t: 'eq', k: 'e', x: '1 + 6 + 3 = 3 + 2 + 5 = 5 + 4 + 1 = **10**' }, { t: 'eq', k: 'f', x: 'esquinas 2, 4, 6: 2 + 5 + 4 = 4 + 1 + 6 = 6 + 3 + 2 = **11**' }] },
+    { clear: true, say: 'Y con las esquinas cuatro, cinco y seis, cada lado suma doce. En total, cuatro sumas posibles.', show: [{ t: 'svg', k: 's', vb: '0 0 600 300', h: '42%', x: triMag([4, 5, 6, 3, 1, 2], true) }, { t: 'eq', k: 'e', x: '4 + 3 + 5 = 5 + 1 + 6 = 6 + 2 + 4 = **12**' }, { t: 'ans', x: '4 sumas' }] },
+    { clear: true, say: 'La idea clave: las esquinas cuentan dos veces. Esa cuenta doble nos dice qué sumas son posibles.', show: [{ t: 'ans', x: '4 (9, 10, 11 y 12)' }, { t: 'idea', x: '**Las esquinas cuentan dos veces**: al sumar los tres lados, cada esquina aparece en dos lados. Esa cuenta doble dice qué sumas son posibles.' }] },
   ] },
 ];
 })();
