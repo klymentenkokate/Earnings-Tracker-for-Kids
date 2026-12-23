@@ -239,7 +239,7 @@ function olTurn(i, msg = '', cls = '') {
     <div class="ol-answer">
       <label>${olE(q.ask || 'Tu respuesta')}</label>
       <input id="ol-ans" autocomplete="off" placeholder="${olE(q.ph || 'Escribe tu respuesta')}" onkeydown="if(event.key==='Enter')olCheck(${i})">
-      ${q.why ? `<label class="why">🧠 ${olE(q.why)} <i>(opcional: lo leeremos todos al final)</i></label><textarea id="ol-why" rows="2" placeholder="Porque…">${olE(t.why)}</textarea>` : ''}
+      ${q.why ? `<label class="why">🧠 ${olMd(q.why)} <i>(opcional: lo leeremos todos al final)</i></label><textarea id="ol-why" rows="2" placeholder="Porque…">${olE(t.why)}</textarea>` : ''}
       <div id="ol-fb" class="ol-fb ${cls}">${msg}</div>
       <button class="ol-btn big" onclick="olCheck(${i})">Comprobar ✔</button>
     </div>
