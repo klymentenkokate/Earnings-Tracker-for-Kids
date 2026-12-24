@@ -777,6 +777,8 @@
   #oz-answers .quiz-answer-row{flex-wrap:wrap;}
   #oz-answers .quiz-answer-a{flex-basis:100%;text-align:left;padding-left:26px;}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@0,700;1,700&family=Overlock:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="letter/letter.css?v=1">
 </head>
 <body>
 
@@ -1081,6 +1083,9 @@
 
 <!-- TAB: OVERVIEW -->
 <div id="tab-overview">
+
+<!-- LETTER (letter/letter.js) -->
+<div id="letter-slot"></div>
 
 <!-- BALANCE -->
 <div class="balance-card">
@@ -2694,7 +2699,7 @@ function buildLog(){
   if(!sessions.length){el.innerHTML='<div class="no-log">No sessions yet — start the timer!</div>';return;}
   const byTag = (s) => (s.doneBy && s.doneBy.alias) ? `<span class="by-tag">by ${s.doneBy.alias}</span>` : '';
   el.innerHTML=sessions.map(s=>{
-    if(s.type==='interest')   return `<div class="log-entry"><div class="log-left"><span>📈</span><span>Interest · ${s.date} ${byTag(s)}</span></div><span class="log-earn">+${fmtAmt(s.earned)}</span></div>`;
+    if(s.type==='interest')   return `<div class="log-entry"><div class="log-left"><span>${s.label ? '' : '📈'}</span><span>${esc(s.label || 'Interest')} · ${s.date} ${byTag(s)}</span></div><span class="log-earn">+${fmtAmt(s.earned)}</span></div>`;
     if(s.type==='withdrawal'){const reason=s.reason?` · ${s.reason}`:''; return `<div class="log-entry"><div class="log-left"><span>💸</span><span>Redeemed${reason} · ${s.date} ${byTag(s)}</span></div><span class="log-withdraw">-${fmtAmt(s.earned)}</span></div>`;}
     const act=getActivity(s.type);
     const icon=act?act.emoji:'?'; const name=act?act.name:s.type; const tag=s.manual?' ✏':'';
@@ -3248,7 +3253,7 @@ function buildUnifiedLog() {
     }
     if (s.type === 'interest') {
       return `<div class="log-entry">
-        <div class="log-left"><span>📈</span><span>Interest · ${s.date} ${byTag(s)}</span></div>
+        <div class="log-left"><span>${s.label ? '' : '📈'}</span><span>${esc(s.label || 'Interest')} · ${s.date} ${byTag(s)}</span></div>
         <span class="log-earn">+${fmtAmt(s.earned)}</span>
       </div>`;
     }
@@ -3395,7 +3400,7 @@ function buildLogModalContent() {
       <div class="log-left"><span>🏛️</span><span>Household Tax · ${s.date} ${byTag(s)}</span></div>
       <span class="log-tax">-${fmtAmt(Math.abs(s.earned))}</span></div>`;
     if (s.type === 'interest') return `<div class="log-entry">
-      <div class="log-left"><span>📈</span><span>Interest · ${s.date} ${byTag(s)}</span></div>
+      <div class="log-left"><span>${s.label ? '' : '📈'}</span><span>${esc(s.label || 'Interest')} · ${s.date} ${byTag(s)}</span></div>
       <span class="log-earn">+${fmtAmt(s.earned)}</span></div>`;
     if (s.type === 'withdrawal') { const reason = s.reason || '—'; return `<div class="log-entry">
       <div class="log-left"><span>🛍️</span><span>${reason} · ${s.date} ${byTag(s)}</span></div>
@@ -3865,6 +3870,7 @@ function applyRoleUI() {
 function renderAll(){
   if(!state) return;
   buildSummary();
+  if (window.buildLetterIcon) buildLetterIcon();
   buildChestChip();
   buildGoalCard();
   buildTimers();
@@ -5117,7 +5123,7 @@ function buildHouseholdLog() {
       <div class="log-left"><span>🎁</span><span>Surprise Bonus · ${s.date} ${kidChip(s)} ${byChip(s)}</span></div>
       <span class="log-earn">+${fmtAmt(s.earned)}</span></div>`;
     if (s.type === 'interest') return `<div class="log-entry">
-      <div class="log-left"><span>📈</span><span>Interest · ${s.date} ${kidChip(s)} ${byChip(s)}</span></div>
+      <div class="log-left"><span>${s.label ? '' : '📈'}</span><span>${esc(s.label || 'Interest')} · ${s.date} ${kidChip(s)} ${byChip(s)}</span></div>
       <span class="log-earn">+${fmtAmt(s.earned)}</span></div>`;
     if (s.type === 'tax') return `<div class="log-entry">
       <div class="log-left"><span>🏛️</span><span>Household Tax · ${s.date} ${kidChip(s)} ${byChip(s)}</span></div>
@@ -7342,5 +7348,6 @@ function showQuizQuestResults() {
   }
 }
 </script>
+<script src="letter/letter.js?v=1"></script>
 </body>
 </html>
