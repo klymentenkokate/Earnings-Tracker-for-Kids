@@ -78,7 +78,7 @@ const XM_Q2 = [   // game 2, same shape
     o: ['15', '30', '36', '12'],
     f: '5 + 4 + 3 + 2 + 1 = 15. En cada abrazo hay dos personas, así que no se cuenta dos veces. ¡Ahora comprobadlo de verdad!', fe: '5 + 4 + 3 + 2 + 1 = 15. Each hug has two people in it, so it only counts once. Now check it for real!' },
 ];
-const XM_FILMS = { '❄️': 'xm-copos.mp4', '🏝️': 'xm-cangrejos.mp4', '💡': 'xm-luces.mp4', '🚀': 'xm-jingle-bells.mp4', '🦌': 'xm-renos.mp4', '🕷️': 'xm-arana.mp4', '🌰': 'xm-pina.mp4', '⛄': 'xm-olympia.mp4', '🍇': 'xm-uvas.mp4', '⚽': 'xm-balon.mp4', '🎆': 'xm-kiribati.mp4', '🌨️': 'xm-nieve-aire.mp4', '🌺': 'xm-flor-pascua.mp4', '🌿': 'xm-muerdago.mp4', '🎁': 'xm-364.mp4', '🤗': 'xm-abrazos.mp4', '🌲': 'xm-edad-arbol.mp4', '🎸': 'xm-noche-de-paz.mp4', '🍗': 'xm-pollo.mp4', '🔔': 'xm-sin-christmas.mp4', '🎶': 'xm-villancicos.mp4', '🌳': 'xm-londres.mp4', '🪶': 'xm-plumas.mp4', '🍫': 'xm-chocolate.mp4', '🛼': 'xm-patines-caracas.mp4', '🐐': 'xm-cabra-paja.mp4', '🦃': 'xm-pavo.mp4', '🐧': 'xm-pinguino.mp4', '🛁': 'xm-carpa.mp4', '🪘': 'xm-zambomba.mp4', '🐾': 'xm-cuernos.mp4', '🍎': 'xm-manzanas.mp4', '📅': 'xm-etiopia.mp4', '🍯': 'xm-turron.mp4' };   // emoji of the question -> film in qi/films/ (the button appears when the film is ready)
+const XM_FILMS = { '❄️': 'xm-copos.mp4', '🏝️': 'xm-cangrejos.mp4', '💡': 'xm-luces.mp4', '🚀': 'xm-jingle-bells.mp4', '🦌': 'xm-renos.mp4', '🕷️': 'xm-arana.mp4', '🌰': 'xm-pina.mp4', '⛄': 'xm-olympia.mp4', '🍇': 'xm-uvas.mp4', '⚽': 'xm-balon.mp4', '🎆': 'xm-kiribati.mp4', '🌨️': 'xm-nieve-aire.mp4', '🌺': 'xm-flor-pascua.mp4', '🌿': 'xm-muerdago.mp4', '🎁': 'xm-364.mp4', '🤗': 'xm-abrazos.mp4', '🌲': 'xm-edad-arbol.mp4', '🎸': 'xm-noche-de-paz.mp4', '🍗': 'xm-pollo.mp4', '🔔': 'xm-sin-christmas.mp4', '🎶': 'xm-villancicos.mp4', '🌳': 'xm-londres.mp4', '🪶': 'xm-plumas.mp4', '🍫': 'xm-chocolate.mp4', '🛼': 'xm-patines-caracas.mp4', '🐐': 'xm-cabra-paja.mp4', '🦃': 'xm-pavo.mp4', '🐧': 'xm-pinguino.mp4', '🛁': 'xm-carpa.mp4', '🪘': 'xm-zambomba.mp4', '🐾': 'xm-cuernos.mp4', '🍎': 'xm-manzanas.mp4', '📅': 'xm-etiopia.mp4', '🍯': 'xm-turron.mp4', '🍃': 'xm-abeto.mp4' };   // emoji of the question -> film in qi/films/ (the button appears when the film is ready)
 const XM_Q3 = [   // "Nuevas": added one by one, each together with its film
   { e: '🛼', q: 'En Caracas, la capital de Venezuela, ¿cómo va mucha gente a misa antes de Navidad?', en: 'In Caracas, Venezuela, how do many people go to church before Christmas?',
     o: ['En patines', 'En coche', 'En burro', 'En barca'],
@@ -110,6 +110,9 @@ const XM_Q3 = [   // "Nuevas": added one by one, each together with its film
   { e: '🍯', q: 'El turrón duro y el blando llevan casi lo mismo. ¿Qué tiene de especial el blando?', en: 'Hard and soft turrón have almost the same ingredients. What is special about the soft one?',
     o: ['Está molido', 'Lleva mantequilla', 'Lleva leche', 'No lleva miel'],
     f: 'Al triturarlo, las almendras sueltan su aceite y queda cremoso. El blando es el de Jijona y el duro, el de Alicante.', fe: 'Grinding makes the almonds release their oil, so it turns creamy. The soft one is from Jijona, the hard one from Alicante.' },
+  { e: '🍃', q: 'Un abeto siempre está verde. ¿Se le caen las hojas?', en: 'A fir tree is always green. Does it lose its leaves?',
+    o: ['Sí, poquito a poco', 'No, nunca', 'Todas en otoño', 'Solo de noche'],
+    f: 'Cada aguja es una hoja y vive varios años. Cuando una se cae, ya han crecido otras nuevas.', fe: 'Each needle is a leaf and lives for several years. When one falls, new ones have already grown.' },
 ];
 const XM_GAMES = [XM_Q, XM_Q2, XM_Q3];
 const XM_T = [{ n: 'Cangrejos', e: '🦀' }, { n: 'Campeones', e: '🏆' }];
