@@ -78,11 +78,14 @@ const XM_Q2 = [   // game 2, same shape
     o: ['15', '30', '36', '12'],
     f: '5 + 4 + 3 + 2 + 1 = 15. En cada abrazo hay dos personas, así que no se cuenta dos veces. ¡Ahora comprobadlo de verdad!', fe: '5 + 4 + 3 + 2 + 1 = 15. Each hug has two people in it, so it only counts once. Now check it for real!' },
 ];
-const XM_FILMS = { '❄️': 'xm-copos.mp4', '🏝️': 'xm-cangrejos.mp4', '💡': 'xm-luces.mp4', '🚀': 'xm-jingle-bells.mp4', '🦌': 'xm-renos.mp4', '🕷️': 'xm-arana.mp4', '🌰': 'xm-pina.mp4', '⛄': 'xm-olympia.mp4', '🍇': 'xm-uvas.mp4', '⚽': 'xm-balon.mp4', '🎆': 'xm-kiribati.mp4', '🌨️': 'xm-nieve-aire.mp4', '🌺': 'xm-flor-pascua.mp4', '🌿': 'xm-muerdago.mp4', '🎁': 'xm-364.mp4', '🤗': 'xm-abrazos.mp4', '🌲': 'xm-edad-arbol.mp4', '🎸': 'xm-noche-de-paz.mp4', '🍗': 'xm-pollo.mp4', '🔔': 'xm-sin-christmas.mp4', '🎶': 'xm-villancicos.mp4', '🌳': 'xm-londres.mp4', '🪶': 'xm-plumas.mp4', '🍫': 'xm-chocolate.mp4', '🛼': 'xm-patines-caracas.mp4' };   // emoji of the question -> film in qi/films/ (the button appears when the film is ready)
+const XM_FILMS = { '❄️': 'xm-copos.mp4', '🏝️': 'xm-cangrejos.mp4', '💡': 'xm-luces.mp4', '🚀': 'xm-jingle-bells.mp4', '🦌': 'xm-renos.mp4', '🕷️': 'xm-arana.mp4', '🌰': 'xm-pina.mp4', '⛄': 'xm-olympia.mp4', '🍇': 'xm-uvas.mp4', '⚽': 'xm-balon.mp4', '🎆': 'xm-kiribati.mp4', '🌨️': 'xm-nieve-aire.mp4', '🌺': 'xm-flor-pascua.mp4', '🌿': 'xm-muerdago.mp4', '🎁': 'xm-364.mp4', '🤗': 'xm-abrazos.mp4', '🌲': 'xm-edad-arbol.mp4', '🎸': 'xm-noche-de-paz.mp4', '🍗': 'xm-pollo.mp4', '🔔': 'xm-sin-christmas.mp4', '🎶': 'xm-villancicos.mp4', '🌳': 'xm-londres.mp4', '🪶': 'xm-plumas.mp4', '🍫': 'xm-chocolate.mp4', '🛼': 'xm-patines-caracas.mp4', '🐐': 'xm-cabra-paja.mp4' };   // emoji of the question -> film in qi/films/ (the button appears when the film is ready)
 const XM_Q3 = [   // "Nuevas": added one by one, each together with its film
   { e: '🛼', q: 'En Caracas, la capital de Venezuela, ¿cómo va mucha gente a misa antes de Navidad?', en: 'In Caracas, Venezuela, how do many people go to church before Christmas?',
     o: ['En patines', 'En coche', 'En burro', 'En barca'],
     f: 'Salen a patinar de madrugada, del 16 al 24 de diciembre. ¡Hasta se cierran calles al tráfico para los patinadores!', fe: 'They roller-skate there before dawn, from 16 to 24 December. Streets are even closed to cars!' },
+  { e: '🐐', q: 'En una ciudad de Suecia ponen cada Navidad un animal gigante de paja. ¿Cuál es?', en: 'A Swedish town builds a giant straw animal every Christmas. Which one?',
+    o: ['Una cabra', 'Un reno', 'Un caballo', 'Un oso'],
+    f: 'La cabra de Gävle mide 13 metros. Arde tan fácil que la vigilan con cámaras y guardias. ¡Y en 2023 se la comieron los pájaros!', fe: 'The Gävle goat is 13 metres tall. It burns so easily that cameras and guards watch it. In 2023 birds pecked it to pieces!' },
 ];
 const XM_GAMES = [XM_Q, XM_Q2, XM_Q3];
 const XM_T = [{ n: 'Cangrejos', e: '🦀' }, { n: 'Campeones', e: '🏆' }];
