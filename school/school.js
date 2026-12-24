@@ -60,7 +60,7 @@ function schoolShow(html) {
 function renderSchool() {
   schoolStopMedia();
   schoolCur = { subject: null, pack: null, i: 0, done: false };
-  schoolShow(`<div class="section-title">🏫 Escuela</div><div class="sch-subjects">` + SCHOOL_SUBJECTS.map(s => {
+  schoolShow(`<div class="section-title">🏫 Escuela</div>` + SCHOOL_SUBJECTS.filter(s => s.calendar).map(s => schCalBanner(s, true)).join('') + `<div class="sch-subjects">` + SCHOOL_SUBJECTS.map(s => {
     const packs = schoolPacksOf(s.id), done = packs.filter(p => schoolPackState(p).passed).length;
     return s.soon || !packs.length
       ? `<div class="sch-subject soon"><span class="sch-subj-emoji">${s.emoji}</span><span class="sch-subj-name">${schEsc(s.name)}</span><span class="sch-subj-sub">Pronto ✨</span></div>`
@@ -69,7 +69,41 @@ function renderSchool() {
   }).join('') + `</div>`);   // Klaxon Quiz moved to the Quizzes tab (29 Nov 2026)
 }
 
-function openSchoolSubject(id) {
+// ---------- observing calendar (Astrofísica, 24 Dec 2026) ----------
+// subject.calendar = [{id,date,from,to,txt,title,pack,num,where,star,img,alt:[{date,at,txt,note}]}] ; what he saw is kept in schoolState()['_cal_<subject>'][id] = 'seen' | 'clouds'
+const schDays = d => Math.round((new Date(d + 'T12:00:00') - new Date(todayStr() + 'T12:00:00')) / 864e5);
+function schCalMarks(sid) { const s = schoolState(); return s['_cal_' + sid] || (s['_cal_' + sid] = {}); }
+function schCalPlan(s) {   // each night with the date that counts now: its own, or the next backup after clouds / a missed night
+  const mk = schCalMarks(s.id);
+  return (s.calendar || []).map(n => {
+    const m = mk[n.id], miss = m === 'clouds' || (!m && schDays(n.date) < 0), b = miss ? n.alt.find(a => schDays(a.date) >= (m === 'clouds' && a.date === n.date ? 1 : 0)) : null;
+    return { ...n, m, backup: b, on: m === 'seen' ? null : b ? b.date : schDays(n.date) >= 0 ? n.date : null, hour: b ? b.at : n.from };
+  });
+}
+function schCalNext(s) { return schCalPlan(s).filter(n => n.on).sort((a, b) => (a.on + a.hour).localeCompare(b.on + b.hour))[0]; }
+function schCalBanner(s, link) {
+  const n = schCalNext(s); if (!n) return '';
+  const d = schDays(n.on), when = n.backup ? `${n.backup.txt}, a las ${n.backup.at}` : `${n.txt}, de ${n.from} a ${n.to}`;
+  return `<button class="sch-tonight${d === 0 ? ' now' : ''}" onclick="${link ? `openSchoolSubject('${s.id}')` : SCHOOL_PACKS[n.pack] ? `openSchoolPack('${n.pack}')` : ''}">
+    <img class="sch-moon" src="${n.img}" alt=""><span><b>${d === 0 ? '🔭 ¡Esta noche!' : d === 1 ? '🔭 ¡Mañana por la noche!' : `🔭 Faltan ${d} noches`}</b>
+    <span class="sch-tn-t">${schEsc(n.title)}${n.star ? ' ⭐' : ''}</span><span class="sch-tn-s">${schEsc(when)}${n.backup ? '' : ' · ' + schEsc(n.where)}</span></span></button>`;
+}
+function schCalMark(sid, id, v) { const m = schCalMarks(sid); if (m[id] === v) delete m[id]; else m[id] = v; save(); openSchoolSubject(sid, true); }
+function schCalHtml(s) {
+  if (!s.calendar) return '';
+  return schCalBanner(s) + `<div class="sch-cal"><div class="sch-cal-h">📅 Tus noches de Luna</div>` + schCalPlan(s).map(n => {
+    const past = schDays(n.date) <= 0, has = SCHOOL_PACKS[n.pack];
+    return `<div class="sch-night${n.star ? ' star' : ''}${n.m === 'seen' ? ' seen' : ''}"><img class="sch-moon" src="${n.img}" alt="La Luna esa noche"><div class="sch-night-b">
+      <div class="sch-night-d">${schEsc(n.txt)} · ${n.from}–${n.to}</div><div class="sch-night-t">${schEsc(n.title)}${n.star ? ' ⭐' : ''}</div>
+      <div class="sch-night-w">${schEsc(n.where)}${n.num ? ` · en tu mapa: ${schEsc(n.num)}` : ''}</div>
+      ${n.m === 'seen' ? '<div class="sch-night-ok">✅ ¡Lo has visto!</div>' : n.backup ? `<div class="sch-night-alt">☁️ Otra oportunidad: <b>${schEsc(n.backup.txt)}, ${n.backup.at}</b>${n.backup.note ? ' (' + schEsc(n.backup.note) + ')' : ''}</div>` : ''}
+      <div class="sch-night-btns">${has ? `<button onclick="openSchoolPack('${n.pack}')">📘 Lección</button>` : '<span class="sch-night-soon">Lección: pronto ✨</span>'}
+      ${past ? `<button class="${n.m === 'seen' ? 'on' : ''}" onclick="schCalMark('${s.id}','${n.id}','seen')">👀 ¡Lo he visto!</button>${n.m === 'seen' ? '' : `<button class="${n.m === 'clouds' ? 'on' : ''}" onclick="schCalMark('${s.id}','${n.id}','clouds')">☁️ Había nubes</button>`}` : ''}</div></div></div>`;
+  }).join('') + `<div class="sch-cal-f">El círculo amarillo marca el sitio. La Luna está dibujada girada, como la verás esa noche desde Tenerife a simple vista.</div></div>`;
+}
+
+function openSchoolSubject(id, keepScroll) {
+  const y = window.scrollY;
   schoolStopMedia();
   const s = SCHOOL_SUBJECTS.find(x => x.id === id); if (!s) return;
   schoolCur = { subject: id, pack: null, i: 0, done: false };
@@ -85,18 +119,19 @@ function openSchoolSubject(id) {
       <button class="sch-unit-head" onclick="schoolToggleUnit('${id}',${u.n})">
         <span class="sch-unit-n">${u.label ? schEsc(u.label) : schEsc(s.unitWord || 'Unidad') + ' ' + u.n}</span>
         <span class="sch-unit-title">${schEsc(u.title)}</span>
-        <span class="sch-unit-meta">${schEsc(s.pageWord || 'p.')} ${schEsc(u.pages)} · ${packs.length ? `${up}/${packs.length} ✅` : 'próximamente'}</span>
+        <span class="sch-unit-meta">${u.pages ? schEsc(s.pageWord || 'p.') + ' ' + schEsc(u.pages) + ' · ' : ''}${packs.length ? `${up}/${packs.length} ✅` : 'próximamente'}</span>
       </button>
       <div class="sch-unit-body">${packs.length ? packs.map(p => schoolPackCard(p)).join('') : `<div class="sch-soon">Esta unidad llegará pronto ✨</div>`}</div>
     </div>`;
   }).join('');
   schoolShow(`<div class="sch-top">
       <button class="btn-quiz-back" onclick="renderSchool()">←</button>
-      <div><div class="sch-h1">${s.emoji} ${schEsc(s.name)}</div><div class="sch-sub">${schEsc(s.book)}</div></div></div>
+      <div><div class="sch-h1">${s.emoji} ${schEsc(s.name)}</div><div class="sch-sub">${schEsc(s.book)}</div></div></div>${schCalHtml(s)}
     <div class="oz-reward-card"><div class="oz-reward-title">${passed} / ${all.length} prácticas superadas · ${schMoney(earned)} de ${schMoney(total)}</div>
-      <div class="oz-reward-sub">Cada práctica se paga una vez, cuando aciertas el 80 % o más. Busca la página de tu cuaderno 📒</div>
+      <div class="oz-reward-sub">Cada práctica se paga una vez, cuando aciertas el 80 % o más.${s.pageWord === '' ? '' : ' Busca la página de tu cuaderno 📒'}</div>
       <div class="oz-reward-track"><div class="oz-reward-fill" style="width:${all.length ? passed / all.length * 100 : 0}%"></div></div></div>
     ${units}`);
+  if (keepScroll) window.scrollTo(0, y);
 }
 function schoolToggleUnit(id, n) {
   const k = '_open_' + id, s = schoolState();
@@ -413,7 +448,15 @@ function schoolFinish() {
   .sch-pack-title{font-weight:900;color:var(--text);font-size:.92rem;}
   .sch-pack-meta{font-size:.72rem;font-weight:700;color:var(--muted);}
   .sch-pack-st{font-size:.72rem;font-weight:900;color:var(--text);white-space:nowrap;}
-  .sch-intro{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:12px 14px;font-size:.9rem;font-weight:700;color:var(--text);line-height:1.45;margin-bottom:12px;}
+  .sch-moon{width:84px;height:84px;border-radius:50%;flex:none;background:#0b0c10;}
+  .sch-tonight{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:none;border-radius:16px;padding:12px 14px;margin-bottom:12px;background:#1e2140;color:#fff;font-family:inherit;cursor:pointer;}
+  .sch-tonight b{display:block;font-size:.95rem;font-weight:900;color:#ffd166;}.sch-tn-t{display:block;font-weight:900;font-size:1.02rem;}.sch-tn-s{display:block;font-size:.8rem;font-weight:700;opacity:.85;}
+  .sch-tonight.now{background:#f59f00;color:#1e1b4b;animation:schGlow 1.6s ease-in-out infinite;}.sch-tonight.now b{color:#1e1b4b;font-size:1.25rem;}@keyframes schGlow{50%{box-shadow:0 0 0 7px rgba(245,159,0,.28);}}
+  .sch-cal{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:12px 14px 10px;margin-bottom:14px;}.sch-cal-h{font-weight:900;color:var(--text);margin-bottom:4px;}
+  .sch-night{display:flex;gap:12px;padding:10px 0;border-top:1px dashed var(--border);}.sch-night.star{background:rgba(255,209,102,.16);margin:0 -14px;padding:10px 14px;}.sch-night.seen .sch-moon{outline:3px solid #16a34a;}
+  .sch-night-b{flex:1;min-width:0;}.sch-night-d{font-size:.8rem;font-weight:900;color:#4f46e5;}.sch-night-t{font-weight:900;color:var(--text);}.sch-night-w,.sch-night-alt,.sch-cal-f{font-size:.78rem;font-weight:700;color:var(--muted);}.sch-night-alt{color:#c2410c;}.sch-night-ok{font-size:.85rem;font-weight:900;color:#16a34a;}
+  .sch-night-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center;}.sch-night-btns button{border:1.5px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;padding:6px 10px;font-family:inherit;font-weight:800;font-size:.8rem;cursor:pointer;}.sch-night-btns button.on{background:#dcfce7;border-color:#16a34a;color:#14532d;}.sch-night-soon{font-size:.78rem;font-weight:800;color:var(--muted);}.sch-cal-f{border-top:1px dashed var(--border);padding-top:8px;}
+  .sch-intro{white-space:pre-line;background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:12px 14px;font-size:.9rem;font-weight:700;color:var(--text);line-height:1.45;margin-bottom:12px;}
   .sch-film video{width:100%;border-radius:14px;background:#000;display:block;}
   .sch-film-hint{font-size:.78rem;font-weight:800;color:var(--muted);text-align:center;margin:6px 0 12px;}
   .sch-plan{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:10px 14px;margin-bottom:6px;}
