@@ -1086,6 +1086,7 @@
 
 <!-- LETTER (letter/letter.js) -->
 <div id="letter-slot"></div>
+<div id="xmas-slot"></div>
 
 <!-- BALANCE -->
 <div class="balance-card">
@@ -1694,6 +1695,7 @@ const MEDIA_BASE = 'https://kid-films.pages.dev/';</script>
 <script src="school/school.js?v=13"></script>
 <script src="qi/bank.js?v=643"></script>
 <script src="qi/qi.js?v=3"></script>
+<script src="qi/xmas.js?v=1"></script>
 <script src="ol/bank.js?v=68"></script>
 <script src="ol/voice.js?v=68"></script>
 <script src="ol/ol.js?v=68"></script>
@@ -3871,6 +3873,7 @@ function renderAll(){
   if(!state) return;
   buildSummary();
   if (window.buildLetterIcon) buildLetterIcon();
+  document.getElementById('xmas-slot').innerHTML = xmasCard();
   buildChestChip();
   buildGoalCard();
   buildTimers();
