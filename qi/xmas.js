@@ -78,7 +78,7 @@ const XM_Q2 = [   // game 2, same shape
     o: ['15', '30', '36', '12'],
     f: '5 + 4 + 3 + 2 + 1 = 15. En cada abrazo hay dos personas, así que no se cuenta dos veces. ¡Ahora comprobadlo de verdad!', fe: '5 + 4 + 3 + 2 + 1 = 15. Each hug has two people in it, so it only counts once. Now check it for real!' },
 ];
-const XM_FILMS = { '❄️': 'xm-copos.mp4', '🏝️': 'xm-cangrejos.mp4', '💡': 'xm-luces.mp4', '🚀': 'xm-jingle-bells.mp4', '🦌': 'xm-renos.mp4', '🕷️': 'xm-arana.mp4', '🌰': 'xm-pina.mp4', '⛄': 'xm-olympia.mp4', '🍇': 'xm-uvas.mp4', '⚽': 'xm-balon.mp4', '🎆': 'xm-kiribati.mp4', '🌨️': 'xm-nieve-aire.mp4', '🌺': 'xm-flor-pascua.mp4', '🌿': 'xm-muerdago.mp4', '🎁': 'xm-364.mp4', '🤗': 'xm-abrazos.mp4', '🌲': 'xm-edad-arbol.mp4', '🎸': 'xm-noche-de-paz.mp4', '🍗': 'xm-pollo.mp4', '🔔': 'xm-sin-christmas.mp4', '🎶': 'xm-villancicos.mp4', '🌳': 'xm-londres.mp4', '🪶': 'xm-plumas.mp4', '🍫': 'xm-chocolate.mp4', '🛼': 'xm-patines-caracas.mp4', '🐐': 'xm-cabra-paja.mp4', '🦃': 'xm-pavo.mp4', '🐧': 'xm-pinguino.mp4', '🛁': 'xm-carpa.mp4', '🪘': 'xm-zambomba.mp4' };   // emoji of the question -> film in qi/films/ (the button appears when the film is ready)
+const XM_FILMS = { '❄️': 'xm-copos.mp4', '🏝️': 'xm-cangrejos.mp4', '💡': 'xm-luces.mp4', '🚀': 'xm-jingle-bells.mp4', '🦌': 'xm-renos.mp4', '🕷️': 'xm-arana.mp4', '🌰': 'xm-pina.mp4', '⛄': 'xm-olympia.mp4', '🍇': 'xm-uvas.mp4', '⚽': 'xm-balon.mp4', '🎆': 'xm-kiribati.mp4', '🌨️': 'xm-nieve-aire.mp4', '🌺': 'xm-flor-pascua.mp4', '🌿': 'xm-muerdago.mp4', '🎁': 'xm-364.mp4', '🤗': 'xm-abrazos.mp4', '🌲': 'xm-edad-arbol.mp4', '🎸': 'xm-noche-de-paz.mp4', '🍗': 'xm-pollo.mp4', '🔔': 'xm-sin-christmas.mp4', '🎶': 'xm-villancicos.mp4', '🌳': 'xm-londres.mp4', '🪶': 'xm-plumas.mp4', '🍫': 'xm-chocolate.mp4', '🛼': 'xm-patines-caracas.mp4', '🐐': 'xm-cabra-paja.mp4', '🦃': 'xm-pavo.mp4', '🐧': 'xm-pinguino.mp4', '🛁': 'xm-carpa.mp4', '🪘': 'xm-zambomba.mp4', '🐾': 'xm-cuernos.mp4' };   // emoji of the question -> film in qi/films/ (the button appears when the film is ready)
 const XM_Q3 = [   // "Nuevas": added one by one, each together with its film
   { e: '🛼', q: 'En Caracas, la capital de Venezuela, ¿cómo va mucha gente a misa antes de Navidad?', en: 'In Caracas, Venezuela, how do many people go to church before Christmas?',
     o: ['En patines', 'En coche', 'En burro', 'En barca'],
@@ -98,6 +98,9 @@ const XM_Q3 = [   // "Nuevas": added one by one, each together with its film
   { e: '🪘', q: '¿Cómo se toca una zambomba?', en: 'How do you play a zambomba?',
     o: ['Frotando el palo', 'Dándole golpes', 'Soplando', 'Agitándola'],
     f: 'La mano se pega y resbala en el palo, el palo tiembla y hace temblar la piel. ¡Funciona como el arco de un violín!', fe: 'Your hand sticks and slips on the stick, which makes the skin shake. It works like a violin bow!' },
+  { e: '🐾', q: 'En pleno invierno, ¿qué renos adultos llevan cuernos grandes?', en: 'In the middle of winter, which adult reindeer still have their antlers?',
+    o: ['Las hembras', 'Los machos', 'Todos', 'Ninguno'],
+    f: 'A los machos se les caen al empezar el invierno. Las hembras los llevan hasta la primavera para defender su comida.', fe: 'Males drop theirs as winter starts. Females keep them until spring to defend their food.' },
 ];
 const XM_GAMES = [XM_Q, XM_Q2, XM_Q3];
 const XM_T = [{ n: 'Cangrejos', e: '🦀' }, { n: 'Campeones', e: '🏆' }];
