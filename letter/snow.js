@@ -1,8 +1,8 @@
-// Snow day on the tracker: falling snow, a winter sky and snow lying on the balance card. Only on DAYS (local date);
+// Snow day on the tracker: falling snow, a winter sky and snow lying on the balance card. Only from FROM to TO (local date);
 // after that this file does nothing. "?snow=1" shows it on any day, for testing.
 (function () {
-  const DAYS = ['2026-12-24'];
-  const on = () => DAYS.includes(todayStr()) || /[?&]snow=1\b/.test(location.search);
+  const FROM = '2026-12-24', TO = '2027-01-07';   // both days included
+  const on = () => (todayStr() >= FROM && todayStr() <= TO) || /[?&]snow=1\b/.test(location.search);
   if (!on()) return;
   const cap = "url(\"data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 580 34' preserveAspectRatio='none'><path d='M4 20C10 6 40 9 70 7S130 2 170 5s70-3 110 0 80-3 120 0 80-2 110 2 58-1 66 13c2 8-8 11-15 6-8-5-14 6-24 5s-12-9-24-8-14 13-28 12-14-12-30-12-22 7-36 6-20-8-36-7-18 14-32 13-16-12-32-12-24 6-40 5-20-7-34-6-16 13-30 12-14-12-28-12-20 8-34 7-18-9-30-8-12 9-24 8S-2 30 4 20z' fill='#fff' stroke='#c3daee' stroke-width='1.5'/></svg>") + "\")";
   const css = document.createElement('style');
