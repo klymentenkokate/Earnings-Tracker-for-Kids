@@ -40,6 +40,46 @@ const XM_Q = [   // o = [right, trap, other, other]; the order on screen is shuf
     o: ['364', '78', '144', '12'],
     f: '78 son solo los del último día. Si sumas los doce días salen 364: ¡casi uno para cada día del año!', fe: '78 is only the last day. Add up all twelve days and you get 364, almost one for each day of the year.' },
 ];
+const XM_Q2 = [   // game 2, same shape
+  { e: '🌲', q: '¿Cuántos años suele tener un árbol de Navidad de dos metros?', en: 'How old is a two-metre Christmas tree, usually?',
+    o: ['Unos 8 años', '1 año', '3 años', 'Unos 50 años'],
+    f: 'Un abeto crece despacio, más o menos lo que mide una regla cada año. ¡Tu árbol puede tener casi tu edad!', fe: 'Fir trees grow slowly, roughly a ruler\'s length a year. Your tree may be almost as old as you!' },
+  { e: '🌰', q: '¿Qué hace una piña de pino si la metes en agua?', en: 'What does a pine cone do if you put it in water?',
+    o: ['Se cierra', 'Se abre', 'Cambia a verde', 'Nada'],
+    f: 'Mojada se cierra y seca se abre. Así protege sus semillas de la lluvia y las suelta cuando hace buen tiempo. ¡Probadlo en casa!', fe: 'Wet cones close and dry cones open, so the seeds stay safe in the rain and fly out in dry weather. Try it!' },
+  { e: '🍇', q: 'En Nochevieja, ¿cuánto tiempo tienes para comerte las doce uvas?', en: 'On New Year\'s Eve in Spain, how long do you have to eat the twelve grapes?',
+    o: ['36 segundos', '12 segundos', '60 segundos', '2 minutos'],
+    f: 'El reloj de la Puerta del Sol da una campanada cada tres segundos. Doce por tres: ¡36!', fe: 'The clock in Madrid\'s Puerta del Sol strikes every three seconds. Twelve times three is 36.' },
+  { e: '🌨️', q: 'En un montón de nieve recién caída, ¿cuánto es aire?', en: 'How much of a pile of fresh snow is air?',
+    o: ['Casi todo', 'Casi nada', 'La mitad', 'Un cuarto'],
+    f: 'Hasta un 90 % puede ser aire atrapado entre los copos. Por eso abriga tanto que algunos animales duermen debajo de la nieve.', fe: 'Up to 90% can be air trapped between the flakes. That is why snow keeps heat in and some animals sleep under it.' },
+  { e: '🌿', q: '¿Dónde crece el muérdago?', en: 'Where does mistletoe grow?',
+    o: ['Encima de otros árboles', 'En el suelo del bosque', 'Dentro de los ríos', 'En cuevas'],
+    f: 'Clava sus raíces en una rama y le roba el agua al árbol. Los pájaros lo llevan de árbol en árbol, porque sus semillas son muy pegajosas.', fe: 'It pushes its roots into a branch and takes the tree\'s water. Birds spread its very sticky seeds.' },
+  { e: '⚽', q: 'Si nieva durante un partido, ¿qué color de balón se usa muchas veces?', en: 'If it snows during a football match, what colour ball is often used?',
+    o: ['Naranja', 'Blanco', 'Azul', 'Negro'],
+    f: 'Un balón blanco sobre la nieve casi desaparece. El naranja se ve enseguida desde todo el campo.', fe: 'A white ball almost disappears on snow. An orange one is easy to spot from anywhere on the pitch.' },
+  { e: '🎶', q: 'Hace 500 años, ¿de qué hablaban muchos villancicos?', en: '500 years ago, what were many Spanish "villancicos" about?',
+    o: ['Del amor y la vida del campo', 'De la Navidad', 'De piratas', 'De batallas en el mar'],
+    f: 'Eran canciones de la gente de las villas, los pueblos. De ahí viene la palabra. Más tarde se quedaron con la Navidad.', fe: 'They were songs of village people, which is where the word comes from. Later they became Christmas songs.' },
+  { e: '🌳', q: 'Cada año llega a Londres un árbol gigante de regalo. ¿Qué país lo envía?', en: 'Every year London is given a giant Christmas tree. Which country sends it?',
+    o: ['Noruega', 'Inglaterra', 'Canadá', 'Finlandia'],
+    f: 'La ciudad de Oslo lo envía desde 1947 para dar las gracias por la ayuda durante la guerra. Se pone en Trafalgar Square.', fe: 'The city of Oslo has sent it since 1947 as a thank-you for help during the war. It stands in Trafalgar Square.' },
+  { e: '🪶', q: 'Hace más de cien años ya había árboles de Navidad artificiales. ¿De qué eran?', en: 'What were artificial Christmas trees made of more than 100 years ago?',
+    o: ['Plumas de ganso', 'Plástico', 'Papel', 'Lana'],
+    f: 'En Alemania teñían plumas de ganso de verde y las ataban a ramas de alambre. ¡Parecían abetos de verdad!', fe: 'In Germany people dyed goose feathers green and tied them to wire branches.' },
+  { e: '🍫', q: '¿Cómo tomaban el chocolate los aztecas?', en: 'How did the Aztecs drink their chocolate?',
+    o: ['Amargo y con chile', 'Caliente y con azúcar', 'Con leche y miel', 'Con nata'],
+    f: 'Era una bebida amarga, con mucha espuma y a veces picante. El azúcar se lo añadieron después en Europa.', fe: 'It was a bitter, frothy and sometimes spicy drink. Sugar was added later in Europe.' },
+  { e: '🎆', q: '¿Qué país celebra primero el Año Nuevo?', en: 'Which country celebrates New Year first?',
+    o: ['Kiribati', 'Australia', 'Japón', 'España'],
+    f: 'Kiribati es un país de islas en el Pacífico. Allí empieza el año 13 horas antes que en Madrid.', fe: 'Kiribati is a country of islands in the Pacific. Its New Year starts 13 hours before Madrid\'s.' },
+  { e: '🤗', q: 'Sois seis en la familia y cada uno da un abrazo a cada uno de los demás. ¿Cuántos abrazos hay en total?', en: 'Six people each hug everyone else once. How many hugs is that?',
+    o: ['15', '30', '36', '12'],
+    f: '5 + 4 + 3 + 2 + 1 = 15. En cada abrazo hay dos personas, así que no se cuenta dos veces. ¡Ahora comprobadlo de verdad!', fe: '5 + 4 + 3 + 2 + 1 = 15. Each hug has two people in it, so it only counts once. Now check it for real!' },
+];
+const XM_FILMS = {};   // emoji of the question -> film in qi/films/ (the button appears when the film is ready)
+const XM_GAMES = [XM_Q, XM_Q2];
 const XM_T = [{ n: 'Equipo Reno', e: '🦌' }, { n: 'Equipo Pingüino', e: '🐧' }];
 let xm = null;
 
@@ -56,17 +96,19 @@ function openXmas() {
   const col = t => `<div class="xm-team t${t}"><div class="xm-tn">${XM_T[t].e} ${XM_T[t].n}</div>${[0, 1, 2].map(j => `<input maxlength="14" value="${qiE(names[t * 3 + j])}" placeholder="Nombre" aria-label="${XM_T[t].n}, jugador ${j + 1}">`).join('')}</div>`;
   xmShow(`<div class="qi-card"><div class="qi-logo">📢 KLAXON DE NAVIDAD</div>
     <div class="xm-teams">${col(0)}${col(1)}</div>
-    <button class="qi-btn ghost" onclick="xmMix()">🎲 Mezclar equipos</button>
+    <div class="qi-row"><button class="qi-btn ghost" onclick="xmMix()">🎲 Mezclar equipos</button>${[0, 1].map(g => `<button class="qi-btn ghost xm-g ${xmGame() === g ? 'on' : ''}" onclick="xmPickGame(${g})">Juego ${g + 1}${(state.xmPlayed || []).includes(g) ? ' ✓' : ''}</button>`).join('')}</div>
     <div class="qi-rules"><div><b>+10</b> respuesta correcta</div><div class="neg"><b>−10</b> la respuesta obvia 📢</div><div><b>❄️ ×2</b> una vez por equipo</div></div>
     <div class="qi-hint">Cada equipo habla en secreto. A la de tres, los capitanes enseñan 1, 2, 3 o 4 dedos.</div>
     <button class="qi-btn big" onclick="xmStart()">¡Empezar! ▶</button></div>`);
 }
+const xmGame = () => state.xmGame ?? 0;
+function xmPickGame(g) { state.xmGame = g; document.querySelectorAll('.xm-g').forEach((b, i) => b.classList.toggle('on', i === g)); qiSound('pop'); }
 const xmInputs = () => [...document.querySelectorAll('.xm-team input')];
 function xmMix() { const i = xmInputs(), v = shuffle(i.map(x => x.value)); i.forEach((x, k) => { x.value = v[k]; }); qiSound('pop'); }
 function xmStart() {
   const v = xmInputs().map(x => x.value.trim()); state.xmNames = v; save();
-  const last = XM_Q.length - 1;
-  xm = { teams: [0, 1].map(t => ({ names: v.slice(t * 3, t * 3 + 3).filter(Boolean), score: 0, joker: true })), qs: shuffle(XM_Q.slice(0, last)).concat(XM_Q[last]), n: -1 };
+  const Q = XM_GAMES[xmGame()], last = Q.length - 1;
+  xm = { teams: [0, 1].map(t => ({ names: v.slice(t * 3, t * 3 + 3).filter(Boolean), score: 0, joker: true })), qs: shuffle(Q.slice(0, last)).concat(Q[last]), n: -1 };
   document.documentElement.requestFullscreen?.().catch(() => {});
   xmNext();
 }
@@ -118,11 +160,17 @@ function xmTruth() {
   xmShow(`<div>${xmHead()}<div class="qi-ans">${q.e} ${qiE(q.o[0])}</div>
     <div class="qi-fact">${qiE(q.f)}<div class="qi-fact-es">${qiE(q.fe)}</div></div>
     <div class="xm-deltas">${[0, 1].map(t => `<span class="t${t}">${XM_T[t].e} ${xm.delta[t] > 0 ? '+' : xm.delta[t] < 0 ? '−' : ''}${Math.abs(xm.delta[t])}</span>`).join('')}</div>
-    <button class="qi-btn big" onclick="xmNext()">${xm.n === xm.qs.length - 1 ? 'Resultado final 🏆' : 'Siguiente →'}</button></div>`, 'truth');
+    <div class="qi-row">${XM_FILMS[q.e] ? '<button class="qi-btn big" onclick="xmFilm()">▶ Ver el vídeo</button>' : ''}<button class="qi-btn big ${XM_FILMS[q.e] ? 'ghost' : ''}" onclick="xmNext()">${xm.n === xm.qs.length - 1 ? 'Resultado final 🏆' : 'Siguiente →'}</button></div></div>`, 'truth');
+}
+function xmFilm() {
+  xmShow(`<div class="qi-film"><video id="qi-vid" src="${MEDIA_BASE}qi/films/${XM_FILMS[xm.qs[xm.n].e]}" controls autoplay playsinline></video>
+    <button class="qi-btn big" onclick="qiStopMedia();xmNext()">${xm.n === xm.qs.length - 1 ? 'Resultado final 🏆' : 'Siguiente →'}</button></div>`, 'film');
+  document.getElementById('qi-vid').play().catch(() => {});
 }
 function xmFinal() {
   const [a, b] = xm.teams.map(t => t.score), w = a === b ? -1 : a > b ? 0 : 1; qiSound('fanfare');
-  const mail = (state.letters || []).some(l => l.delivered && !l.signed);
+  const g = xmGame(); if (!(state.xmPlayed || []).includes(g)) { state.xmPlayed = (state.xmPlayed || []).concat(g); state.xmGame = g ? 0 : 1; save(); }   // offer the other game next
+  const mail = window.openLetter && (state.letters || []).some(l => l.delivered && !l.signed);
   const who = w < 0 ? '' : xm.teams[w].names.map(qiE).join(', ');
   xmShow(`<div><div class="qi-logo">${w < 0 ? '🤝 ¡Empate!' : `🏆 ${XM_T[w].n} ${XM_T[w].e}`}</div>
     ${who ? `<div class="qi-sub">¡Bravo, ${who}!</div>` : ''}<div class="xm-deltas big"><span class="t0">🦌 ${a}</span><span class="t1">🐧 ${b}</span></div>
@@ -136,7 +184,7 @@ function xmFinal() {
   const s = document.createElement('style'); s.textContent = `
   .xm-open{display:flex;align-items:center;gap:16px;width:100%;max-width:580px;margin:0 auto 16px;padding:13px 20px;border:0;border-radius:20px;background:#14532d;color:#fff;font-family:'Nunito',sans-serif;text-align:left;cursor:pointer;box-shadow:0 5px 0 #0b3520}
   .xm-open:hover{background:#196838}.xm-open span:first-child{font-size:2.1rem}.xm-open span:nth-child(2){flex:1}.xm-open strong{display:block;font:400 1.25rem 'Fredoka One',cursive;color:#FFD43B}.xm-open small{font-weight:700;font-size:.84rem}
-  #qi-root.xm{background:#12284c;padding-top:76px;align-items:safe center}#qi-root.xm.truth{background:#14532d}#qi-root.xm.klax{background:#E03131}
+  #qi-root.xm{background:#12284c;padding-top:76px;align-items:safe center}#qi-root.xm.truth{background:#14532d}#qi-root.xm.klax{background:#E03131}#qi-root.xm.film{background:#000}.xm .qi-film video{max-height:68vh;width:min(100%,calc(68vh * 16 / 9))}
   #qi-root.xm>.xm-lights{position:absolute;top:0;left:0;right:0;max-width:none;height:66px;display:block;overflow:hidden;pointer-events:none}
   #qi-root.xm .qi-x{top:auto;bottom:14px}
   .xm .qi-logo{font-size:clamp(32px,5.2vw,84px)}.xm .qi-q{font-size:clamp(24px,3.5vw,58px);padding:2.4vh 3vw}.xm .qi-qes{font-size:clamp(15px,1.6vw,26px)}
