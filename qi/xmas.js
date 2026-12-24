@@ -78,7 +78,7 @@ const XM_Q2 = [   // game 2, same shape
     o: ['15', '30', '36', '12'],
     f: '5 + 4 + 3 + 2 + 1 = 15. En cada abrazo hay dos personas, así que no se cuenta dos veces. ¡Ahora comprobadlo de verdad!', fe: '5 + 4 + 3 + 2 + 1 = 15. Each hug has two people in it, so it only counts once. Now check it for real!' },
 ];
-const XM_FILMS = { '❄️': 'xm-copos.mp4', '🏝️': 'xm-cangrejos.mp4', '💡': 'xm-luces.mp4', '🚀': 'xm-jingle-bells.mp4', '🦌': 'xm-renos.mp4', '🕷️': 'xm-arana.mp4', '🌰': 'xm-pina.mp4', '⛄': 'xm-olympia.mp4', '🍇': 'xm-uvas.mp4', '⚽': 'xm-balon.mp4', '🎆': 'xm-kiribati.mp4', '🌨️': 'xm-nieve-aire.mp4', '🌺': 'xm-flor-pascua.mp4' };   // emoji of the question -> film in qi/films/ (the button appears when the film is ready)
+const XM_FILMS = { '❄️': 'xm-copos.mp4', '🏝️': 'xm-cangrejos.mp4', '💡': 'xm-luces.mp4', '🚀': 'xm-jingle-bells.mp4', '🦌': 'xm-renos.mp4', '🕷️': 'xm-arana.mp4', '🌰': 'xm-pina.mp4', '⛄': 'xm-olympia.mp4', '🍇': 'xm-uvas.mp4', '⚽': 'xm-balon.mp4', '🎆': 'xm-kiribati.mp4', '🌨️': 'xm-nieve-aire.mp4', '🌺': 'xm-flor-pascua.mp4', '🌿': 'xm-muerdago.mp4', '🎁': 'xm-364.mp4', '🤗': 'xm-abrazos.mp4', '🌲': 'xm-edad-arbol.mp4', '🎸': 'xm-noche-de-paz.mp4', '🍗': 'xm-pollo.mp4' };   // emoji of the question -> film in qi/films/ (the button appears when the film is ready)
 const XM_GAMES = [XM_Q, XM_Q2];
 const XM_T = [{ n: 'Equipo Reno', e: '🦌' }, { n: 'Equipo Pingüino', e: '🐧' }];
 let xm = null;
