@@ -11,8 +11,32 @@ html.snow-day body{background-color:#dcebf8;background-image:linear-gradient(180
 html.snow-day .balance-card{position:relative}
 html.snow-day .balance-card::before{content:'';position:absolute;left:-7px;right:-7px;top:-15px;height:30px;background:${cap} 0 0/100% 100% no-repeat;pointer-events:none}
 html.snow-day #dashboard-screen .balance-card{margin-top:22px}
+html.snow-day body{position:relative;padding-top:74px}
+#lights{position:absolute;top:0;left:0;right:0;height:66px;overflow:hidden;pointer-events:none}#lights svg{display:block}
+html:not(.snow-day) #lights{display:none}
+.lit{animation:lit 1.6s ease-in-out infinite}@keyframes lit{0%,35%,100%{opacity:1}60%,75%{opacity:.06}}
 #snow{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-events:none}`;
   document.head.appendChild(css); document.documentElement.classList.add('snow-day');
+  // ── string of lights along the top edge; the page starts lower so it never covers anything, and it scrolls away with the page ──
+  const LIT = ['#ff3b4e', '#ffc93c', '#2fcf6b', '#3aa8ff', '#ff7ad1', '#ff9234'];
+  const lights = document.createElement('div'); lights.id = 'lights'; lights.setAttribute('aria-hidden', 'true'); document.body.prepend(lights);
+  let litW = 0;
+  function hang() {
+    const w = document.documentElement.clientWidth; if (w === litW) return; litW = w;
+    const n = Math.max(2, Math.round(w / 230)), sw = w / n, per = 6, top = 5, sag = 24; let wire = '', bulbs = '', k = 0;
+    for (let i = 0; i < n; i++) {
+      wire += `M${i * sw} ${top}Q${(i + .5) * sw} ${top + sag * 2} ${(i + 1) * sw} ${top}`;
+      for (let j = 0; j < per; j++, k++) {
+        const u = (j + .5) / per, x = (i + u) * sw, y = top + 4 * sag * u * (1 - u), col = LIT[k % LIT.length], tilt = (u - .5) * -26;
+        bulbs += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${tilt.toFixed(0)})"><path d="M0 7C6.5 11 6.5 19 0 25C-6.5 19-6.5 11 0 7Z" fill="${col}" opacity=".38"/>
+          <g class="lit" style="animation-duration:${(1.3 + (k * 7 % 5) * .28).toFixed(2)}s;animation-delay:-${(k * 1.37 % 3).toFixed(2)}s"><circle cy="16" r="15" fill="${col}" opacity=".3"/><circle cy="16" r="10.5" fill="${col}" opacity=".35"/><path d="M0 7C6.5 11 6.5 19 0 25C-6.5 19-6.5 11 0 7Z" fill="${col}"/><ellipse cx="-1.6" cy="14" rx="1.5" ry="3.2" fill="#fff" opacity=".9"/></g>
+          <rect x="-3.2" y="0" width="6.4" height="8" rx="1.5" fill="#1f5b3a"/></g>`;
+      }
+    }
+    lights.innerHTML = `<svg width="${w}" height="66" viewBox="0 0 ${w} 66"><path d="${wire}" fill="none" stroke="#1f5b3a" stroke-width="2.6"/>${bulbs}</svg>`;
+  }
+  hang(); addEventListener('resize', hang);
+
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;   // calm version: sky and lying snow only
 
   const cv = document.createElement('canvas'); cv.id = 'snow'; document.body.appendChild(cv);
