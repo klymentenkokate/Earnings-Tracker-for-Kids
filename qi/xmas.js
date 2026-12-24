@@ -78,10 +78,18 @@ const XM_Q2 = [   // game 2, same shape
     o: ['15', '30', '36', '12'],
     f: '5 + 4 + 3 + 2 + 1 = 15. En cada abrazo hay dos personas, así que no se cuenta dos veces. ¡Ahora comprobadlo de verdad!', fe: '5 + 4 + 3 + 2 + 1 = 15. Each hug has two people in it, so it only counts once. Now check it for real!' },
 ];
-const XM_FILMS = { '❄️': 'xm-copos.mp4', '🏝️': 'xm-cangrejos.mp4', '💡': 'xm-luces.mp4', '🚀': 'xm-jingle-bells.mp4', '🦌': 'xm-renos.mp4', '🕷️': 'xm-arana.mp4', '🌰': 'xm-pina.mp4', '⛄': 'xm-olympia.mp4', '🍇': 'xm-uvas.mp4', '⚽': 'xm-balon.mp4', '🎆': 'xm-kiribati.mp4', '🌨️': 'xm-nieve-aire.mp4', '🌺': 'xm-flor-pascua.mp4', '🌿': 'xm-muerdago.mp4', '🎁': 'xm-364.mp4', '🤗': 'xm-abrazos.mp4', '🌲': 'xm-edad-arbol.mp4', '🎸': 'xm-noche-de-paz.mp4', '🍗': 'xm-pollo.mp4', '🔔': 'xm-sin-christmas.mp4', '🎶': 'xm-villancicos.mp4', '🌳': 'xm-londres.mp4', '🪶': 'xm-plumas.mp4', '🍫': 'xm-chocolate.mp4' };   // emoji of the question -> film in qi/films/ (the button appears when the film is ready)
-const XM_GAMES = [XM_Q, XM_Q2];
-const XM_T = [{ n: 'Equipo Reno', e: '🦌' }, { n: 'Equipo Pingüino', e: '🐧' }];
-let xm = null;
+const XM_FILMS = { '❄️': 'xm-copos.mp4', '🏝️': 'xm-cangrejos.mp4', '💡': 'xm-luces.mp4', '🚀': 'xm-jingle-bells.mp4', '🦌': 'xm-renos.mp4', '🕷️': 'xm-arana.mp4', '🌰': 'xm-pina.mp4', '⛄': 'xm-olympia.mp4', '🍇': 'xm-uvas.mp4', '⚽': 'xm-balon.mp4', '🎆': 'xm-kiribati.mp4', '🌨️': 'xm-nieve-aire.mp4', '🌺': 'xm-flor-pascua.mp4', '🌿': 'xm-muerdago.mp4', '🎁': 'xm-364.mp4', '🤗': 'xm-abrazos.mp4', '🌲': 'xm-edad-arbol.mp4', '🎸': 'xm-noche-de-paz.mp4', '🍗': 'xm-pollo.mp4', '🔔': 'xm-sin-christmas.mp4', '🎶': 'xm-villancicos.mp4', '🌳': 'xm-londres.mp4', '🪶': 'xm-plumas.mp4', '🍫': 'xm-chocolate.mp4', '🛼': 'xm-patines-caracas.mp4' };   // emoji of the question -> film in qi/films/ (the button appears when the film is ready)
+const XM_Q3 = [   // "Nuevas": added one by one, each together with its film
+  { e: '🛼', q: 'En Caracas, la capital de Venezuela, ¿cómo va mucha gente a misa antes de Navidad?', en: 'In Caracas, Venezuela, how do many people go to church before Christmas?',
+    o: ['En patines', 'En coche', 'En burro', 'En barca'],
+    f: 'Salen a patinar de madrugada, del 16 al 24 de diciembre. ¡Hasta se cierran calles al tráfico para los patinadores!', fe: 'They roller-skate there before dawn, from 16 to 24 December. Streets are even closed to cars!' },
+];
+const XM_GAMES = [XM_Q, XM_Q2, XM_Q3];
+const XM_T = [{ n: 'Cangrejos', e: '🦀' }, { n: 'Campeones', e: '🏆' }];
+let xm = null, xmSel = null;
+// every answered question is remembered (state.xmSeen) and skipped next time; a finished old game counts as answered
+const xmSeen = q => (state.xmSeen || []).includes(q.e) || (state.xmPlayed || []).some(g => XM_GAMES[g].includes(q));
+const xmLeft = g => XM_GAMES[g].filter(q => !xmSeen(q));
 
 function xmShow(html, cls = '') {
   qiShow(html, 'xm ' + cls);
@@ -96,23 +104,23 @@ function openXmas() {
   const col = t => `<div class="xm-team t${t}"><div class="xm-tn">${XM_T[t].e} ${XM_T[t].n}</div>${[0, 1, 2].map(j => `<input maxlength="14" value="${qiE(names[t * 3 + j])}" placeholder="Nombre" aria-label="${XM_T[t].n}, jugador ${j + 1}">`).join('')}</div>`;
   xmShow(`<div class="qi-card"><div class="qi-logo">📢 KLAXON DE NAVIDAD</div>
     <div class="xm-teams">${col(0)}${col(1)}</div>
-    <div class="qi-row"><button class="qi-btn ghost" onclick="xmMix()">🎲 Mezclar equipos</button>${[0, 1].map(g => `<button class="qi-btn ghost xm-g ${xmGame() === g ? 'on' : ''}" onclick="xmPickGame(${g})">Juego ${g + 1}${(state.xmPlayed || []).includes(g) ? ' ✓' : ''}</button>`).join('')}</div>
+    <div class="qi-row"><button class="qi-btn ghost" onclick="xmMix()">🎲 Mezclar equipos</button>${[2, 0, 1].filter(g => XM_GAMES[g].length).map(g => `<button class="qi-btn ghost xm-g ${xmGame() === g ? 'on' : ''}" data-g="${g}" onclick="xmPickGame(${g})">${g === 2 ? '✨ Nuevas' : 'Juego ' + (g + 1)}${xmLeft(g).length ? ` (${xmLeft(g).length})` : ' ✓'}</button>`).join('')}</div>
     <div class="qi-rules"><div><b>+10</b> respuesta correcta</div><div class="neg"><b>−10</b> la respuesta obvia 📢</div><div><b>❄️ ×2</b> una vez por equipo</div></div>
     <div class="qi-hint">Cada equipo habla en secreto. A la de tres, los capitanes enseñan 1, 2, 3 o 4 dedos.</div>
     <button class="qi-btn big" onclick="xmStart()">¡Empezar! ▶</button></div>`);
 }
-const xmGame = () => state.xmGame ?? 0;
-function xmPickGame(g) { state.xmGame = g; document.querySelectorAll('.xm-g').forEach((b, i) => b.classList.toggle('on', i === g)); qiSound('pop'); }
+const xmGame = () => xmSel ?? ([2, 0, 1].find(g => xmLeft(g).length) ?? 0);
+function xmPickGame(g) { xmSel = g; document.querySelectorAll('.xm-g').forEach(b => b.classList.toggle('on', +b.dataset.g === g)); qiSound('pop'); }
 const xmInputs = () => [...document.querySelectorAll('.xm-team input')];
 function xmMix() { const i = xmInputs(), v = shuffle(i.map(x => x.value)); i.forEach((x, k) => { x.value = v[k]; }); qiSound('pop'); }
 function xmStart() {
   const v = xmInputs().map(x => x.value.trim()); state.xmNames = v; save();
-  const Q = XM_GAMES[xmGame()], last = Q.length - 1;
+  const Q = xmLeft(xmGame()).length ? xmLeft(xmGame()) : XM_GAMES[xmGame()], last = Q.length - 1;
   xm = { teams: [0, 1].map(t => ({ names: v.slice(t * 3, t * 3 + 3).filter(Boolean), score: 0, joker: true })), qs: shuffle(Q.slice(0, last)).concat(Q[last]), n: -1 };
   document.documentElement.requestFullscreen?.().catch(() => {});
   xmNext();
 }
-const xmHead = () => `<div class="xm-head"><span class="t0">🦌 ${xm.teams[0].score}</span><small>${xm.n + 1} de ${xm.qs.length}</small><span class="t1">${xm.teams[1].score} 🐧</span></div>`;
+const xmHead = () => `<div class="xm-head"><span class="t0">${XM_T[0].e} ${xm.teams[0].score}</span><small>${xm.n + 1} de ${xm.qs.length}</small><span class="t1">${xm.teams[1].score} ${XM_T[1].e}</span></div>`;
 function xmNext() {
   if (++xm.n >= xm.qs.length) return xmFinal();
   const q = xm.qs[xm.n]; xm.opts = shuffle([0, 1, 2, 3]); xm.pick = [null, null]; xm.x2 = [false, false];
@@ -124,7 +132,7 @@ function xmQuestion(q) {
   xmShow(`<div>${xmHead()}${last ? '<div class="xm-last">¡Última pregunta! Vale doble</div>' : ''}
     <div class="qi-q">${q.e} ${qiE(q.q)}</div><div class="qi-qes">${qiE(q.en)}</div>
     <div class="xm-opts">${xm.opts.map((o, i) => `<div><b>${i + 1}</b>${qiE(q.o[o])}</div>`).join('')}</div>
-    <div class="xm-act" id="xm-act"><div class="qi-hint">Capitanes: 🦌 <b>${cap(0)}</b> contra 🐧 <b>${cap(1)}</b></div>
+    <div class="xm-act" id="xm-act"><div class="qi-hint">Capitanes: ${XM_T[0].e} <b>${cap(0)}</b> contra ${XM_T[1].e} <b>${cap(1)}</b></div>
       <button class="qi-btn big" onclick="xmCount()">3, 2, 1… ¡dedos! ✋</button></div></div>`);
 }
 function xmCount() {
@@ -145,7 +153,7 @@ function xmPicks() {
 function xmPick(t, i) { xm.pick[t] = i; qiSound('pop'); xmPicks(); }
 function xmX2(t) { xm.x2[t] = !xm.x2[t]; qiSound('pop'); xmPicks(); }
 function xmReveal() {
-  if (xm.done === xm.n) return; xm.done = xm.n;
+  if (xm.done === xm.n) return; xm.done = xm.n; if (!xmSeen(xm.qs[xm.n])) { state.xmSeen = (state.xmSeen || []).concat(xm.qs[xm.n].e); save(); }
   const g = xm, q = xm.qs[xm.n], last = xm.n === xm.qs.length - 1;
   xm.delta = [0, 1].map(t => { const o = xm.opts[xm.pick[t]], m = (last ? 2 : 1) * (xm.x2[t] ? 2 : 1); if (xm.x2[t]) xm.teams[t].joker = false; const d = (o === 0 ? 10 : o === 1 ? -10 : 0) * m; xm.teams[t].score += d; return d; });
   const hit = [0, 1].filter(t => xm.delta[t] < 0);
@@ -169,11 +177,11 @@ function xmFilm() {
 }
 function xmFinal() {
   const [a, b] = xm.teams.map(t => t.score), w = a === b ? -1 : a > b ? 0 : 1; qiSound('fanfare');
-  const g = xmGame(); if (!(state.xmPlayed || []).includes(g)) { state.xmPlayed = (state.xmPlayed || []).concat(g); state.xmGame = g ? 0 : 1; save(); }   // offer the other game next
+  xmSel = null;
   const mail = window.openLetter && (state.letters || []).some(l => l.delivered && !l.signed);
   const who = w < 0 ? '' : xm.teams[w].names.map(qiE).join(', ');
-  xmShow(`<div><div class="qi-logo">${w < 0 ? '🤝 ¡Empate!' : `🏆 ${XM_T[w].n} ${XM_T[w].e}`}</div>
-    ${who ? `<div class="qi-sub">¡Bravo, ${who}!</div>` : ''}<div class="xm-deltas big"><span class="t0">🦌 ${a}</span><span class="t1">🐧 ${b}</span></div>
+  xmShow(`<div><div class="qi-logo">${w < 0 ? '🤝 ¡Empate!' : `¡Ganan los ${XM_T[w].n}! ${XM_T[w].e}`}</div>
+    ${who ? `<div class="qi-sub">¡Bravo, ${who}!</div>` : ''}<div class="xm-deltas big"><span class="t0">${XM_T[0].e} ${a}</span><span class="t1">${XM_T[1].e} ${b}</span></div>
     <div class="qi-hint">${w < 0 ? 'Toca abrazo de toda la familia.' : 'El otro equipo elige el próximo villancico… ¡y lo cantáis todos!'}</div>
     ${mail ? `<button class="qi-btn big" onclick="qiClose();openLetter()">💌 ¡Ha llegado una carta!</button>` : ''}
     <div class="qi-row"><button class="qi-btn ${mail ? 'ghost' : 'big'}" onclick="openXmas()">Otra partida 🎲</button><button class="qi-btn ghost" onclick="qiClose()">Salir</button></div></div>`);
@@ -190,10 +198,10 @@ function xmFinal() {
   .xm .qi-logo{font-size:clamp(32px,5.2vw,84px)}.xm .qi-q{font-size:clamp(24px,3.5vw,58px);padding:2.4vh 3vw}.xm .qi-qes{font-size:clamp(15px,1.6vw,26px)}
   .xm .qi-trap{font-size:clamp(46px,9vw,150px)}.xm .qi-ans{font-size:clamp(36px,6vw,100px)}.xm .qi-card{display:flex;flex-direction:column;align-items:center;gap:min(2vh,16px)}
   .xm-teams{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;max-width:820px}
-  .xm-team{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:20px;background:#a61e2b}.xm-team.t1{background:#1864ab}
+  .xm-team{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:20px;background:#1864ab}.xm-team.t1{background:#a61e2b}
   .xm-tn{font-weight:900;font-size:clamp(17px,2vw,30px)}.xm-team input{width:100%;min-width:0;border:0;border-radius:12px;padding:10px 12px;font:800 clamp(16px,1.6vw,24px) 'Nunito',sans-serif;color:#12284c;text-align:center}
   .xm-head{display:flex;align-items:center;justify-content:center;gap:18px;font-weight:900;font-size:clamp(20px,2.4vw,38px)}.xm-head small{font-size:.65em;opacity:.85}
-  .xm-head span,.xm-deltas span{padding:4px 18px;border-radius:50px;background:#a61e2b;white-space:nowrap}.xm-head .t1,.xm-deltas .t1{background:#1864ab}
+  .xm-head span,.xm-deltas span{padding:4px 18px;border-radius:50px;background:#1864ab;white-space:nowrap}.xm-head .t1,.xm-deltas .t1{background:#a61e2b}
   .xm-last{font-weight:900;color:#FFD43B;font-size:clamp(18px,2vw,32px)}
   .xm-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:1100px}
   .xm-opts div{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:18px;background:#ffffff1f;font-weight:800;font-size:clamp(17px,2.2vw,36px);line-height:1.15;text-align:left}
@@ -201,7 +209,7 @@ function xmFinal() {
   .xm-act{display:flex;flex-direction:column;align-items:center;gap:12px;min-height:150px;justify-content:center}
   .xm-rows{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
   @media(min-width:900px) and (max-height:820px){#qi-root.xm{padding-top:66px;padding-bottom:8px}#qi-root.xm>div{gap:10px}.xm .qi-q{font-size:clamp(22px,2.7vw,40px);padding:1.8vh 3vw}.xm-opts div{padding:8px 16px;font-size:clamp(17px,1.9vw,28px)}.xm-act{min-height:135px}}
-  .xm-row{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:18px;background:#a61e2b;font-size:clamp(20px,2.2vw,34px)}.xm-row.t1{background:#1864ab}
+  .xm-row{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:18px;background:#1864ab;font-size:clamp(20px,2.2vw,34px)}.xm-row.t1{background:#a61e2b}
   .xm-row button{min-width:46px;height:46px;border:0;border-radius:12px;background:#ffffff38;color:#fff;font:900 20px 'Nunito',sans-serif;cursor:pointer}.xm-row button.on{background:#FFD43B;color:#12284c}.xm-row .x2{padding:0 10px;font-size:16px}
   .xm-hit,.xm-deltas{font-weight:900;font-size:clamp(22px,3vw,48px)}.xm-deltas{display:flex;gap:16px}.xm-deltas.big{font-size:clamp(30px,5vw,80px)}
   .xm button:focus-visible,.xm-open:focus-visible{outline:3px solid #74c0fc;outline-offset:2px}
