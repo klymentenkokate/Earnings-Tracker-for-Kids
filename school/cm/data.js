@@ -6815,5 +6815,279 @@ schoolRegister({"id": "cm", "name": "Conocimiento del medio", "emoji": "🌍", "
 "min": 10,
 "pay": 0.08,
 "subjectShort": "Medio"
+},
+{
+"id": "cm-u6-l4",
+"unit": 6,
+"label": "Lección 4",
+"title": "Unicelulares y pluricelulares",
+"pages": "",
+"icon": "🦠",
+"intro": "**¿Se puede vivir con una sola célula?** Primero mira el vídeo y luego practica.\n\n- **Unicelulares** («uni» = uno): una sola célula lo hace todo. Bacterias, amebas, paramecios, levaduras.\n- **Pluricelulares** («pluri» = varios): muchas células que trabajan en equipo. Animales, plantas y setas.\n- En los pluricelulares las células están **especializadas**: cada una tiene su trabajo.\n\n**Truco del día:** tu cuerpo es un equipo de fútbol de unos **30 billones** de jugadores ⚽.",
+"sections": [
+{
+"title": "¿Una o muchas?",
+"icon": "🔢",
+"from": 0,
+"n": 7
+},
+{
+"title": "Una célula que lo hace todo",
+"icon": "☝️",
+"from": 7,
+"n": 4
+},
+{
+"title": "Células especializadas",
+"icon": "🛠️",
+"from": 11,
+"n": 5
+},
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 16,
+"n": 5
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "Una bacteria es un ser vivo…",
+"opts": [
+"unicelular",
+"pluricelular"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Un delfín es un ser vivo…",
+"opts": [
+"unicelular",
+"pluricelular"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Una ameba es un ser vivo…",
+"opts": [
+"unicelular",
+"pluricelular"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Un pino es un ser vivo…",
+"opts": [
+"unicelular",
+"pluricelular"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Una hormiga es un ser vivo…",
+"opts": [
+"unicelular",
+"pluricelular"
+],
+"a": 1,
+"keep": true,
+"why": "Es pequeña, pero está hecha de **muchísimas** células."
+},
+{
+"t": "choice",
+"q": "Una levadura es un ser vivo…",
+"opts": [
+"unicelular",
+"pluricelular"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿Qué quiere decir «uni» en la palabra unicelular?",
+"opts": [
+"uno",
+"varios",
+"pequeño"
+],
+"a": 0
+},
+{
+"t": "order",
+"q": "Ordena cómo come una ameba:",
+"words": [
+"nota la comida",
+"estira dos brazos",
+"la rodea",
+"se la come"
+],
+"a": [
+"nota la comida estira dos brazos la rodea se la come"
+]
+},
+{
+"t": "choice",
+"q": "¿Cómo se reproduce una ameba?",
+"opts": [
+"se divide en dos",
+"pone huevos",
+"echa semillas"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Un ser unicelular hace las tres funciones vitales.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true,
+"why": "Nutrición, relación y reproducción, ¡con **una sola** célula!"
+},
+{
+"t": "choice",
+"q": "Una célula de tu piel podría vivir sola en una charca.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "Está **especializada** y necesita al resto del cuerpo."
+},
+{
+"t": "match",
+"q": "Une cada célula con su trabajo:",
+"pairs": [
+[
+"neurona",
+"lleva mensajes"
+],
+[
+"glóbulo rojo",
+"lleva oxígeno"
+],
+[
+"célula muscular",
+"se encoge y se estira"
+],
+[
+"célula de la piel",
+"protege"
+]
+]
+},
+{
+"t": "choice",
+"q": "Chutas un balón. ¿Qué células de tu pierna se encogen y se estiran?",
+"opts": [
+"la neurona",
+"el glóbulo rojo",
+"la célula muscular",
+"la célula de la piel"
+],
+"a": 2,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿Qué célula es larga para mandar mensajes lejos?",
+"opts": [
+"la neurona",
+"el glóbulo rojo",
+"la célula muscular",
+"la célula de la piel"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Escucha y di qué célula es:",
+"opts": [
+"la neurona",
+"el glóbulo rojo",
+"la célula muscular",
+"la célula de la piel"
+],
+"a": 1,
+"au": "au/c0098df3891085ae.mp3"
+},
+{
+"t": "type",
+"q": "Si una célula se dedica a un trabajo concreto, decimos que está…",
+"a": [
+"especializada"
+]
+},
+{
+"t": "choice",
+"q": "¿Cuántas células tienes, más o menos?",
+"opts": [
+"unos 30 billones",
+"unas 30",
+"unas 3.000"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Por qué sube la masa del pan?",
+"opts": [
+"porque las levaduras sueltan burbujas de gas",
+"porque tiene mucha sal",
+"porque la masa respira"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Quién convierte la leche en yogur?",
+"opts": [
+"unas bacterias buenas",
+"las amebas",
+"las neuronas"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué es la Valonia?",
+"opts": [
+"un alga de una sola célula gigante",
+"una medusa",
+"una canica de cristal"
+],
+"a": 0
+},
+{
+"t": "num",
+"q": "¿Cuántos centímetros puede llegar a medir la Valonia?",
+"a": [
+5
+],
+"unit": "cm"
+}
+],
+"pagesLabel": "Tema 6",
+"film": {
+"src": "films/ch64-unicelulares-y-pluricelulares-v1.mp4",
+"dur": 150.6
+},
+"min": 10,
+"pay": 0.08,
+"subjectShort": "Medio"
 }
 ]);
