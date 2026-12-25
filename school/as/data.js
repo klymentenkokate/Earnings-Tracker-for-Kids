@@ -1908,6 +1908,167 @@ schoolRegister({"id": "as", "name": "Astrofísica", "emoji": "🔭", "book": "As
 "subjectShort": "Astro"
 },
 {
+"id": "as-u3-l7",
+"unit": 3,
+"label": "Pregunta 7",
+"title": "¿Por qué vienen astrónomos a Tenerife?",
+"pages": "",
+"icon": "🏔️",
+"intro": "**¿Sabías que vives en uno de los mejores sitios del mundo para mirar el cielo?**\n\n• **Secreto 1: la altura.** El **Observatorio del Teide** está a **2390 metros**. Muchos días, las nubes se quedan abajo, como un mar.\n• **Secreto 2: el aire tranquilo.** Si el aire se mueve mucho, los planetas tiemblan en el telescopio.\n• **Secreto 3: la oscuridad.** Una ley de 1988, la **Ley del Cielo**, protege el cielo de Canarias.\n\n⭐ **Teide 1:** es una **enana marrón**, algo entre un planeta y una estrella. Fue la primera que se confirmó en la historia. La vieron desde el Observatorio del Teide, y la anunciaron en **1995**.\n\n🔭 **Busca las Pléyades**\n• **Viernes 5 de febrero, a las 22:00**, mira hacia el **oeste** y muy arriba.\n• Verás un grupito de estrellas muy juntas. Primero **cuéntalas sin telescopio**. ¿Seis? ¿Siete?\n• Después míralas con el **ocular de menos aumento**. ¡Aparecen muchas más!\n• Teide 1 está ahí, pero brilla tan poco que hace falta un telescopio muy grande.\n• **¿Nubes?** Prueba el sábado 6 de febrero. ¡Esa noche también toca el agujero negro!\n\n🧪 **Truco de astrónomo:** apaga las luces y espera **veinte minutos** a oscuras. Tus ojos se acostumbran y verás muchas más estrellas.\n\n💬 **Para contar en la cena:** «Hay una enana marrón que se llama Teide 1. ¡Y la descubrieron desde nuestra isla!».\n\n**Regla de oro:** **nunca** mires al Sol, ni con el telescopio **ni con el buscador**. ☀️🚫",
+"sections": [
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 0,
+"n": 4
+},
+{
+"title": "Piensa como un científico",
+"icon": "🧠",
+"from": 4,
+"n": 4
+},
+{
+"title": "Prepárate para el 5 de febrero",
+"icon": "🔭",
+"from": 8,
+"n": 4
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "¿Dónde quedan las nubes muchos días?",
+"opts": [
+"debajo del observatorio",
+"encima del observatorio",
+"dentro de los telescopios"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué pasa cuando el aire se mueve mucho?",
+"opts": [
+"los planetas tiemblan en el telescopio",
+"los planetas se apagan",
+"el telescopio vuela"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Cómo llaman a la ley que protege el cielo de Canarias?",
+"opts": [
+"la Ley del Cielo",
+"la Ley de la Luna",
+"la Ley del Mar"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué es Teide 1?",
+"opts": [
+"una enana marrón",
+"un volcán",
+"un telescopio"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué es una enana marrón?",
+"opts": [
+"algo entre un planeta y una estrella",
+"una estrella muy grande",
+"una luna de Júpiter"
+],
+"a": 0,
+"why": "Pesa mucho **más que un planeta**, pero **no llega a ser una estrella**."
+},
+{
+"t": "choice",
+"q": "Con muchas farolas encendidas se ven más estrellas.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "La luz de las farolas **esconde** las estrellas más débiles."
+},
+{
+"t": "num",
+"q": "La Ley del Cielo es de **1988**. Teide 1 se anunció en **1995**. ¿Cuántos años pasaron?",
+"a": [
+7
+],
+"why": "1995 − 1988 = **7** años."
+},
+{
+"t": "choice",
+"q": "¿Por qué esperas a oscuras antes de mirar?",
+"opts": [
+"porque los ojos se acostumbran y ven más",
+"porque las estrellas tienen sueño",
+"porque el telescopio se enfría y encoge"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Hacia dónde mirarás?",
+"opts": [
+"hacia el oeste, muy arriba",
+"hacia el mar, muy abajo",
+"hacia el Sol"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué harás primero?",
+"opts": [
+"contar las estrellas sin telescopio",
+"encender una linterna",
+"irme a dormir"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Con el telescopio verás más estrellas en las Pléyades que sin él.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true,
+"why": "El telescopio recoge **mucha más luz** que tu ojo."
+},
+{
+"t": "choice",
+"q": "Escucha la frase. ¿De qué habla?",
+"opts": [
+"de las Pléyades",
+"de la Luna",
+"del Teide"
+],
+"a": 0,
+"au": "au/33ddb6b6c5644d5b.mp3"
+}
+],
+"pagesLabel": "Tema 3",
+"film": {
+"src": "films/ch37-astronomos-tenerife.mp4",
+"dur": 93.6
+},
+"min": 6,
+"pay": 0.05,
+"subjectShort": "Astro"
+},
+{
 "id": "as-u3-l8",
 "unit": 3,
 "label": "Pregunta 8",
