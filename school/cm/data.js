@@ -10425,5 +10425,287 @@ schoolRegister({"id": "cm", "name": "Conocimiento del medio", "emoji": "🌍", "
 "min": 10,
 "pay": 0.08,
 "subjectShort": "Medio"
+},
+{
+"id": "cm-u9-l2",
+"unit": 9,
+"label": "Lección 2",
+"title": "Sólido, líquido y gas",
+"pages": "",
+"icon": "🧊",
+"intro": "**¿De dónde sale el agua que moja una lata fría?** Primero mira el vídeo y luego practica.\n\n- **Sólido**: tiene su propia forma · **líquido**: toma la forma del vaso · **gas**: ocupa todo el sitio.\n- Con **calor** 🔥: **fusión** (sólido → líquido) y **vaporización** (líquido → gas).\n- Con **frío** ❄️: **condensación** (gas → líquido) y **solidificación** (líquido → sólido).\n- **Sublimación**: de sólido a gas, sin ser líquido.\n\n**Truco del día:** solidi-ficación, «hacerse **sólido**». ¡El nombre ya te lo dice!",
+"sections": [
+{
+"title": "¿En qué estado está?",
+"icon": "🔎",
+"from": 0,
+"n": 6
+},
+{
+"title": "Los cambios de estado",
+"icon": "🔥",
+"from": 6,
+"n": 6
+},
+{
+"title": "Piénsalo bien",
+"icon": "🤔",
+"from": 12,
+"n": 5
+},
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 17,
+"n": 5
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "El zumo de naranja es un…",
+"opts": [
+"sólido",
+"líquido",
+"gas"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Una piedra es un…",
+"opts": [
+"sólido",
+"líquido",
+"gas"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "El aire de un globo es un…",
+"opts": [
+"sólido",
+"líquido",
+"gas"
+],
+"a": 2,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Escucha y di qué soy:",
+"opts": [
+"sólido",
+"líquido",
+"gas"
+],
+"a": 1,
+"au": "au/53c5abc3f43946e9.mp3"
+},
+{
+"t": "choice",
+"q": "Escucha y di qué soy:",
+"opts": [
+"sólido",
+"líquido",
+"gas"
+],
+"a": 2,
+"au": "au/72132b4940f6d285.mp3"
+},
+{
+"t": "match",
+"q": "Une cada estado con sus partículas:",
+"pairs": [
+[
+"sólido",
+"juntas y casi quietas"
+],
+[
+"líquido",
+"resbalan unas sobre otras"
+],
+[
+"gas",
+"sueltas y muy separadas"
+]
+]
+},
+{
+"t": "choice",
+"q": "Un helado se derrite al sol:",
+"opts": [
+"fusión",
+"vaporización",
+"condensación",
+"solidificación"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "El espejo del baño se empaña:",
+"opts": [
+"fusión",
+"vaporización",
+"condensación",
+"solidificación"
+],
+"a": 2,
+"keep": true,
+"why": "El **vapor** toca el espejo frío y se hace agua."
+},
+{
+"t": "choice",
+"q": "Metes agua en el congelador y se hace hielo:",
+"opts": [
+"fusión",
+"vaporización",
+"condensación",
+"solidificación"
+],
+"a": 3,
+"keep": true
+},
+{
+"t": "choice",
+"q": "El agua de la olla hierve y se va:",
+"opts": [
+"fusión",
+"vaporización",
+"condensación",
+"solidificación"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "type",
+"q": "El paso de sólido a gas, sin ser líquido, se llama…",
+"a": [
+"sublimación",
+"la sublimación"
+]
+},
+{
+"t": "choice",
+"q": "¿Qué cambios necesitan calor?",
+"opts": [
+"fusión y vaporización",
+"condensación y solidificación",
+"ninguno"
+],
+"a": 0
+},
+{
+"t": "num",
+"q": "Al nivel del mar, ¿a cuántos grados hierve el agua?",
+"a": [
+100
+],
+"unit": "°C"
+},
+{
+"t": "num",
+"q": "¿A cuántos grados se congela?",
+"a": [
+0
+],
+"unit": "°C"
+},
+{
+"t": "choice",
+"q": "La ropa tendida se seca porque el agua hierve.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "No hierve: se **evapora** poco a poco."
+},
+{
+"t": "choice",
+"q": "Cuando el hielo se derrite, sigue siendo agua.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿Por qué no se mete una botella de cristal llena de agua en el congelador?",
+"opts": [
+"al congelarse ocupa más y se rompe",
+"el agua desaparece",
+"el cristal se derrite"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿De dónde salen las gotas de la lata?",
+"opts": [
+"del vapor de agua del aire",
+"de dentro de la lata",
+"de la mano"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "En lo alto del Teide, el agua hierve…",
+"opts": [
+"antes, a unos 88 grados",
+"después, a unos 150 grados",
+"nunca"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿De qué está hecho el hielo seco?",
+"opts": [
+"de dióxido de carbono",
+"de agua con sal",
+"de cristal"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Por qué flota el hielo?",
+"opts": [
+"es menos denso que el agua",
+"es más denso que el agua",
+"porque está frío"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué hace el hielo en un lago en invierno?",
+"opts": [
+"lo tapa como una manta",
+"se va al fondo",
+"calienta el aire"
+],
+"a": 0
+}
+],
+"pagesLabel": "Tema 9",
+"film": {
+"src": "films/ch92-los-estados-de-la-materia-v1.mp4",
+"dur": 140.9
+},
+"min": 11,
+"pay": 0.09,
+"subjectShort": "Medio"
 }
 ]);
