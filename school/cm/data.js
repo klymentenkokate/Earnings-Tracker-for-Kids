@@ -8221,5 +8221,276 @@ schoolRegister({"id": "cm", "name": "Conocimiento del medio", "emoji": "🌍", "
 "min": 10,
 "pay": 0.08,
 "subjectShort": "Medio"
+},
+{
+"id": "cm-u7-l4",
+"unit": 7,
+"label": "Lección 4",
+"title": "Los animales invertebrados",
+"pages": "",
+"icon": "🐙",
+"intro": "**¿La araña es un insecto?** Primero mira el vídeo y luego practica.\n\n- Los **invertebrados** no tienen columna ni huesos. Son unos **95 de cada 100** especies de animales.\n- **Artrópodos**: insectos (6 patas), arácnidos (8 patas), crustáceos y miriápodos. Llevan **exoesqueleto**.\n- **Moluscos**: cuerpo blando, muchos con concha · **gusanos** · **medusas**, **esponjas**, **estrellas** y **erizos** de mar.\n\n**Truco del día:** ¡**cuenta las patas**! 6 = insecto, 8 = arácnido 🕷️.",
+"sections": [
+{
+"title": "Cuenta las patas",
+"icon": "🕷️",
+"from": 0,
+"n": 7
+},
+{
+"title": "¿De qué grupo es?",
+"icon": "🐌",
+"from": 7,
+"n": 5
+},
+{
+"title": "Piénsalo bien",
+"icon": "🤔",
+"from": 12,
+"n": 5
+},
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 17,
+"n": 5
+}
+],
+"items": [
+{
+"t": "num",
+"q": "¿Cuántas patas tiene un insecto?",
+"a": [
+6
+]
+},
+{
+"t": "num",
+"q": "¿Cuántas patas tiene una araña?",
+"a": [
+8
+]
+},
+{
+"t": "choice",
+"q": "Un escorpión es un…",
+"opts": [
+"insecto",
+"arácnido",
+"crustáceo",
+"miriápodo"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Una mariposa es un…",
+"opts": [
+"insecto",
+"arácnido",
+"crustáceo",
+"miriápodo"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Un cangrejo es un…",
+"opts": [
+"insecto",
+"arácnido",
+"crustáceo",
+"miriápodo"
+],
+"a": 2,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Un ciempiés es un…",
+"opts": [
+"insecto",
+"arácnido",
+"crustáceo",
+"miriápodo"
+],
+"a": 3,
+"keep": true
+},
+{
+"t": "num",
+"q": "Hay 3 hormigas y 2 arañas. ¿Cuántas patas suman?",
+"a": [
+34
+],
+"why": "3 × 6 = 18 y 2 × 8 = 16. En total, **34**."
+},
+{
+"t": "match",
+"q": "Une cada animal con su grupo:",
+"pairs": [
+[
+"caracol",
+"molusco"
+],
+[
+"abeja",
+"artrópodo"
+],
+[
+"lombriz",
+"gusano"
+]
+]
+},
+{
+"t": "choice",
+"q": "¿En qué grupo son TODOS moluscos?",
+"opts": [
+"mejillón, pulpo, caracol",
+"cangrejo, almeja, gamba",
+"lombriz, caracol, medusa"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Cuál de estos es un invertebrado?",
+"opts": [
+"la medusa",
+"la sardina",
+"la rana"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Cuál de estos NO es un invertebrado?",
+"opts": [
+"la serpiente",
+"la lombriz",
+"el erizo de mar"
+],
+"a": 0,
+"why": "La serpiente tiene **columna vertebral**: es un reptil."
+},
+{
+"t": "choice",
+"q": "Escucha y di qué animal es:",
+"opts": [
+"una esponja",
+"una estrella de mar",
+"un pulpo"
+],
+"a": 0,
+"au": "au/3dbb089315ec2888.mp3"
+},
+{
+"t": "type",
+"q": "¿Cómo se llama la armadura que llevan por fuera los artrópodos?",
+"a": [
+"exoesqueleto",
+"el exoesqueleto"
+]
+},
+{
+"t": "choice",
+"q": "¿Por qué hacen la muda?",
+"opts": [
+"porque su armadura no crece",
+"porque tienen calor",
+"porque se aburren"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Hay más especies de vertebrados que de invertebrados.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "Unas **95 de cada 100** son invertebradas."
+},
+{
+"t": "choice",
+"q": "La lombriz ayuda a la tierra haciendo túneles.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Encuentras un bicho con 6 patas y 2 antenas. ¿Qué es?",
+"opts": [
+"un insecto",
+"un arácnido",
+"un molusco"
+],
+"a": 0
+},
+{
+"t": "num",
+"q": "¿Cuántos corazones tiene un pulpo?",
+"a": [
+3
+]
+},
+{
+"t": "choice",
+"q": "¿De qué color es la sangre del pulpo?",
+"opts": [
+"azul",
+"roja",
+"verde"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué es lo único duro del cuerpo del pulpo?",
+"opts": [
+"el pico",
+"la cabeza",
+"los brazos"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Con qué caminan las estrellas de mar?",
+"opts": [
+"con cientos de pies diminutos",
+"con dos patas largas",
+"con aletas"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿De qué están hechas casi del todo las medusas?",
+"opts": [
+"de agua",
+"de arena",
+"de hueso"
+],
+"a": 0
+}
+],
+"pagesLabel": "Tema 7",
+"film": {
+"src": "films/ch74-los-animales-invertebrados-v1.mp4",
+"dur": 134.3
+},
+"min": 11,
+"pay": 0.09,
+"subjectShort": "Medio"
 }
 ]);
