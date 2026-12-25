@@ -8492,5 +8492,259 @@ schoolRegister({"id": "cm", "name": "Conocimiento del medio", "emoji": "🌍", "
 "min": 11,
 "pay": 0.09,
 "subjectShort": "Medio"
+},
+{
+"id": "cm-u7-l5",
+"unit": 7,
+"label": "Lección 5",
+"title": "Hongos, protoctistas y moneras · repaso",
+"pages": "",
+"icon": "🍄",
+"intro": "**¿Cuál es uno de los seres vivos más grandes del mundo?** Primero mira el vídeo y luego practica.\n\n- La **seta** es solo una parte del **hongo**: suelta **esporas**. Debajo está el **micelio**, que absorbe el alimento.\n- Las **algas** son protoctistas: hacen la fotosíntesis, pero no tienen raíces ni flores.\n- Casi todas las **bacterias** son inofensivas o nos ayudan. Las dañinas se paran con **agua y jabón**.\n\n**Importante:** las setas del campo se miran, ¡**no se tocan ni se comen**! 🚫\n\n**Y además, repaso** de todo el Tema 7. ¡Tú puedes! 💪",
+"sections": [
+{
+"title": "Hongos, algas y bacterias",
+"icon": "🍄",
+"from": 0,
+"n": 7
+},
+{
+"title": "Repaso: los cinco reinos",
+"icon": "🔁",
+"from": 7,
+"n": 7
+},
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 14,
+"n": 5
+}
+],
+"items": [
+{
+"t": "match",
+"q": "Une cada palabra con lo que es:",
+"pairs": [
+[
+"seta",
+"la parte que suelta esporas"
+],
+[
+"micelio",
+"la red de hilos bajo tierra"
+],
+[
+"esporas",
+"polvito del que nacen hongos nuevos"
+]
+]
+},
+{
+"t": "choice",
+"q": "Las levaduras del pan son del reino de los…",
+"opts": [
+"hongos",
+"protoctistas",
+"moneras"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Un alga es del reino de los…",
+"opts": [
+"hongos",
+"protoctistas",
+"moneras"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Las bacterias del yogur son del reino de las…",
+"opts": [
+"hongos",
+"protoctistas",
+"moneras"
+],
+"a": 2,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Ves una seta roja preciosa en el bosque. ¿Qué haces?",
+"opts": [
+"la miro sin tocarla",
+"la pruebo un poquito",
+"me la llevo a casa"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Todas las bacterias son malas.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "Casi todas son inofensivas o nos **ayudan**."
+},
+{
+"t": "choice",
+"q": "Las algas tienen raíces y flores.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "Parecen plantas, pero son **protoctistas**."
+},
+{
+"t": "match",
+"q": "Une cada ser vivo con su reino:",
+"pairs": [
+[
+"erizo de mar",
+"animales"
+],
+[
+"musgo",
+"plantas"
+],
+[
+"moho",
+"hongos"
+],
+[
+"paramecio",
+"protoctistas"
+],
+[
+"bacteria",
+"moneras"
+]
+]
+},
+{
+"t": "choice",
+"q": "¿Quién fabrica su propio alimento?",
+"opts": [
+"un rosal",
+"un champiñón",
+"un caracol"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué reino tiene células sin núcleo?",
+"opts": [
+"moneras",
+"hongos",
+"plantas"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué animal es un mamífero?",
+"opts": [
+"el delfín",
+"el tiburón",
+"el pingüino"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué animal es un invertebrado?",
+"opts": [
+"la araña",
+"la rana",
+"el lagarto"
+],
+"a": 0
+},
+{
+"t": "type",
+"q": "El cambio de renacuajo a rana se llama…",
+"a": [
+"metamorfosis",
+"la metamorfosis"
+]
+},
+{
+"t": "type",
+"q": "Las plantas fabrican su alimento con la luz. Eso se llama…",
+"a": [
+"fotosíntesis",
+"la fotosíntesis"
+]
+},
+{
+"t": "choice",
+"q": "¿Cuánto ocupa el hongo gigante de Oregón?",
+"opts": [
+"más de mil campos de fútbol",
+"un campo de fútbol",
+"una habitación"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué medicina salió de un moho?",
+"opts": [
+"la penicilina",
+"el jarabe de miel",
+"una vacuna"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Un liquen son dos seres vivos juntos. ¿Cuáles?",
+"opts": [
+"un hongo y un alga",
+"una planta y un animal",
+"dos bacterias"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué hace el alga en el liquen?",
+"opts": [
+"cocina con la luz del sol",
+"guarda el agua",
+"lo pega a la roca"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Dónde consiguen vivir los líquenes?",
+"opts": [
+"hasta en la lava de un volcán",
+"solo en las macetas",
+"solo dentro de casa"
+],
+"a": 0
+}
+],
+"pagesLabel": "Tema 7",
+"film": {
+"src": "films/ch75-hongos-protoctistas-y-moneras-v1.mp4",
+"dur": 154.0
+},
+"min": 10,
+"pay": 0.08,
+"subjectShort": "Medio"
 }
 ]);
