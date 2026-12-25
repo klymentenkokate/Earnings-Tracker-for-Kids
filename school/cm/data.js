@@ -9014,5 +9014,310 @@ schoolRegister({"id": "cm", "name": "Conocimiento del medio", "emoji": "🌍", "
 "min": 10,
 "pay": 0.08,
 "subjectShort": "Medio"
+},
+{
+"id": "cm-u8-l2",
+"unit": 8,
+"label": "Lección 2",
+"title": "Las cadenas alimentarias",
+"pages": "",
+"icon": "🦅",
+"intro": "**¿De dónde viene la energía del águila?** Primero mira el vídeo y luego practica.\n\n- **Productores**: plantas y algas; fabrican su alimento con la luz.\n- **Consumidores**: comen a otros. **Primarios** → **secundarios** → **terciarios**.\n- **Descomponedores**: hongos y bacterias; convierten los restos en **sales minerales**.\n- Muchas cadenas cruzadas forman una **red alimentaria** 🕸️.\n\n**Truco del día:** la flecha significa «**es comido por**». Así que apunta **al que come**: 🌿 → 🐇 → 🦅",
+"sections": [
+{
+"title": "Ordena la cadena",
+"icon": "🔗",
+"from": 0,
+"n": 5
+},
+{
+"title": "¿Qué trabajo tiene?",
+"icon": "👷",
+"from": 5,
+"n": 6
+},
+{
+"title": "¿Qué comen?",
+"icon": "🍽️",
+"from": 11,
+"n": 5
+},
+{
+"title": "Piénsalo bien",
+"icon": "🤔",
+"from": 16,
+"n": 4
+},
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 20,
+"n": 3
+}
+],
+"items": [
+{
+"t": "order",
+"q": "Ordena la cadena, empezando por el productor:",
+"words": [
+"hierba",
+"conejo",
+"águila"
+],
+"a": [
+"hierba conejo águila"
+]
+},
+{
+"t": "order",
+"q": "Ordena la cadena, empezando por el productor:",
+"words": [
+"planta",
+"saltamontes",
+"lagartija",
+"cernícalo"
+],
+"a": [
+"planta saltamontes lagartija cernícalo"
+]
+},
+{
+"t": "order",
+"q": "Ordena la cadena del mar:",
+"words": [
+"alga",
+"erizo",
+"nutria marina"
+],
+"a": [
+"alga erizo nutria marina"
+]
+},
+{
+"t": "choice",
+"q": "¿Qué cadena está bien escrita?",
+"opts": [
+"lechuga → caracol → pájaro",
+"pájaro → caracol → lechuga",
+"caracol → lechuga → pájaro"
+],
+"a": 0,
+"why": "La flecha apunta **al que come**."
+},
+{
+"t": "choice",
+"q": "¿Quién va siempre en el primer eslabón?",
+"opts": [
+"un productor",
+"un carnívoro",
+"un descomponedor"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Un pino es un…",
+"opts": [
+"productor",
+"consumidor",
+"descomponedor"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Una seta es un…",
+"opts": [
+"productor",
+"consumidor",
+"descomponedor"
+],
+"a": 2,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Un zorro es un…",
+"opts": [
+"productor",
+"consumidor",
+"descomponedor"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Un alga es un…",
+"opts": [
+"productor",
+"consumidor",
+"descomponedor"
+],
+"a": 0,
+"keep": true,
+"why": "Fabrica su alimento con la luz."
+},
+{
+"t": "match",
+"q": "Une cada consumidor con lo que hace:",
+"pairs": [
+[
+"primario",
+"come productores"
+],
+[
+"secundario",
+"se come a los primarios"
+],
+[
+"terciario",
+"se come a los secundarios"
+]
+]
+},
+{
+"t": "type",
+"q": "Los hongos y bacterias que reciclan los restos se llaman…",
+"a": [
+"descomponedores",
+"los descomponedores",
+"descomponedor"
+]
+},
+{
+"t": "choice",
+"q": "Una vaca es un animal…",
+"opts": [
+"herbívoro",
+"carnívoro",
+"omnívoro"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Un tiburón es un animal…",
+"opts": [
+"herbívoro",
+"carnívoro",
+"omnívoro"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Un oso pardo es un animal…",
+"opts": [
+"herbívoro",
+"carnívoro",
+"omnívoro"
+],
+"a": 2,
+"keep": true,
+"why": "Come frutos, raíces, peces, insectos… ¡de todo!"
+},
+{
+"t": "choice",
+"q": "Escucha y di cómo es:",
+"opts": [
+"herbívoro",
+"carnívoro",
+"omnívoro"
+],
+"a": 1,
+"au": "au/30bef8f6d0c9f135.mp3"
+},
+{
+"t": "choice",
+"q": "Los herbívoros son consumidores primarios.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "En un campo desaparecen casi todos los conejos. ¿Qué pasa con las águilas que los comían?",
+"opts": [
+"tienen menos comida",
+"tienen más comida",
+"empiezan a comer hierba"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Y con menos conejos, ¿qué pasa al principio con la hierba?",
+"opts": [
+"crece más",
+"desaparece",
+"se vuelve azul"
+],
+"a": 0
+},
+{
+"t": "num",
+"q": "La hierba tiene 100 de energía. Si pasa una décima parte, ¿cuánta le llega al conejo?",
+"a": [
+10
+],
+"why": "100 : 10 = **10**."
+},
+{
+"t": "choice",
+"q": "En el campo hay más águilas que conejos.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "En cada paso se pierde energía: cada vez hay **menos** animales."
+},
+{
+"t": "choice",
+"q": "¿De dónde viene, al final, la energía del águila?",
+"opts": [
+"del Sol",
+"del viento",
+"de las nubes"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Quién se come al saltamontes?",
+"opts": [
+"la lagartija",
+"el conejo",
+"la vaca"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué pasó en Alaska donde faltaron las nutrias?",
+"opts": [
+"los erizos se comieron casi todas las algas",
+"el mar se congeló",
+"las algas crecieron más"
+],
+"a": 0
+}
+],
+"pagesLabel": "Tema 8",
+"film": {
+"src": "films/ch82-las-cadenas-alimentarias-v1.mp4",
+"dur": 139.5
+},
+"min": 11,
+"pay": 0.09,
+"subjectShort": "Medio"
 }
 ]);
