@@ -1239,6 +1239,176 @@ schoolRegister({"id": "as", "name": "Astrofísica", "emoji": "🔭", "book": "As
 "min": 7,
 "pay": 0.06,
 "subjectShort": "Astro"
+},
+{
+"id": "as-u3-l3",
+"unit": 3,
+"label": "Pregunta 3",
+"title": "¿De qué estás hecho?",
+"pages": "",
+"icon": "🩸",
+"intro": "**Dentro de ti hay algo que se fabricó en una estrella.** ¿Qué crees que es? Piensa una respuesta y compruébala en el vídeo.\n\n• Todo está hecho de **átomos**: piezas tan pequeñas que en una gota de agua hay muchísimas más que estrellas en nuestra galaxia.\n• Al principio del universo casi solo había dos tipos de átomos: **hidrógeno** y **helio**.\n• Casi todos los demás se fabricaron en las **estrellas**: el **hierro** de tu sangre, el **calcio** de tus huesos, el **oxígeno** que respiras.\n\n🔭 **Busca una estrella que un día explotará**\n• **Sábado 9 de enero, a las 21:00**, hacia el **sureste**. Es la misma noche que la Nebulosa de Orión.\n• Busca las **tres estrellas en fila** del Cinturón de Orión. **A la izquierda** hay una estrella brillante y **naranja**: es **Betelgeuse**.\n• Compárala con **Rigel**, la estrella brillante que está **al otro lado** del Cinturón. ¿Ves que Rigel es **blanca azulada**?\n• Las estrellas azules están **más calientes** que las naranjas. ¡Al revés que los grifos!\n• **¿Nubes?** Prueba el domingo 10 de enero, también a las 21:00.\n\n💬 **Para contar en la cena:** «El hierro de mi sangre salió de una estrella que explotó».\n\n**Regla de oro:** **nunca** mires al Sol, ni con el telescopio **ni con el buscador**. ☀️🚫",
+"sections": [
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 0,
+"n": 4
+},
+{
+"title": "Piensa como un científico",
+"icon": "🧠",
+"from": 4,
+"n": 4
+},
+{
+"title": "Prepárate para el 9 de enero",
+"icon": "🔭",
+"from": 8,
+"n": 4
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "¿Por qué es roja la sangre?",
+"opts": [
+"porque lleva hierro",
+"porque está caliente",
+"porque lleva tomate"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué pasa en el corazón de una estrella?",
+"opts": [
+"los átomos chocan, se unen y nacen otros nuevos",
+"los átomos se congelan",
+"no pasa nada"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué es una supernova?",
+"opts": [
+"la explosión de una estrella",
+"una estrella recién nacida",
+"un planeta muy grande"
+],
+"a": 0
+},
+{
+"t": "match",
+"q": "Une cada cosa con el lugar donde está en tu cuerpo:",
+"pairs": [
+[
+"hierro",
+"en la sangre"
+],
+[
+"calcio",
+"en los huesos"
+],
+[
+"oxígeno",
+"en el aire que respiras"
+]
+]
+},
+{
+"t": "order",
+"q": "Ordena la historia, de lo primero a lo último:",
+"words": [
+"solo hay hidrógeno y helio",
+"las estrellas fabrican átomos nuevos",
+"una estrella explota y los lanza al espacio",
+"con ese polvo se forma la Tierra",
+"naces tú"
+],
+"a": [
+"solo hay hidrógeno y helio las estrellas fabrican átomos nuevos una estrella explota y los lanza al espacio con ese polvo se forma la Tierra naces tú"
+]
+},
+{
+"t": "choice",
+"q": "El hierro de tu sangre es más viejo que la Tierra.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true,
+"why": "Se fabricó en estrellas que explotaron **antes** de que existiera la Tierra. ¡Tiene más de **4500 millones de años**!"
+},
+{
+"t": "num",
+"q": "La gente vio la explosión de la Nebulosa del Cangrejo en el año **1054**. ¿Cuántos años habrán pasado en **2027**?",
+"a": [
+973
+],
+"why": "2027 − 1054 = **973** años."
+},
+{
+"t": "choice",
+"q": "La estrella azulada Rigel y la naranja Betelgeuse: ¿cuál está más caliente?",
+"opts": [
+"Rigel, la azulada",
+"Betelgeuse, la naranja",
+"las dos igual"
+],
+"a": 0,
+"why": "En las estrellas, el **azul** es lo más caliente y el **rojo**, lo menos caliente."
+},
+{
+"t": "type",
+"q": "¿Cómo se llama la estrella naranja que un día explotará?",
+"a": [
+"Betelgeuse"
+]
+},
+{
+"t": "choice",
+"q": "¿En qué constelación está?",
+"opts": [
+"en Orión",
+"en la Osa Mayor",
+"en la Luna"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Sabemos qué día explotará?",
+"opts": [
+"no, nadie lo sabe",
+"sí, el 9 de enero",
+"sí, ya ha explotado"
+],
+"a": 0,
+"why": "Quizá tarde unos **cien mil años**. Y está tan lejos que no nos hará ningún daño."
+},
+{
+"t": "choice",
+"q": "Escucha la frase. ¿Qué quiere decir?",
+"opts": [
+"que nuestros átomos salieron de las estrellas",
+"que brillamos por la noche",
+"que hay polvo debajo de la cama"
+],
+"a": 0,
+"au": "au/5ebf43dfdec89151.mp3"
+}
+],
+"pagesLabel": "Tema 3",
+"film": {
+"src": "films/ch33-de-que-estas-hecho.mp4",
+"dur": 113.4
+},
+"min": 7,
+"pay": 0.06,
+"subjectShort": "Astro"
 }
 ]);
 
