@@ -9319,5 +9319,311 @@ schoolRegister({"id": "cm", "name": "Conocimiento del medio", "emoji": "🌍", "
 "min": 11,
 "pay": 0.09,
 "subjectShort": "Medio"
+},
+{
+"id": "cm-u8-l3",
+"unit": 8,
+"label": "Lección 3",
+"title": "Amigos y rivales",
+"pages": "",
+"icon": "🐠",
+"intro": "**¿Por qué el pez payaso vive entre tentáculos que pican?** Primero mira el vídeo y luego practica.\n\n- **Mutualismo**: ganan los dos 😀😀 · **comensalismo**: uno gana y al otro le da igual 😀😐.\n- **Parasitismo**: uno vive a costa del otro 😀😢 · **depredación**: uno caza al otro.\n- **Competencia**: los dos necesitan lo mismo (comida, agua, espacio o luz).\n\n**Truco del día:** pregunta siempre: **¿quién gana?**",
+"sections": [
+{
+"title": "¿Quién gana?",
+"icon": "⚖️",
+"from": 0,
+"n": 6
+},
+{
+"title": "Detective de relaciones",
+"icon": "🕵️",
+"from": 6,
+"n": 5
+},
+{
+"title": "Vivir en grupo",
+"icon": "🐺",
+"from": 11,
+"n": 3
+},
+{
+"title": "Piénsalo bien",
+"icon": "🤔",
+"from": 14,
+"n": 3
+},
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 17,
+"n": 4
+}
+],
+"items": [
+{
+"t": "match",
+"q": "Une cada relación con su pista:",
+"pairs": [
+[
+"mutualismo",
+"ganan los dos"
+],
+[
+"comensalismo",
+"uno gana y al otro le da igual"
+],
+[
+"parasitismo",
+"uno gana y el otro pierde"
+],
+[
+"competencia",
+"los dos necesitan lo mismo"
+]
+]
+},
+{
+"t": "choice",
+"q": "La abeja y la flor:",
+"opts": [
+"mutualismo",
+"comensalismo",
+"parasitismo",
+"depredación",
+"competencia"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "La garrapata y el perro:",
+"opts": [
+"mutualismo",
+"comensalismo",
+"parasitismo",
+"depredación",
+"competencia"
+],
+"a": 2,
+"keep": true
+},
+{
+"t": "choice",
+"q": "El lobo y el ciervo que caza:",
+"opts": [
+"mutualismo",
+"comensalismo",
+"parasitismo",
+"depredación",
+"competencia"
+],
+"a": 3,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Las bellotas de mar y la ballena:",
+"opts": [
+"mutualismo",
+"comensalismo",
+"parasitismo",
+"depredación",
+"competencia"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Dos árboles que buscan la misma luz:",
+"opts": [
+"mutualismo",
+"comensalismo",
+"parasitismo",
+"depredación",
+"competencia"
+],
+"a": 4,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Escucha y di qué relación es:",
+"opts": [
+"mutualismo",
+"comensalismo",
+"parasitismo",
+"depredación",
+"competencia"
+],
+"a": 2,
+"au": "au/9770dca8f2e7c7e8.mp3"
+},
+{
+"t": "choice",
+"q": "Escucha y di qué relación es:",
+"opts": [
+"mutualismo",
+"comensalismo",
+"parasitismo",
+"depredación",
+"competencia"
+],
+"a": 4,
+"au": "au/3f49d1781c73296e.mp3"
+},
+{
+"t": "choice",
+"q": "Escucha y di qué relación es:",
+"opts": [
+"mutualismo",
+"comensalismo",
+"parasitismo",
+"depredación",
+"competencia"
+],
+"a": 0,
+"au": "au/64a7fa426ea8c463.mp3"
+},
+{
+"t": "type",
+"q": "El animal que caza a otro es el depredador. El cazado es la…",
+"a": [
+"presa",
+"la presa"
+]
+},
+{
+"t": "choice",
+"q": "¿Cuál de estos es un parásito?",
+"opts": [
+"la pulga",
+"el león",
+"el girasol"
+],
+"a": 0
+},
+{
+"t": "match",
+"q": "Une cada animal con su grupo:",
+"pairs": [
+[
+"lobos",
+"manada"
+],
+[
+"hormigas",
+"colonia"
+],
+[
+"peces",
+"banco"
+]
+]
+},
+{
+"t": "choice",
+"q": "¿Para qué nadan muchos peces en bancos?",
+"opts": [
+"para despistar al cazador",
+"para dormir más",
+"para calentar el mar"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Los animales de la misma especie también pueden competir.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true,
+"why": "Por ejemplo, por la comida o por el espacio."
+},
+{
+"t": "choice",
+"q": "Si no hubiera depredadores, siempre quedaría hierba para todos.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "Habría demasiadas **presas**, y se la acabarían."
+},
+{
+"t": "choice",
+"q": "¿Por qué crecen tanto los árboles de la selva?",
+"opts": [
+"compiten por la luz",
+"quieren ver el mar",
+"tienen miedo a los monos"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Si desaparecen las abejas, ¿qué les pasa a muchas flores?",
+"opts": [
+"nadie lleva su polen",
+"crecen el doble",
+"echan a volar"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué protege al pez payaso de los tentáculos?",
+"opts": [
+"una capa de moco",
+"un casco",
+"su velocidad"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué hace el pez payaso por la anémona?",
+"opts": [
+"espanta a los peces que la muerden",
+"le canta",
+"le trae arena"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿En qué país vive el pájaro indicador del vídeo?",
+"opts": [
+"Mozambique",
+"Alaska",
+"Suecia"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué se lleva el pájaro indicador?",
+"opts": [
+"la cera",
+"la miel",
+"las flores"
+],
+"a": 0,
+"why": "La **miel** es para las personas."
+}
+],
+"pagesLabel": "Tema 8",
+"film": {
+"src": "films/ch83-amigos-y-rivales-v1.mp4",
+"dur": 144.6
+},
+"min": 10,
+"pay": 0.08,
+"subjectShort": "Medio"
 }
 ]);
