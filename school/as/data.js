@@ -196,5 +196,185 @@ schoolRegister({"id": "as", "name": "Astrofísica", "emoji": "🔭", "book": "As
 "min": 8,
 "pay": 0.07,
 "subjectShort": "Astro"
+},
+{
+"id": "as-u1-l2",
+"unit": 2,
+"label": "Lección 2",
+"title": "Langrenus y la Luna finita",
+"pages": "",
+"icon": "☄️",
+"intro": "**¿Cómo se hace un agujero de 130 kilómetros?** Mira el vídeo y después practica.\n\n• En tu mapa es el **número 149**. Está cerca del borde **derecho** de la Luna, un poco por debajo de la mitad.\n• Un **cráter de impacto** se forma cuando una roca del espacio choca contra el suelo.\n• **En qué fijarte:** la **muralla** redonda, los **escalones** de las paredes y los **picos** del centro.\n\n🔭 **Cuándo verlo desde Tenerife**\n• **Domingo 10 de enero, de 19:00 a 19:45**, hacia el suroeste. ¡Sé puntual! La Luna está baja y se esconde pronto.\n• La Luna será una **sonrisa** finita. Langrenus está en la parte iluminada, cerca de la línea de sombra.\n• **¡Ojo!** En tu mapa está a la derecha, pero esa noche, a simple vista, estará **abajo**. Gira el mapa hasta que coincida.\n• Mira también la parte oscura, a simple vista: brilla un poquito. Es la **luz cenicienta**.\n• **¿Nubes?** Prueba el lunes 11 de enero a las 19:30. Las sombras serán más cortas.\n\n**Regla de oro:** **nunca** apuntes al Sol con el telescopio **ni con el buscador**, ni un segundo. Mira siempre con un adulto, cuando el Sol ya se haya escondido del todo. ☀️🚫",
+"sections": [
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 0,
+"n": 5
+},
+{
+"title": "Búscalo en la Luna",
+"icon": "🔭",
+"from": 5,
+"n": 3
+},
+{
+"title": "La luz cenicienta",
+"icon": "🌍",
+"from": 8,
+"n": 4
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "¿Quién hizo el cráter Langrenus?",
+"opts": [
+"una roca que cayó del espacio",
+"un volcán",
+"un terremoto",
+"el viento"
+],
+"a": 0
+},
+{
+"t": "order",
+"q": "Ordena cómo se forma un cráter grande, como en el vídeo:",
+"words": [
+"la roca choca y explota",
+"se abre un agujero enorme",
+"el centro sube",
+"los bordes resbalan y forman escalones"
+],
+"a": [
+"la roca choca y explota se abre un agujero enorme el centro sube los bordes resbalan y forman escalones"
+]
+},
+{
+"t": "choice",
+"q": "El centro sube después del golpe. ¿A qué se parece?",
+"opts": [
+"a una gota que cae en la leche",
+"a un globo que se pincha",
+"a una vela que se apaga"
+],
+"a": 0
+},
+{
+"t": "num",
+"q": "Langrenus mide 130 km de lado a lado y Tenerife, unos 80 km. ¿Cuántos kilómetros más mide Langrenus?",
+"a": [
+50
+],
+"why": "**130 − 80 = 50** km. ¡La isla cabe dentro!"
+},
+{
+"t": "choice",
+"q": "Langren dibujó un mapa de la Luna y le puso su propio nombre a este cráter.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "match",
+"q": "Une cada parte del cráter con su pista:",
+"pairs": [
+[
+"muralla",
+"el borde redondo y alto"
+],
+[
+"escalones",
+"las paredes que resbalaron"
+],
+[
+"picos",
+"las montañas del centro"
+],
+[
+"suelo",
+"la parte llana de dentro"
+]
+]
+},
+{
+"t": "choice",
+"q": "El 10 de enero, ¿qué forma tendrá la Luna?",
+"opts": [
+"una sonrisa finita",
+"un círculo entero",
+"media Luna exacta"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Esa noche la Luna está baja y se esconde pronto. ¿Qué haces?",
+"opts": [
+"lo preparo todo con un adulto en cuanto se esconde el Sol",
+"espero hasta las 22:00",
+"miro a medianoche"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "La parte oscura de la Luna brilla un poquito. ¿De dónde viene esa luz?",
+"opts": [
+"del Sol, y rebota en la Tierra",
+"de lava caliente",
+"de las farolas de la calle"
+],
+"a": 0,
+"why": "La luz del Sol llega a la Tierra, **rebota** y va hasta la Luna."
+},
+{
+"t": "order",
+"q": "Ordena el viaje de la luz cenicienta:",
+"words": [
+"sale del Sol",
+"rebota en la Tierra",
+"llega a la parte oscura de la Luna",
+"vuelve hasta tus ojos"
+],
+"a": [
+"sale del Sol rebota en la Tierra llega a la parte oscura de la Luna vuelve hasta tus ojos"
+]
+},
+{
+"t": "choice",
+"q": "Escucha y elige de qué habla:",
+"opts": [
+"la luz cenicienta",
+"un cráter",
+"un eclipse"
+],
+"a": 0,
+"au": "au/2bf3b1bd32da8b1c.mp3"
+},
+{
+"t": "type",
+"q": "¿Cómo se llama el agujero que deja una roca del espacio al chocar?",
+"a": [
+"cráter",
+"crater",
+"un cráter",
+"cráter de impacto",
+"un crater",
+"crater de impacto"
+]
+}
+],
+"pagesLabel": "Tema 1",
+"film": {
+"src": "films/ch12-langrenus.mp4",
+"dur": 93.1
+},
+"min": 7,
+"pay": 0.06,
+"subjectShort": "Astro"
 }
 ]);
