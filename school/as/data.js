@@ -1409,6 +1409,168 @@ schoolRegister({"id": "as", "name": "Astrofísica", "emoji": "🔭", "book": "As
 "min": 7,
 "pay": 0.06,
 "subjectShort": "Astro"
+},
+{
+"id": "as-u3-l6",
+"unit": 3,
+"label": "Pregunta 6",
+"title": "¿Y si te acercas a un agujero negro?",
+"pages": "",
+"icon": "🕳️",
+"intro": "**¿Qué crees que hay dentro de un agujero negro?** Los científicos tampoco lo saben todo. ¡Es uno de los grandes misterios que quedan por resolver! Quizá lo resuelvas tú.\n\n• Un **agujero negro** es muchísima materia aplastada en muy poco sitio.\n• Su **gravedad** es tan fuerte que **ni la luz** puede salir. Por eso no se ve: vemos el gas caliente que gira a su alrededor.\n• Muy cerca de él, el **tiempo** pasa más despacio.\n• En el centro de **nuestra galaxia** hay uno que pesa como **cuatro millones de soles**. Está muy lejos de aquí.\n\n🎬 **Un secreto del vídeo:** la forma del agujero negro no es un dibujo inventado. La calculó un ordenador, siguiendo cómo la gravedad dobla cada rayo de luz.\n\n🔭 **Señala un agujero negro con el dedo**\n• **Sábado 6 de febrero, a las 21:00**, hacia el **sureste** y muy arriba.\n• Busca el **Cinturón de Orión**: tres estrellas en fila. Un poco **a su izquierda** hay un agujero negro de verdad. Está a miles de años luz.\n• No verás nada. ¡Pero puedes enseñárselo a tu familia!\n• Y ya que estás ahí, mira otra vez la **Nebulosa de Orión** con el telescopio.\n• **¿Nubes?** Prueba el domingo 7 de febrero, también a las 21:00.\n\n💬 **Para contar en la cena:** «La palabra espaguetización existe. Y no es una receta».\n\n**Regla de oro:** **nunca** mires al Sol, ni con el telescopio **ni con el buscador**. ☀️🚫",
+"sections": [
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 0,
+"n": 4
+},
+{
+"title": "Piensa como un científico",
+"icon": "🧠",
+"from": 4,
+"n": 4
+},
+{
+"title": "Prepárate para el 6 de febrero",
+"icon": "🔭",
+"from": 8,
+"n": 4
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "¿Por qué es negro un agujero negro?",
+"opts": [
+"porque ni la luz puede escapar",
+"porque está pintado",
+"porque está vacío"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué es lo que brilla a su alrededor?",
+"opts": [
+"gas muy caliente que da vueltas",
+"fuego de una hoguera",
+"la Luna"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué pasa con el tiempo muy cerca de un agujero negro?",
+"opts": [
+"pasa más despacio",
+"pasa más deprisa",
+"va hacia atrás"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué es la espaguetización?",
+"opts": [
+"que la gravedad te estira como un espagueti",
+"una comida para astronautas",
+"el nombre de una estrella"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Por qué te estiraría?",
+"opts": [
+"porque tira más fuerte de los pies que de la cabeza",
+"porque hace mucho calor",
+"porque hay mucho viento"
+],
+"a": 0,
+"why": "La parte que está **más cerca** nota más gravedad."
+},
+{
+"t": "choice",
+"q": "Un agujero negro es un agujero vacío.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "Es justo lo contrario: tiene **muchísima materia** en muy poco sitio."
+},
+{
+"t": "choice",
+"q": "Si no se ven, ¿cómo los encuentran los astrónomos?",
+"opts": [
+"miran cómo se mueven las estrellas y el gas que tienen cerca",
+"los buscan con una linterna",
+"escuchan sus gritos"
+],
+"a": 0,
+"why": "Si una estrella gira alrededor de **algo invisible** y muy pesado... ¡ahí hay uno!"
+},
+{
+"t": "num",
+"q": "El Sol pesa como 1 sol. El agujero negro del centro de la galaxia pesa **4 millones** de soles. ¿Cuántos millones de soles pesarían **dos** iguales?",
+"a": [
+8
+],
+"why": "4 + 4 = **8** millones de soles."
+},
+{
+"t": "choice",
+"q": "¿Junto a qué tienes que mirar?",
+"opts": [
+"junto al Cinturón de Orión",
+"junto a la Luna",
+"junto al Sol"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿A qué lado del Cinturón está?",
+"opts": [
+"a la izquierda",
+"a la derecha",
+"debajo del suelo"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Ese agujero negro es peligroso para nosotros.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "Está a **miles de años luz**. No nos puede hacer nada."
+},
+{
+"t": "choice",
+"q": "Escucha la frase. ¿De qué habla?",
+"opts": [
+"de un agujero negro",
+"de un volcán",
+"de un cometa"
+],
+"a": 0,
+"au": "au/9ec670b062bdbfb3.mp3"
+}
+],
+"pagesLabel": "Tema 3",
+"film": {
+"src": "films/ch36-agujero-negro.mp4",
+"dur": 97.0
+},
+"min": 6,
+"pay": 0.05,
+"subjectShort": "Astro"
 }
 ]);
 
