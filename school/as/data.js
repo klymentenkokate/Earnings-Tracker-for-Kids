@@ -376,5 +376,179 @@ schoolRegister({"id": "as", "name": "Astrofísica", "emoji": "🔭", "book": "As
 "min": 7,
 "pay": 0.06,
 "subjectShort": "Astro"
+},
+{
+"id": "as-u1-l3",
+"unit": 3,
+"label": "Lección 3",
+"title": "Theophilus, caso para detectives",
+"pages": "",
+"icon": "🕵️",
+"intro": "**Dos cráteres se pisan. ¿Cuál llegó primero?** Mira el vídeo y después practica.\n\n• En tu mapa, Theophilus es el **número 165** y su vecino Cyrillus es el **164**. Están a la derecha del centro, un poco hacia abajo.\n• **La regla del detective:** si un cráter tapa un trozo de otro, el que está **encima** es más **joven**.\n• **En qué fijarte:** los escalones de las paredes y las montañas del centro.\n\n🔭 **Cuándo verlo desde Tenerife**\n• **Miércoles 13 de enero, de 20:00 a 21:30**, hacia el suroeste, a media altura.\n• Busca la línea entre la luz y la sombra. Cerca de ella verás tres cráteres en fila: **Theophilus, Cyrillus y Catharina**.\n• **¿Nubes?** Prueba el jueves 14 de enero a las 20:00 (sombras más cortas) o el sábado 13 de marzo a las 20:00.\n• **¡Ojo!** Esa noche la Luna se ve girada respecto a tu mapa. Gira el mapa hasta que coincida.\n\n**Regla de oro:** **nunca** apuntes al Sol con el telescopio **ni con el buscador**, ni un segundo. Mira siempre con un adulto, cuando el Sol ya se haya escondido del todo. ☀️🚫",
+"sections": [
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 0,
+"n": 4
+},
+{
+"title": "Practica como un detective",
+"icon": "🕵️",
+"from": 4,
+"n": 5
+},
+{
+"title": "Búscalos en la Luna",
+"icon": "🔭",
+"from": 9,
+"n": 3
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "¿Qué profundidad tiene Theophilus?",
+"opts": [
+"unos 4 kilómetros",
+"unos 40 metros",
+"unos 400 kilómetros"
+],
+"a": 0,
+"why": "El Teide mide **3,7 km** sobre el mar: ¡cabría dentro, de pie!"
+},
+{
+"t": "choice",
+"q": "¿Qué hay en el centro de Theophilus?",
+"opts": [
+"un grupo de montañas",
+"un lago",
+"un cráter aún más grande"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Theophilus le comió un trozo a Cyrillus. ¿Cuál es más joven?",
+"opts": [
+"Theophilus",
+"Cyrillus",
+"tienen la misma edad"
+],
+"a": 0,
+"why": "El que está **encima** llegó **después**."
+},
+{
+"t": "order",
+"q": "Ordena la historia:",
+"words": [
+"choca una roca y se forma Cyrillus",
+"pasa muchísimo tiempo",
+"choca otra roca al lado",
+"Theophilus tapa un trozo de Cyrillus"
+],
+"a": [
+"choca una roca y se forma Cyrillus pasa muchísimo tiempo choca otra roca al lado Theophilus tapa un trozo de Cyrillus"
+]
+},
+{
+"t": "choice",
+"q": "Pisas la arena y después un perro pisa encima de tu huella. ¿Qué huella es más vieja?",
+"opts": [
+"la tuya",
+"la del perro"
+],
+"a": 0,
+"why": "La de **abajo** se hizo **antes**. En la Luna pasa igual."
+},
+{
+"t": "choice",
+"q": "El cráter A tapa un trozo del cráter B. El cráter B tapa un trozo del C. ¿Cuál es el más viejo?",
+"opts": [
+"el C",
+"el A",
+"el B"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Y de esos tres, ¿cuál es el más joven?",
+"opts": [
+"el A",
+"el B",
+"el C"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Un cráter pequeño dentro de otro grande es más joven que el grande.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true,
+"why": "Si el pequeño hubiera estado antes, el golpe grande lo habría borrado."
+},
+{
+"t": "choice",
+"q": "Escucha la pista y elige el cráter:",
+"opts": [
+"Cyrillus",
+"Theophilus",
+"Langrenus"
+],
+"a": 0,
+"au": "au/487d37529d522a59.mp3"
+},
+{
+"t": "match",
+"q": "Une cada cráter con su pista:",
+"pairs": [
+[
+"Theophilus",
+"le comió un trozo a su vecino"
+],
+[
+"Cyrillus",
+"le falta un trozo de muralla"
+],
+[
+"Langrenus",
+"cerca del borde de la Luna"
+]
+]
+},
+{
+"t": "choice",
+"q": "¿Dónde miras primero el 13 de enero?",
+"opts": [
+"cerca de la línea entre la luz y la sombra",
+"en medio de la parte oscura",
+"fuera de la Luna"
+],
+"a": 0
+},
+{
+"t": "type",
+"q": "El 13 de enero verás tres cráteres en fila. Dos son Cyrillus y Catharina. ¿Cómo se llama el tercero, el más nítido?",
+"a": [
+"Theophilus",
+"Teófilo",
+"Theofilus",
+"Teophilus"
+]
+}
+],
+"pagesLabel": "Tema 1",
+"film": {
+"src": "films/ch13-theophilus.mp4",
+"dur": 69.2
+},
+"min": 6,
+"pay": 0.05,
+"subjectShort": "Astro"
 }
 ]);
