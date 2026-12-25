@@ -1065,6 +1065,180 @@ schoolRegister({"id": "as", "name": "Astrofísica", "emoji": "🔭", "book": "As
 "min": 7,
 "pay": 0.06,
 "subjectShort": "Astro"
+},
+{
+"id": "as-u3-l2",
+"unit": 3,
+"label": "Pregunta 2",
+"title": "¿Qué vio Galileo junto a Júpiter?",
+"pages": "",
+"icon": "🪐",
+"intro": "**En 1610, Galileo vio unas «estrellitas» que saltaban de un lado a otro de Júpiter.** ¿Qué crees que eran? Piensa una idea y después mira el vídeo.\n\n• **Júpiter** es el planeta más grande del sistema solar. Dentro cabrían más de **mil Tierras**.\n• Galileo miró **muchas noches seguidas** y lo **dibujó** todo. Así descubrió algo que nadie sabía.\n\n🔭 **Haz lo mismo que Galileo, desde Tenerife**\n• **Sábado 30 de enero, a las 22:00**, hacia el **este**. La Luna no molestará: todavía no habrá salido.\n• Busca el **punto más brillante** de esa parte del cielo. Casi no parpadea: ¡es **Júpiter**!\n• Empieza con el ocular de **menos aumentos** (el número de mm más grande). Verás un circulito y, a su lado, **puntitos en fila**.\n• **Dibuja** un círculo y los puntitos. Una luna estará **muy pegada** a Júpiter: ¿la encuentras?\n• **Domingo 31 de enero, a las 22:00:** mira y dibuja otra vez. **¡Compara tus dos dibujos!**\n• En tu telescopio puede verse **al revés** que en el vídeo. Es normal.\n• **¿Nubes?** Prueba el sábado 6 y el domingo 7 de febrero, también a las 22:00.\n\n💬 **Para contar en la cena:** «Hay una luna más grande que el planeta Mercurio».\n\n**Regla de oro:** **nunca** mires al Sol, ni con el telescopio **ni con el buscador**. ☀️🚫",
+"sections": [
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 0,
+"n": 4
+},
+{
+"title": "Piensa como un científico",
+"icon": "🧠",
+"from": 4,
+"n": 4
+},
+{
+"title": "Prepárate para el 30 de enero",
+"icon": "🔭",
+"from": 8,
+"n": 4
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "¿Qué eran las «estrellitas» que vio Galileo?",
+"opts": [
+"lunas de Júpiter",
+"estrellas fugaces",
+"cometas"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Cómo supo que no eran estrellas?",
+"opts": [
+"porque cambiaban de lado de una noche a otra",
+"porque eran verdes",
+"porque hacían ruido"
+],
+"a": 0
+},
+{
+"t": "match",
+"q": "Une cada luna con su secreto:",
+"pairs": [
+[
+"Io",
+"tiene más volcanes que ninguna"
+],
+[
+"Europa",
+"está cubierta de hielo"
+],
+[
+"Ganimedes",
+"es la luna más grande"
+],
+[
+"Calisto",
+"está llena de cráteres"
+]
+]
+},
+{
+"t": "choice",
+"q": "¿Por qué fue tan importante este descubrimiento?",
+"opts": [
+"porque demostró que no todo gira alrededor de la Tierra",
+"porque Júpiter dejó de brillar",
+"porque la Tierra tiene cuatro lunas"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Una luna puede ser más grande que un planeta.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true,
+"why": "**Ganimedes** mide 5268 km de lado a lado y **Mercurio**, 4879 km. Pero Ganimedes gira alrededor de un planeta: por eso es una luna."
+},
+{
+"t": "num",
+"q": "Ganimedes tarda unos **7 días** en dar una vuelta a Júpiter. ¿Cuántas vueltas da en **28 días**?",
+"a": [
+4
+],
+"why": "28 : 7 = **4** vueltas. Nuestra Luna, en ese tiempo, da solo una."
+},
+{
+"t": "order",
+"q": "Ordena las lunas, de la más cercana a Júpiter a la más lejana:",
+"words": [
+"Io",
+"Europa",
+"Ganimedes",
+"Calisto"
+],
+"a": [
+"Io Europa Ganimedes Calisto"
+],
+"why": "Cuanto más cerca, más rápido giran: **Io** tarda menos de 2 días y **Calisto**, casi 17."
+},
+{
+"t": "choice",
+"q": "Una noche ves solo tres lunas. ¿Qué es lo más probable?",
+"opts": [
+"la cuarta está delante o detrás de Júpiter",
+"la cuarta se ha roto",
+"la cuarta se ha ido a otro planeta"
+],
+"a": 0,
+"why": "Siguen dando vueltas, así que a veces una se esconde. ¡Vuelve a mirar unas horas después!"
+},
+{
+"t": "choice",
+"q": "¿Hacia dónde tienes que mirar a las 22:00?",
+"opts": [
+"hacia el este",
+"hacia el oeste",
+"hacia el suelo"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Cómo reconoces a Júpiter?",
+"opts": [
+"es el punto más brillante de esa parte del cielo",
+"es rojo y parpadea mucho",
+"tiene una cola larga"
+],
+"a": 0
+},
+{
+"t": "type",
+"q": "¿Qué luna habrá saltado al otro lado la noche siguiente?",
+"a": [
+"Io",
+"Ío"
+]
+},
+{
+"t": "choice",
+"q": "Escucha a la astrónoma. ¿Qué tienes que hacer?",
+"opts": [
+"dibujar lo que ves las dos noches",
+"mirar solo una vez",
+"hacer una foto al Sol"
+],
+"a": 0,
+"au": "au/61918d4f422c444a.mp3"
+}
+],
+"pagesLabel": "Tema 3",
+"film": {
+"src": "films/ch32-que-vio-galileo.mp4",
+"dur": 117.7
+},
+"min": 7,
+"pay": 0.06,
+"subjectShort": "Astro"
 }
 ]);
 
