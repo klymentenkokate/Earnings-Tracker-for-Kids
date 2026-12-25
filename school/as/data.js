@@ -1734,6 +1734,167 @@ schoolRegister({"id": "as", "name": "Astrofísica", "emoji": "🔭", "book": "As
 "min": 6,
 "pay": 0.05,
 "subjectShort": "Astro"
+},
+{
+"id": "as-u3-l8",
+"unit": 3,
+"label": "Pregunta 8",
+"title": "¿A qué suena el espacio?",
+"pages": "",
+"icon": "🔊",
+"intro": "**¿Qué oirías si gritaras en el espacio?** Nada. Pero hay sitios del universo que sí suenan.\n\n• El **sonido** es un temblor. Necesita **algo que tiemble**: aire, agua, madera, metal...\n• En el **espacio** casi no hay nada que tiemble. Por eso hay **silencio**.\n• En **Marte** hay un poco de aire. En **2021**, el robot **Perseverance** grabó su viento. ¡Lo que oyes en el vídeo es de verdad!\n• Un **agujero negro** muy lejano hace temblar el gas que tiene cerca. Su nota es tan grave que nadie la puede oír.\n\n🧪 **Prueba tú**\n• Pon la **oreja en la mesa**. Pide a alguien que rasque la mesa muy flojito en la otra punta.\n• ¡Lo oirás mucho mejor que por el aire! Es el mismo truco de los **cascos**.\n\n🔭 **Busca Marte**\n• **Viernes 26 de febrero, a las 21:00**, hacia el **este**. Es un punto **naranja** muy brillante.\n• En febrero, Marte está más cerca que en todo el año.\n• Con el telescopio verás una bolita naranja pequeña. Usa el **ocular de más aumento**.\n• **¿Nubes?** Prueba el sábado 27 de febrero.\n\n💬 **Para contar en la cena:** «Hoy he oído el viento de Marte».\n\n**Regla de oro:** **nunca** mires al Sol, ni con el telescopio **ni con el buscador**. ☀️🚫",
+"sections": [
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 0,
+"n": 4
+},
+{
+"title": "Piensa como un científico",
+"icon": "🧠",
+"from": 4,
+"n": 4
+},
+{
+"title": "Prepárate para el 26 de febrero",
+"icon": "🔭",
+"from": 8,
+"n": 4
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "¿Qué es el sonido?",
+"opts": [
+"un temblor que viaja",
+"una luz muy pequeña",
+"un color"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Por qué hay silencio en el espacio?",
+"opts": [
+"porque casi no hay nada que empujar",
+"porque los planetas duermen",
+"porque hace mucho calor"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué grabó el robot en Marte?",
+"opts": [
+"el viento",
+"un pájaro",
+"una canción"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Por qué no podemos oír la nota del agujero negro?",
+"opts": [
+"porque es demasiado grave",
+"porque es demasiado aguda",
+"porque está dormido"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Dos astronautas tienen la radio rota. ¿Qué pueden hacer para oírse?",
+"opts": [
+"juntar los cascos",
+"gritar más fuerte",
+"quitarse el casco"
+],
+"a": 0,
+"why": "El temblor pasa **de un casco al otro**. ¡Y nunca hay que quitarse el casco!"
+},
+{
+"t": "choice",
+"q": "El sonido puede viajar por la madera de una mesa.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true,
+"why": "La madera también tiembla. Por eso funciona el truco de la oreja."
+},
+{
+"t": "choice",
+"q": "¿Por qué en Marte sí hay sonido?",
+"opts": [
+"porque tiene un poco de aire",
+"porque es de color rojo",
+"porque está cerca del Sol"
+],
+"a": 0
+},
+{
+"t": "num",
+"q": "El robot grabó el viento en **2021**. Estamos en **2027**. ¿Cuántos años han pasado?",
+"a": [
+6
+],
+"why": "2027 − 2021 = **6** años."
+},
+{
+"t": "choice",
+"q": "¿De qué color verás Marte?",
+"opts": [
+"naranja",
+"verde",
+"azul"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Hacia dónde mirarás?",
+"opts": [
+"hacia el este",
+"hacia el suelo",
+"hacia el Sol"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Marte es una estrella.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "Es un **planeta**. Brilla porque refleja la luz del Sol."
+},
+{
+"t": "choice",
+"q": "Escucha la frase. ¿De qué habla?",
+"opts": [
+"del viento de Marte",
+"de un agujero negro",
+"de la Luna"
+],
+"a": 0,
+"au": "au/00791d2f1509c03f.mp3"
+}
+],
+"pagesLabel": "Tema 3",
+"film": {
+"src": "films/ch38-sonido-del-espacio.mp4",
+"dur": 93.0
+},
+"min": 6,
+"pay": 0.05,
+"subjectShort": "Astro"
 }
 ]);
 

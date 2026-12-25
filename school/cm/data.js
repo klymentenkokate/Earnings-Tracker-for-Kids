@@ -9625,5 +9625,271 @@ schoolRegister({"id": "cm", "name": "Conocimiento del medio", "emoji": "🌍", "
 "min": 10,
 "pay": 0.08,
 "subjectShort": "Medio"
+},
+{
+"id": "cm-u8-l4",
+"unit": 8,
+"label": "Lección 4",
+"title": "Ecosistemas de tierra y de agua",
+"pages": "",
+"icon": "🌵",
+"intro": "**¿Puede haber vida donde nunca llega la luz?** Primero mira el vídeo y luego practica.\n\n- **Terrestres**: selva, desierto, sabana, bosque, tundra…\n- **Acuáticos**: de **agua dulce** (ríos, lagos, charcas) o de **agua salada** (mares y océanos).\n- **Adaptación**: lo que ayuda a un ser vivo a vivir en su ecosistema.\n\n**Truco del día:** para saber qué ecosistema es, pregunta por la **lluvia**, la **temperatura** y las **plantas** 🌧️🌡️🌿.",
+"sections": [
+{
+"title": "¿Qué ecosistema es?",
+"icon": "🗺️",
+"from": 0,
+"n": 5
+},
+{
+"title": "Tierra, agua dulce o agua salada",
+"icon": "💧",
+"from": 5,
+"n": 5
+},
+{
+"title": "Adaptaciones",
+"icon": "🐪",
+"from": 10,
+"n": 5
+},
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 15,
+"n": 5
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "Calor y lluvia todo el año, y muchísimas especies:",
+"opts": [
+"selva",
+"desierto",
+"sabana",
+"bosque",
+"tundra"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Casi nunca llueve:",
+"opts": [
+"selva",
+"desierto",
+"sabana",
+"bosque",
+"tundra"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Mucha hierba, pocos árboles y jirafas:",
+"opts": [
+"selva",
+"desierto",
+"sabana",
+"bosque",
+"tundra"
+],
+"a": 2,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Tanto frío que casi no crecen árboles:",
+"opts": [
+"selva",
+"desierto",
+"sabana",
+"bosque",
+"tundra"
+],
+"a": 4,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Escucha y di qué ecosistema es:",
+"opts": [
+"selva",
+"desierto",
+"sabana",
+"bosque",
+"tundra"
+],
+"a": 3,
+"au": "au/a4a9de92e4200c6a.mp3"
+},
+{
+"t": "choice",
+"q": "Un lago de montaña es un ecosistema de…",
+"opts": [
+"agua dulce",
+"agua salada",
+"tierra"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "El océano Atlántico es un ecosistema de…",
+"opts": [
+"agua salada",
+"agua dulce",
+"tierra"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Una selva es un ecosistema…",
+"opts": [
+"terrestre",
+"acuático"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿En qué grupo son TODOS de agua dulce?",
+"opts": [
+"río, lago, charca",
+"mar, río, océano",
+"lago, playa, mar"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Las algas del mar viven sobre todo donde llega la luz.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true,
+"why": "Necesitan luz para la **fotosíntesis**."
+},
+{
+"t": "match",
+"q": "Une cada ser vivo con su adaptación:",
+"pairs": [
+[
+"camello",
+"grasa en la joroba"
+],
+[
+"cactus",
+"agua en el tallo"
+],
+[
+"oso polar",
+"grasa y pelo espeso"
+],
+[
+"pez",
+"branquias"
+]
+]
+},
+{
+"t": "choice",
+"q": "El camello lleva agua en la joroba.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "¡Es **grasa**! Le sirve de reserva de energía."
+},
+{
+"t": "choice",
+"q": "¿Para qué le sirven las raíces largas a una planta del desierto?",
+"opts": [
+"para encontrar agua",
+"para correr",
+"para tener sombra"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Un pájaro con patas muy largas y pico largo. ¿Dónde vive seguramente?",
+"opts": [
+"en la orilla del agua",
+"en lo alto de la nieve",
+"dentro del suelo"
+],
+"a": 0
+},
+{
+"t": "type",
+"q": "Lo que ayuda a un ser vivo a vivir en su ecosistema es una…",
+"a": [
+"adaptación",
+"una adaptación"
+]
+},
+{
+"t": "choice",
+"q": "¿Quiénes son los productores en el fondo del mar, junto al agua caliente?",
+"opts": [
+"las bacterias",
+"las algas",
+"los cangrejos"
+],
+"a": 0
+},
+{
+"t": "num",
+"q": "¿En qué año encontró el submarino aquel ecosistema?",
+"a": [
+1977
+]
+},
+{
+"t": "num",
+"q": "En el mar, casi toda la luz se queda en los primeros… ¿cuántos metros?",
+"a": [
+200
+],
+"unit": "m"
+},
+{
+"t": "choice",
+"q": "¿Cómo se llama el bosque de Canarias que bebe niebla?",
+"opts": [
+"laurisilva",
+"sabana",
+"tundra"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Cómo llega al suelo el agua de la niebla?",
+"opts": [
+"gotea de las hojas",
+"sube por un pozo",
+"la traen los pájaros"
+],
+"a": 0
+}
+],
+"pagesLabel": "Tema 8",
+"film": {
+"src": "films/ch84-ecosistemas-de-tierra-y-agua-v1.mp4",
+"dur": 128.3
+},
+"min": 10,
+"pay": 0.08,
+"subjectShort": "Medio"
 }
 ]);
