@@ -1574,6 +1574,178 @@ schoolRegister({"id": "as", "name": "Astrofísica", "emoji": "🔭", "book": "As
 "subjectShort": "Astro"
 },
 {
+"id": "as-u3-l5",
+"unit": 3,
+"label": "Pregunta 5",
+"title": "¿Cuánto pesa una cucharadita de estrella?",
+"pages": "",
+"icon": "🥄",
+"intro": "**¿Qué pesa más: una montaña o una cucharadita?** Parece fácil... pero depende de qué haya en la cucharadita. Piensa y mira el vídeo.\n\n• Los **átomos** están casi vacíos por dentro. Tú también: ¡eres casi todo espacio vacío!\n• Cuando una estrella gigante explota, su centro se **aplasta** y ese vacío desaparece. Queda una **estrella de neutrones**.\n• Si gira y lanza rayos como un faro, se llama **púlsar**.\n\n🔬 **Pruébalo en casa:** haz una bola grande y floja con papel de aluminio y aplástala todo lo que puedas. Pesa **lo mismo**, pero ocupa mucho menos. ¡Eso le pasó a la estrella!\n\n🔭 **Busca el cuerno del Toro**\n• **Domingo 10 de enero, a las 21:00**, hacia el **este** y muy arriba.\n• Busca una estrella brillante y **anaranjada**: es **Aldebarán**, el ojo del Toro. Desde ella salen dos cuernos muy largos.\n• Junto a la punta del cuerno de **abajo** está la **Nebulosa del Cangrejo**. Dentro gira un púlsar.\n• **Reto difícil:** con el ocular de **menos aumentos** y mucha oscuridad, quizá veas una **manchita muy débil**. Si no la ves, no pasa nada: ¡a muchos astrónomos les cuesta!\n• **¿Nubes?** Prueba el sábado 30 de enero, a las 21:00: estará casi encima de tu cabeza.\n\n💬 **Para contar en la cena:** «Una cucharadita de estrella de neutrones pesa más que una montaña».\n\n**Regla de oro:** **nunca** mires al Sol, ni con el telescopio **ni con el buscador**. ☀️🚫",
+"sections": [
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 0,
+"n": 4
+},
+{
+"title": "Piensa como un científico",
+"icon": "🧠",
+"from": 4,
+"n": 4
+},
+{
+"title": "Prepárate para el 10 de enero",
+"icon": "🔭",
+"from": 8,
+"n": 4
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "¿Qué pesa más?",
+"opts": [
+"una cucharadita de estrella de neutrones",
+"una montaña",
+"las dos pesan igual"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué hay dentro de un átomo?",
+"opts": [
+"casi todo es espacio vacío",
+"agua",
+"aire caliente"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Cómo de grande es una estrella de neutrones?",
+"opts": [
+"unos 20 kilómetros: cabría encima de Tenerife",
+"como una pelota de fútbol",
+"más grande que el Sol"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿A qué se parece un púlsar?",
+"opts": [
+"a un faro",
+"a una nube",
+"a un volcán"
+],
+"a": 0
+},
+{
+"t": "num",
+"q": "El púlsar del Cangrejo da **30 vueltas por segundo**. ¿Cuántas da en **10 segundos**?",
+"a": [
+300
+],
+"why": "30 × 10 = **300** vueltas. ¡Una lavadora centrifugando da menos!"
+},
+{
+"t": "choice",
+"q": "Si aplastas una bola de papel de aluminio, pesa más.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "Pesa **lo mismo**, porque hay la misma cantidad de aluminio. Solo ocupa **menos espacio**."
+},
+{
+"t": "order",
+"q": "Ordena de más pequeño a más grande:",
+"words": [
+"un átomo",
+"una montaña",
+"una estrella de neutrones",
+"la Tierra",
+"el Sol"
+],
+"a": [
+"un átomo una montaña una estrella de neutrones la Tierra el Sol"
+],
+"why": "¡La estrella de neutrones es más pequeña que la Tierra, pero pesa más que el Sol!"
+},
+{
+"t": "choice",
+"q": "¿Por qué pesa tanto una cucharadita?",
+"opts": [
+"porque hay muchísima materia apretada en muy poco sitio",
+"porque está mojada",
+"porque la cuchara es de hierro"
+],
+"a": 0
+},
+{
+"t": "type",
+"q": "¿Qué animal es la constelación que tienes que buscar?",
+"a": [
+"Toro",
+"El Toro",
+"un toro",
+"Tauro"
+]
+},
+{
+"t": "choice",
+"q": "¿De qué color es Aldebarán, el ojo del Toro?",
+"opts": [
+"anaranjado",
+"verde",
+"azul"
+],
+"a": 0
+},
+{
+"t": "match",
+"q": "Une cada cosa con su lugar en el cielo:",
+"pairs": [
+[
+"Aldebarán",
+"el ojo del Toro"
+],
+[
+"la Nebulosa del Cangrejo",
+"junto a la punta de un cuerno"
+],
+[
+"Betelgeuse",
+"en Orión"
+]
+]
+},
+{
+"t": "choice",
+"q": "Escucha la pregunta y elige:",
+"opts": [
+"una estrella muy pequeña, muy pesada y que gira muy rápido",
+"una estrella gigante y muy ligera",
+"un planeta con anillos"
+],
+"a": 0,
+"au": "au/f2812687fd68ab28.mp3"
+}
+],
+"pagesLabel": "Tema 3",
+"film": {
+"src": "films/ch35-cucharadita-de-estrella.mp4",
+"dur": 85.8
+},
+"min": 6,
+"pay": 0.05,
+"subjectShort": "Astro"
+},
+{
 "id": "as-u3-l6",
 "unit": 3,
 "label": "Pregunta 6",
