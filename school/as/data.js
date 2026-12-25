@@ -1411,6 +1411,169 @@ schoolRegister({"id": "as", "name": "Astrofísica", "emoji": "🔭", "book": "As
 "subjectShort": "Astro"
 },
 {
+"id": "as-u3-l4",
+"unit": 3,
+"label": "Pregunta 4",
+"title": "¿Cuánto saltarías en la Luna?",
+"pages": "",
+"icon": "🦘",
+"intro": "**Antes de ver el vídeo, haz un experimento:** salta lo más alto que puedas. ¿Cuánto crees que subirías en la **Luna** con el mismo salto?\n\n• La **gravedad** es la fuerza que tira de ti hacia el suelo. Cuanto más débil es, más alto llegas.\n• En la Luna es **seis veces más débil** que en la Tierra.\n• En la Luna **no hay aire**. Por eso allí una pluma no baja flotando: cae como una piedra.\n\n🔬 **Pruébalo en casa**\n• Deja caer a la vez un **libro** y una **hoja de papel**. ¿Cuál llega antes?\n• Ahora pon la hoja **encima del libro**, sin que sobresalga, y suéltalos juntos. ¡Sorpresa! El libro aparta el aire y la hoja cae igual de rápido.\n\n🔭 **Busca el lugar del martillo y la pluma**\n• **Sábado 16 de enero**, la misma noche que los Montes Teneriffe.\n• Busca un gran **arco de montañas** cerca del centro de la Luna: son los **Montes Apeninos**. Los astronautas del Apolo 15 aterrizaron justo al lado.\n• No verás la nave: es demasiado pequeña para cualquier telescopio de la Tierra.\n• **¿Nubes?** Prueba el viernes 15 o el domingo 17 de enero.\n\n💬 **Para contar en la cena:** «En la Luna, de un salto casi llegaría a lo alto de la puerta».\n\n**Regla de oro:** **nunca** mires al Sol, ni con el telescopio **ni con el buscador**. ☀️🚫",
+"sections": [
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 0,
+"n": 4
+},
+{
+"title": "Piensa como un científico",
+"icon": "🧠",
+"from": 4,
+"n": 4
+},
+{
+"title": "Prepárate para el 16 de enero",
+"icon": "🔭",
+"from": 8,
+"n": 4
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "¿Por qué saltarías más alto en la Luna?",
+"opts": [
+"porque la gravedad es más débil",
+"porque hace más viento",
+"porque el suelo es de goma"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Con un salto de 30 centímetros en la Tierra, ¿cuánto subirías en la Luna?",
+"opts": [
+"casi dos metros",
+"treinta centímetros",
+"cien metros"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué pasó con el martillo y la pluma?",
+"opts": [
+"llegaron al suelo a la vez",
+"la pluma subió",
+"el martillo llegó mucho antes"
+],
+"a": 0
+},
+{
+"t": "match",
+"q": "Une cada lugar con lo que pasa al saltar:",
+"pairs": [
+[
+"la Tierra",
+"medio segundo en el aire"
+],
+[
+"la Luna",
+"tres segundos en el aire"
+],
+[
+"un cometa pequeño",
+"no vuelves a caer"
+]
+]
+},
+{
+"t": "num",
+"q": "Una mochila pesa **12 kilos** en una báscula de la Tierra. ¿Cuántos kilos marcaría en la Luna?",
+"a": [
+2
+],
+"why": "12 : 6 = **2**. ¡Pero la mochila lleva las mismas cosas dentro!"
+},
+{
+"t": "num",
+"q": "Una pelota sube **5 metros** en la Tierra. Con el mismo golpe, ¿cuántos metros subiría en la Luna?",
+"a": [
+30
+],
+"why": "5 × 6 = **30** metros: ¡como un edificio de diez pisos!"
+},
+{
+"t": "choice",
+"q": "¿Por qué en la Tierra la pluma cae más despacio que el martillo?",
+"opts": [
+"porque el aire la frena",
+"porque la Tierra no la quiere",
+"porque las plumas no pesan nada"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "En la Luna no hay gravedad.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "Sí que hay, pero es **más débil**. Por eso los astronautas vuelven a caer después de saltar."
+},
+{
+"t": "choice",
+"q": "¿Qué forma tienen los Montes Apeninos?",
+"opts": [
+"un gran arco",
+"un cuadrado",
+"una estrella"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Verás la nave del Apolo 15 con tu telescopio?",
+"opts": [
+"no, es demasiado pequeña",
+"sí, muy fácil",
+"solo si parpadeas"
+],
+"a": 0
+},
+{
+"t": "type",
+"q": "¿Qué científico dijo, siglos antes, que sin aire todo cae igual de rápido?",
+"a": [
+"Galileo",
+"Galileo Galilei"
+]
+},
+{
+"t": "choice",
+"q": "Escucha el reto. ¿Qué tienes que hacer?",
+"opts": [
+"soltar un libro y una hoja a la vez",
+"lanzar un martillo",
+"saltar desde la ventana"
+],
+"a": 0,
+"au": "au/dff8f734a5f5fd49.mp3"
+}
+],
+"pagesLabel": "Tema 3",
+"film": {
+"src": "films/ch34-cuanto-saltarias.mp4",
+"dur": 105.0
+},
+"min": 7,
+"pay": 0.06,
+"subjectShort": "Astro"
+},
+{
 "id": "as-u3-l6",
 "unit": 3,
 "label": "Pregunta 6",
