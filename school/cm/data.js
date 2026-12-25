@@ -6263,5 +6263,282 @@ schoolRegister({"id": "cm", "name": "Conocimiento del medio", "emoji": "🌍", "
 "min": 12,
 "pay": 0.1,
 "subjectShort": "Medio"
+},
+{
+"id": "cm-u6-l2",
+"unit": 6,
+"label": "Lección 2",
+"title": "La célula",
+"pages": "",
+"icon": "🔬",
+"intro": "**¿Qué célula cabe en tu mano?** Primero mira el vídeo y luego practica.\n\n- La **célula** es la parte más pequeña de un ser vivo que está viva. Casi todas se ven solo con **microscopio**.\n- **Membrana**: la rodea y decide qué entra y qué sale · **citoplasma**: el líquido espeso de dentro · **núcleo**: guarda las instrucciones y dirige.\n- En el citoplasma están los **orgánulos**, como las **mitocondrias**, que dan energía.\n\n**Truco del día:** piensa en un colegio: **valla** = membrana, **patio y clases** = citoplasma, **dirección** = núcleo 🏫.",
+"sections": [
+{
+"title": "Las tres partes",
+"icon": "🧩",
+"from": 0,
+"n": 6
+},
+{
+"title": "Pequeñas, pequeñísimas",
+"icon": "📏",
+"from": 6,
+"n": 5
+},
+{
+"title": "Orgánulos y células nuevas",
+"icon": "⚡",
+"from": 11,
+"n": 7
+},
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 18,
+"n": 5
+}
+],
+"items": [
+{
+"t": "match",
+"q": "Une cada parte con lo que hace:",
+"pairs": [
+[
+"la membrana",
+"rodea la célula y controla qué entra y sale"
+],
+[
+"el citoplasma",
+"llena la célula por dentro"
+],
+[
+"el núcleo",
+"guarda las instrucciones y dirige"
+]
+]
+},
+{
+"t": "choice",
+"q": "¿Qué parte es como la valla del colegio, con su puerta?",
+"opts": [
+"la membrana",
+"el citoplasma",
+"el núcleo"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿Qué parte es como el despacho de dirección?",
+"opts": [
+"la membrana",
+"el citoplasma",
+"el núcleo"
+],
+"a": 2,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿Dónde flota el núcleo?",
+"opts": [
+"en el citoplasma",
+"fuera de la célula",
+"en la sangre"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Escucha y di qué parte es:",
+"opts": [
+"la membrana",
+"el citoplasma",
+"el núcleo"
+],
+"a": 1,
+"au": "au/38910055ee6b4855.mp3"
+},
+{
+"t": "order",
+"q": "Ordena de fuera hacia dentro:",
+"words": [
+"membrana",
+"citoplasma",
+"núcleo"
+],
+"a": [
+"membrana citoplasma núcleo"
+]
+},
+{
+"t": "choice",
+"q": "¿Con qué aparato se ven las células?",
+"opts": [
+"con un microscopio",
+"con unos prismáticos",
+"con un telescopio"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Cómo se llama la parte del microscopio por la que miras?",
+"opts": [
+"el ocular",
+"el altavoz",
+"el timón"
+],
+"a": 0
+},
+{
+"t": "num",
+"q": "En 1 milímetro caben unas 50 células en fila. ¿Cuántas caben en 2 milímetros?",
+"a": [
+100
+],
+"why": "50 + 50 = **100**."
+},
+{
+"t": "num",
+"q": "¿Y en 1 centímetro (10 milímetros)?",
+"a": [
+500
+],
+"why": "50 × 10 = **500** células en fila."
+},
+{
+"t": "choice",
+"q": "Todas las células se ven a simple vista.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "Casi todas son **diminutas**. La yema de huevo es una excepción."
+},
+{
+"t": "choice",
+"q": "¿Qué hacen las mitocondrias?",
+"opts": [
+"sacan energía de los alimentos",
+"pintan la célula",
+"la protegen del frío"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Cómo se llaman las piezas pequeñas que trabajan en el citoplasma?",
+"opts": [
+"orgánulos",
+"bolígrafos",
+"músculos"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿De dónde sale una célula nueva?",
+"opts": [
+"de otra célula que se divide",
+"del aire",
+"de la nada"
+],
+"a": 0
+},
+{
+"t": "order",
+"q": "Ordena cómo nace una célula nueva:",
+"words": [
+"la célula crece",
+"copia sus instrucciones",
+"se divide en dos"
+],
+"a": [
+"la célula crece copia sus instrucciones se divide en dos"
+]
+},
+{
+"t": "num",
+"q": "Una célula se divide y hay 2. Las 2 se dividen y hay 4. Las 4 se dividen. ¿Cuántas hay ahora?",
+"a": [
+8
+]
+},
+{
+"t": "num",
+"q": "¿Y si esas 8 se dividen otra vez?",
+"a": [
+16
+]
+},
+{
+"t": "type",
+"q": "La parte que guarda las instrucciones de la célula es el…",
+"a": [
+"núcleo",
+"el núcleo"
+]
+},
+{
+"t": "choice",
+"q": "¿Qué célula gigante cabe en tu mano?",
+"opts": [
+"la yema de un huevo",
+"una castaña",
+"una canica"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Quién puso el nombre a las células?",
+"opts": [
+"Robert Hooke",
+"Louis Braille",
+"William Harvey"
+],
+"a": 0
+},
+{
+"t": "num",
+"q": "¿En qué año miró Robert Hooke el corcho con su microscopio?",
+"a": [
+1665
+],
+"why": "¡Hace más de 350 años!"
+},
+{
+"t": "choice",
+"q": "¿Qué miró Hooke con su microscopio?",
+"opts": [
+"una lámina de corcho",
+"una gota de leche",
+"un pelo de gato"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿A qué le recordaron las cajitas que vio?",
+"opts": [
+"a las celdillas de un panal",
+"a las estrellas",
+"a los dedos de una mano"
+],
+"a": 0
+}
+],
+"pagesLabel": "Tema 6",
+"film": {
+"src": "films/ch62-la-c-lula-v1.mp4",
+"dur": 143.6
+},
+"min": 12,
+"pay": 0.1,
+"subjectShort": "Medio"
 }
 ]);
