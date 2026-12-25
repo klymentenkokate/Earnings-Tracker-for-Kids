@@ -190,7 +190,7 @@ schoolRegister({"id": "as", "name": "Astrofísica", "emoji": "🔭", "book": "As
 ],
 "pagesLabel": "Tema 1",
 "film": {
-"src": "films/ch11-montes-tenerife.mp4",
+"src": "films/ch11-montes-tenerife-v2.mp4",
 "dur": 131.2
 },
 "min": 8,
@@ -370,7 +370,7 @@ schoolRegister({"id": "as", "name": "Astrofísica", "emoji": "🔭", "book": "As
 ],
 "pagesLabel": "Tema 1",
 "film": {
-"src": "films/ch12-langrenus.mp4",
+"src": "films/ch12-langrenus-v2.mp4",
 "dur": 93.1
 },
 "min": 7,
@@ -544,7 +544,7 @@ schoolRegister({"id": "as", "name": "Astrofísica", "emoji": "🔭", "book": "As
 ],
 "pagesLabel": "Tema 1",
 "film": {
-"src": "films/ch13-theophilus.mp4",
+"src": "films/ch13-theophilus-v2.mp4",
 "dur": 69.2
 },
 "min": 6,
@@ -714,7 +714,7 @@ schoolRegister({"id": "as", "name": "Astrofísica", "emoji": "🔭", "book": "As
 ],
 "pagesLabel": "Tema 1",
 "film": {
-"src": "films/ch14-albategnius-hipparchus.mp4",
+"src": "films/ch14-albategnius-hipparchus-v2.mp4",
 "dur": 80.9
 },
 "min": 6,
