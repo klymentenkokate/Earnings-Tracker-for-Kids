@@ -128,8 +128,8 @@ function xmShow(html, cls = '') {
   qiShow(html, 'xm ' + cls);
   const l = document.querySelector('#lights'); if (l) { const d = document.createElement('div'); d.className = 'xm-lights'; d.innerHTML = l.innerHTML; qiRoot().appendChild(d); }
 }
-function xmasCard() {   // button above the balance, 24 Dec - 6 Jan
-  const d = todayStr(); return d >= '2026-12-24' && d <= '2027-01-06' ? `<button class="xm-open" onclick="openXmas()"><span>📢</span><span><strong>Klaxon de Navidad</strong><small>Juego en equipos para toda la familia</small></span><span>▶</span></button>` : '';
+function xmasCard() {   // button above the balance, 24 Dec - 7 Jan
+  const d = todayStr(); return d >= '2026-12-24' && d <= '2027-01-07' ? `<button class="xm-open" onclick="openXmas()"><span>📢</span><span><strong>Klaxon de Navidad</strong><small>Juego en equipos para toda la familia</small></span><span>▶</span></button>` : '';
 }
 function openXmas() {
   xm = null;
