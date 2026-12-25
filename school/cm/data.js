@@ -7675,5 +7675,272 @@ schoolRegister({"id": "cm", "name": "Conocimiento del medio", "emoji": "🌍", "
 "min": 11,
 "pay": 0.09,
 "subjectShort": "Medio"
+},
+{
+"id": "cm-u7-l2",
+"unit": 7,
+"label": "Lección 2",
+"title": "El reino de las plantas",
+"pages": "",
+"icon": "🌿",
+"intro": "**¿Las plantas respiran?** Primero mira el vídeo y luego practica.\n\n- **Respiran** de día y de noche. Con luz, además, hacen la **fotosíntesis**: fabrican su alimento y sueltan **oxígeno**.\n- **Raíz**: sujeta y toma agua · **tallo**: lleva la savia · **hojas**: fabrican el alimento · **flor**: sirve para reproducirse.\n- Con flores (nacen de **semillas**) y sin flores: **helechos** y **musgos** (nacen de **esporas**).\n\n**Truco del día:** ¿tiene semillas dentro? Entonces es un **fruto**, ¡aunque esté en la ensalada! 🍅",
+"sections": [
+{
+"title": "Las partes y su trabajo",
+"icon": "🌱",
+"from": 0,
+"n": 6
+},
+{
+"title": "Respirar y cocinar con luz",
+"icon": "☀️",
+"from": 6,
+"n": 5
+},
+{
+"title": "Flores, frutos y semillas",
+"icon": "🌸",
+"from": 11,
+"n": 5
+},
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 16,
+"n": 4
+}
+],
+"items": [
+{
+"t": "match",
+"q": "Une cada parte con su trabajo:",
+"pairs": [
+[
+"raíz",
+"toma agua y sales minerales"
+],
+[
+"tallo",
+"sostiene la planta y lleva la savia"
+],
+[
+"hoja",
+"fabrica el alimento"
+],
+[
+"flor",
+"sirve para reproducirse"
+]
+]
+},
+{
+"t": "choice",
+"q": "¿Qué parte sujeta la planta al suelo?",
+"opts": [
+"la raíz",
+"el tallo",
+"la hoja",
+"la flor"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿Dónde se hace la fotosíntesis, sobre todo?",
+"opts": [
+"la raíz",
+"el tallo",
+"la hoja",
+"la flor"
+],
+"a": 2,
+"keep": true
+},
+{
+"t": "choice",
+"q": "La savia bruta lleva…",
+"opts": [
+"agua y sales minerales",
+"azúcar",
+"polen"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "La savia elaborada lleva…",
+"opts": [
+"azúcar, el alimento de la planta",
+"solo agua",
+"esporas"
+],
+"a": 0
+},
+{
+"t": "order",
+"q": "Ordena el camino del agua:",
+"words": [
+"suelo",
+"raíz",
+"tallo",
+"hoja"
+],
+"a": [
+"suelo raíz tallo hoja"
+]
+},
+{
+"t": "choice",
+"q": "Las plantas respiran solo por la noche.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "Respiran **siempre**, de día y de noche."
+},
+{
+"t": "choice",
+"q": "De noche, sin luz, las plantas no hacen la fotosíntesis.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿Qué gas sueltan las plantas en la fotosíntesis?",
+"opts": [
+"oxígeno",
+"dióxido de carbono",
+"humo"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué necesita la planta para la fotosíntesis?",
+"opts": [
+"agua, dióxido de carbono y luz",
+"tierra, azúcar y sombra",
+"oxígeno, hojas secas y frío"
+],
+"a": 0
+},
+{
+"t": "type",
+"q": "¿Cómo se llaman los agujeritos de las hojas por donde entra y sale el aire?",
+"a": [
+"estomas",
+"los estomas",
+"estoma"
+]
+},
+{
+"t": "order",
+"q": "Ordena la historia:",
+"words": [
+"flor",
+"polinización",
+"fruto con semillas",
+"planta nueva"
+],
+"a": [
+"flor polinización fruto con semillas planta nueva"
+]
+},
+{
+"t": "choice",
+"q": "¿Cuál de estas plantas NO tiene flores?",
+"opts": [
+"el helecho",
+"el almendro",
+"el rosal"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿De qué nacen los musgos?",
+"opts": [
+"de esporas",
+"de semillas",
+"de huevos"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Cuál de estos es un fruto?",
+"opts": [
+"el pepino",
+"la zanahoria",
+"la lechuga"
+],
+"a": 0,
+"why": "Tiene **semillas** dentro. La zanahoria es una raíz y de la lechuga comemos las hojas."
+},
+{
+"t": "choice",
+"q": "Escucha y di qué se está contando:",
+"opts": [
+"la polinización",
+"la fotosíntesis",
+"la respiración"
+],
+"a": 0,
+"au": "au/1dd7f9295c61f007.mp3"
+},
+{
+"t": "choice",
+"q": "¿Qué busca la abeja en la flor?",
+"opts": [
+"néctar dulce",
+"agua salada",
+"hojas"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿De qué color sale la savia del drago?",
+"opts": [
+"roja",
+"azul",
+"blanca"
+],
+"a": 0
+},
+{
+"t": "num",
+"q": "¿Cuántos metros mide, más o menos, el Drago Milenario?",
+"a": [
+17
+],
+"unit": "m"
+},
+{
+"t": "choice",
+"q": "¿Por qué nadie sabe seguro la edad del drago?",
+"opts": [
+"porque su tronco no tiene anillos",
+"porque nadie ha preguntado",
+"porque está bajo el agua"
+],
+"a": 0
+}
+],
+"pagesLabel": "Tema 7",
+"film": {
+"src": "films/ch72-el-reino-de-las-plantas-v1.mp4",
+"dur": 139.3
+},
+"min": 10,
+"pay": 0.08,
+"subjectShort": "Medio"
 }
 ]);
