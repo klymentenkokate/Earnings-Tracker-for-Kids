@@ -10969,5 +10969,267 @@ schoolRegister({"id": "cm", "name": "Conocimiento del medio", "emoji": "🌍", "
 "min": 10,
 "pay": 0.08,
 "subjectShort": "Medio"
+},
+{
+"id": "cm-u9-l4",
+"unit": 9,
+"label": "Lección 4",
+"title": "Cambios físicos y químicos · repaso",
+"pages": "",
+"icon": "🕯️",
+"intro": "**Una vela arde y se hace pequeña. ¿Adónde se va la cera?** Primero mira el vídeo y luego practica.\n\n- **Cambio físico**: la sustancia sigue siendo la misma (romper, doblar, derretir).\n- **Cambio químico**: aparecen sustancias nuevas (arder, oxidarse, cocinar).\n- **Combustión**: arder; necesita **oxígeno** · **oxidación**: el hierro se cubre de óxido.\n\n**Y además, repaso** de todo el Tema 9. ¡Tú puedes! 💪\n\n**Truco del día:** pregunta siempre: **¿sigue siendo lo mismo?**",
+"sections": [
+{
+"title": "¿Físico o químico?",
+"icon": "🧪",
+"from": 0,
+"n": 7
+},
+{
+"title": "Detective de cambios",
+"icon": "🕵️",
+"from": 7,
+"n": 4
+},
+{
+"title": "Repaso del Tema 9",
+"icon": "🔁",
+"from": 11,
+"n": 6
+},
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 17,
+"n": 4
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "Rompes una hoja de papel:",
+"opts": [
+"cambio físico",
+"cambio químico"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Quemas un trozo de madera:",
+"opts": [
+"cambio físico",
+"cambio químico"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Se derrite un cubito de hielo:",
+"opts": [
+"cambio físico",
+"cambio químico"
+],
+"a": 0,
+"keep": true,
+"why": "Sigue siendo **agua**."
+},
+{
+"t": "choice",
+"q": "Una bici vieja se cubre de óxido:",
+"opts": [
+"cambio físico",
+"cambio químico"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Horneas un bizcocho:",
+"opts": [
+"cambio físico",
+"cambio químico"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Disuelves azúcar en leche:",
+"opts": [
+"cambio físico",
+"cambio químico"
+],
+"a": 0,
+"keep": true,
+"why": "El azúcar sigue ahí: la leche sabe dulce."
+},
+{
+"t": "choice",
+"q": "Escucha: ¿qué cambio es?",
+"opts": [
+"cambio físico",
+"cambio químico"
+],
+"a": 1,
+"au": "au/31658ff4e3c404d9.mp3"
+},
+{
+"t": "type",
+"q": "Arder es una…",
+"a": [
+"combustión",
+"una combustión",
+"la combustión"
+]
+},
+{
+"t": "choice",
+"q": "¿Qué gas hace falta para que algo arda?",
+"opts": [
+"oxígeno",
+"nitrógeno",
+"vapor de agua"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué necesita el hierro para oxidarse?",
+"opts": [
+"oxígeno y agua",
+"luz y música",
+"sal y aceite"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Si algo hace burbujas, seguro que es un cambio químico.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "El agua que **hierve** hace burbujas y sigue siendo agua."
+},
+{
+"t": "match",
+"q": "Une cada palabra con lo que es:",
+"pairs": [
+[
+"masa",
+"cantidad de materia"
+],
+[
+"volumen",
+"sitio que ocupa"
+],
+[
+"densidad",
+"cuánta materia hay en el mismo sitio"
+]
+]
+},
+{
+"t": "choice",
+"q": "El vapor que toca una ventana fría se convierte en…",
+"opts": [
+"agua líquida",
+"hielo seco",
+"oxígeno"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Pasar de líquido a sólido es la…",
+"opts": [
+"solidificación",
+"fusión",
+"sublimación"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué mezcla es homogénea?",
+"opts": [
+"agua con sal disuelta",
+"una pizza",
+"arena y piedras"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Para separar arena y agua usas un…",
+"opts": [
+"filtro",
+"imán",
+"termómetro"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Una piedra se hunde porque es más densa que el agua.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿En qué se convierte la cera de la vela?",
+"opts": [
+"en dióxido de carbono y vapor de agua",
+"en más cera",
+"en hielo"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Por qué se apaga la vela si la tapas con un vaso?",
+"opts": [
+"se gasta el oxígeno",
+"se moja",
+"el vaso está frío"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿De qué color era al principio la Estatua de la Libertad?",
+"opts": [
+"marrón",
+"verde",
+"azul"
+],
+"a": 0
+},
+{
+"t": "num",
+"q": "¿Cuántas charlas dedicó Faraday a una vela?",
+"a": [
+6
+]
+}
+],
+"pagesLabel": "Tema 9",
+"film": {
+"src": "films/ch94-cambios-f-sicos-y-qu-micos-v1.mp4",
+"dur": 137.3
+},
+"min": 10,
+"pay": 0.08,
+"subjectShort": "Medio"
 }
 ]);
