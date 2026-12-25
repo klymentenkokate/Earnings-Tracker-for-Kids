@@ -7942,5 +7942,284 @@ schoolRegister({"id": "cm", "name": "Conocimiento del medio", "emoji": "🌍", "
 "min": 10,
 "pay": 0.08,
 "subjectShort": "Medio"
+},
+{
+"id": "cm-u7-l3",
+"unit": 7,
+"label": "Lección 3",
+"title": "Los animales vertebrados",
+"pages": "",
+"icon": "🐬",
+"intro": "**¿Un delfín es un pez?** Primero mira el vídeo y luego practica.\n\n- Los **vertebrados** tienen **columna vertebral**. Hay cinco grupos:\n- **Mamíferos**: pelo y leche · **aves**: plumas, pico y huevos · **reptiles**: piel seca con escamas.\n- **Anfibios**: piel húmeda y **metamorfosis** · **peces**: aletas y **branquias**.\n\n**Truco del día:** no mires dónde vive. Mira **de qué está cubierto** y **cómo respira** 🫁.",
+"sections": [
+{
+"title": "¿De qué grupo es?",
+"icon": "🐾",
+"from": 0,
+"n": 7
+},
+{
+"title": "Pistas de cada grupo",
+"icon": "🔎",
+"from": 7,
+"n": 5
+},
+{
+"title": "Piénsalo bien",
+"icon": "🤔",
+"from": 12,
+"n": 4
+},
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 16,
+"n": 4
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "Un murciélago es un…",
+"opts": [
+"mamífero",
+"ave",
+"reptil",
+"anfibio",
+"pez"
+],
+"a": 0,
+"keep": true,
+"why": "Vuela, pero tiene **pelo** y toma **leche**."
+},
+{
+"t": "choice",
+"q": "Un pingüino es un…",
+"opts": [
+"mamífero",
+"ave",
+"reptil",
+"anfibio",
+"pez"
+],
+"a": 1,
+"keep": true,
+"why": "No vuela, pero tiene **plumas** y pico."
+},
+{
+"t": "choice",
+"q": "Una tortuga es un…",
+"opts": [
+"mamífero",
+"ave",
+"reptil",
+"anfibio",
+"pez"
+],
+"a": 2,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Una salamandra es un…",
+"opts": [
+"mamífero",
+"ave",
+"reptil",
+"anfibio",
+"pez"
+],
+"a": 3,
+"keep": true,
+"why": "Se parece a una lagartija, pero su piel es húmeda y **sin escamas**."
+},
+{
+"t": "choice",
+"q": "Un tiburón es un…",
+"opts": [
+"mamífero",
+"ave",
+"reptil",
+"anfibio",
+"pez"
+],
+"a": 4,
+"keep": true,
+"why": "Respira por **branquias**."
+},
+{
+"t": "choice",
+"q": "Una ballena es un…",
+"opts": [
+"mamífero",
+"ave",
+"reptil",
+"anfibio",
+"pez"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿En qué grupo son TODOS reptiles?",
+"opts": [
+"cocodrilo, serpiente, lagarto",
+"rana, tortuga, sapo",
+"serpiente, lombriz, anguila"
+],
+"a": 0
+},
+{
+"t": "match",
+"q": "Une cada grupo con su pista:",
+"pairs": [
+[
+"mamíferos",
+"toman leche de su madre"
+],
+[
+"aves",
+"tienen plumas"
+],
+[
+"reptiles",
+"piel seca con escamas"
+],
+[
+"peces",
+"respiran siempre por branquias"
+]
+]
+},
+{
+"t": "choice",
+"q": "Escucha y di qué animal es:",
+"opts": [
+"una rana",
+"un pez",
+"una serpiente"
+],
+"a": 0,
+"au": "au/2a06025af6db2275.mp3"
+},
+{
+"t": "order",
+"q": "Ordena la vida de una rana:",
+"words": [
+"huevo",
+"renacuajo",
+"renacuajo con patas",
+"rana"
+],
+"a": [
+"huevo renacuajo renacuajo con patas rana"
+]
+},
+{
+"t": "type",
+"q": "¿Cómo se llama el cambio de renacuajo a rana?",
+"a": [
+"metamorfosis",
+"la metamorfosis"
+]
+},
+{
+"t": "type",
+"q": "¿Qué tienen los vertebrados y no los invertebrados? La columna…",
+"a": [
+"vertebral",
+"columna vertebral",
+"la columna vertebral"
+]
+},
+{
+"t": "choice",
+"q": "Todas las aves vuelan.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "El **pingüino** y el **avestruz** no vuelan."
+},
+{
+"t": "choice",
+"q": "Un delfín puede respirar debajo del agua.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "Tiene **pulmones**: sube a la superficie a tomar aire."
+},
+{
+"t": "choice",
+"q": "Descubres un animal con pelo que da leche a sus crías. ¿Qué es seguro?",
+"opts": [
+"que es un mamífero",
+"que vive en tierra",
+"que no nada"
+],
+"a": 0
+},
+{
+"t": "num",
+"q": "¿Cuántos grupos de vertebrados hay?",
+"a": [
+5
+]
+},
+{
+"t": "choice",
+"q": "¿Por qué sube el delfín a la superficie?",
+"opts": [
+"para tomar aire",
+"para tomar el sol",
+"para poner huevos"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué tiene de raro el ornitorrinco?",
+"opts": [
+"es un mamífero que pone huevos",
+"es un pez con patas",
+"es un ave sin plumas"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Dónde vive el ornitorrinco?",
+"opts": [
+"en Australia",
+"en España",
+"en el Polo Sur"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué pensó un científico de Londres al ver la primera piel?",
+"opts": [
+"que era una broma",
+"que era un sombrero",
+"que era un dragón"
+],
+"a": 0
+}
+],
+"pagesLabel": "Tema 7",
+"film": {
+"src": "films/ch73-los-animales-vertebrados-v2.mp4",
+"dur": 143.6
+},
+"min": 10,
+"pay": 0.08,
+"subjectShort": "Medio"
 }
 ]);
