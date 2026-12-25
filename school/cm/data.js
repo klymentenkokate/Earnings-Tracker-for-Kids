@@ -10707,5 +10707,267 @@ schoolRegister({"id": "cm", "name": "Conocimiento del medio", "emoji": "🌍", "
 "min": 11,
 "pay": 0.09,
 "subjectShort": "Medio"
+},
+{
+"id": "cm-u9-l3",
+"unit": 9,
+"label": "Lección 3",
+"title": "Las mezclas",
+"pages": "",
+"icon": "🥗",
+"intro": "**¿Cómo se saca la sal del mar?** Primero mira el vídeo y luego practica.\n\n- **Sustancia pura**: una sola · **mezcla**: varias juntas.\n- Mezcla **heterogénea**: se ven las partes 🥗 · **homogénea**: parece una sola cosa.\n- **Disolución**: el **soluto** (azúcar) se disuelve en el **disolvente** (agua).\n- Para separar: **imán**, **filtro**, **evaporación** y **decantación**.\n\n**Truco del día:** **homo** quiere decir **igual** y **hetero**, **diferente**.",
+"sections": [
+{
+"title": "¿Pura o mezcla?",
+"icon": "🔎",
+"from": 0,
+"n": 6
+},
+{
+"title": "Disoluciones",
+"icon": "🥛",
+"from": 6,
+"n": 4
+},
+{
+"title": "¿Cómo lo separas?",
+"icon": "🧲",
+"from": 10,
+"n": 6
+},
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 16,
+"n": 5
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "El oro puro es una…",
+"opts": [
+"sustancia pura",
+"mezcla"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "El agua de mar es una…",
+"opts": [
+"sustancia pura",
+"mezcla"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "El aire es una…",
+"opts": [
+"sustancia pura",
+"mezcla"
+],
+"a": 1,
+"keep": true,
+"why": "Tiene nitrógeno, oxígeno y otros gases."
+},
+{
+"t": "choice",
+"q": "Una ensalada es una mezcla…",
+"opts": [
+"homogénea",
+"heterogénea"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "El agua con azúcar bien disuelto es una mezcla…",
+"opts": [
+"homogénea",
+"heterogénea"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "El granito es una mezcla…",
+"opts": [
+"homogénea",
+"heterogénea"
+],
+"a": 1,
+"keep": true,
+"why": "Se ven los granos de distintos colores."
+},
+{
+"t": "choice",
+"q": "En el agua con sal, ¿cuál es el soluto?",
+"opts": [
+"la sal",
+"el agua",
+"el vaso"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Y el disolvente?",
+"opts": [
+"el agua",
+"la sal",
+"la cuchara"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Cuando el azúcar se disuelve, desaparece.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "Sigue ahí, en partículas muy pequeñas: el agua sabe **dulce**."
+},
+{
+"t": "num",
+"q": "Echas 10 g de sal en 200 g de agua. ¿Cuántos gramos tiene la mezcla?",
+"a": [
+210
+],
+"unit": "g",
+"why": "La sal no desaparece: 200 + 10 = **210 g**."
+},
+{
+"t": "choice",
+"q": "Clavos de hierro y arena:",
+"opts": [
+"imán 🧲",
+"filtro",
+"evaporación",
+"decantación"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Arena y agua:",
+"opts": [
+"imán 🧲",
+"filtro",
+"evaporación",
+"decantación"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Sal disuelta en agua, para quedarte con la sal:",
+"opts": [
+"imán 🧲",
+"filtro",
+"evaporación",
+"decantación"
+],
+"a": 2,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Aceite y agua:",
+"opts": [
+"imán 🧲",
+"filtro",
+"evaporación",
+"decantación"
+],
+"a": 3,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿Por qué el aceite se queda encima del agua?",
+"opts": [
+"es menos denso",
+"es más denso",
+"tiene más sal"
+],
+"a": 0
+},
+{
+"t": "order",
+"q": "Tienes clavos de hierro, arena y sal juntos. Ordena los pasos:",
+"words": [
+"sacar los clavos con un imán",
+"echar agua para disolver la sal",
+"filtrar la arena",
+"evaporar el agua"
+],
+"a": [
+"sacar los clavos con un imán echar agua para disolver la sal filtrar la arena evaporar el agua"
+]
+},
+{
+"t": "choice",
+"q": "¿En qué isla están las salinas de Janubio?",
+"opts": [
+"Lanzarote",
+"La Gomera",
+"Mallorca"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Quién evapora el agua en las salinas?",
+"opts": [
+"el sol",
+"la luna",
+"un imán"
+],
+"a": 0
+},
+{
+"t": "num",
+"q": "De cada 100 partes de aire, ¿cuántas son nitrógeno?",
+"a": [
+78
+]
+},
+{
+"t": "num",
+"q": "¿Y cuántas son oxígeno?",
+"a": [
+21
+]
+},
+{
+"t": "choice",
+"q": "¿Qué se ve en la leche con un microscopio?",
+"opts": [
+"gotitas de grasa",
+"granos de arena",
+"trocitos de sal"
+],
+"a": 0
+}
+],
+"pagesLabel": "Tema 9",
+"film": {
+"src": "films/ch93-las-mezclas-v1.mp4",
+"dur": 122.3
+},
+"min": 10,
+"pay": 0.08,
+"subjectShort": "Medio"
 }
 ]);
