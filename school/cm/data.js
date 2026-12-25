@@ -9891,5 +9891,280 @@ schoolRegister({"id": "cm", "name": "Conocimiento del medio", "emoji": "🌍", "
 "min": 10,
 "pay": 0.08,
 "subjectShort": "Medio"
+},
+{
+"id": "cm-u8-l5",
+"unit": 8,
+"label": "Lección 5",
+"title": "Cuidamos el planeta · repaso",
+"pages": "",
+"icon": "🌍",
+"intro": "**¿Se puede salvar a un animal que casi había desaparecido?** Primero mira el vídeo y luego practica.\n\n- Dañan los ecosistemas: cortar demasiados árboles, la **contaminación**, pescar o cazar demasiado, el **cambio climático** y las **especies invasoras**.\n- Las tres erres, en orden: **reducir**, **reutilizar** y **reciclar** ♻️.\n- Para salvar a un animal hay que cuidar **todo su ecosistema**.\n\n**Y además, repaso** de todo el Tema 8. ¡Tú puedes! 💪",
+"sections": [
+{
+"title": "Las tres erres",
+"icon": "♻️",
+"from": 0,
+"n": 7
+},
+{
+"title": "Problemas y soluciones",
+"icon": "🛟",
+"from": 7,
+"n": 3
+},
+{
+"title": "Repaso del Tema 8",
+"icon": "🔁",
+"from": 10,
+"n": 6
+},
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 16,
+"n": 5
+}
+],
+"items": [
+{
+"t": "order",
+"q": "Ordena las tres erres:",
+"words": [
+"reducir",
+"reutilizar",
+"reciclar"
+],
+"a": [
+"reducir reutilizar reciclar"
+]
+},
+{
+"t": "choice",
+"q": "Usar un bote de cristal vacío para guardar lápices es…",
+"opts": [
+"reutilizar",
+"reciclar",
+"reducir"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Llevar tu botella de casa y no comprar una de plástico es…",
+"opts": [
+"reducir",
+"reciclar",
+"contaminar"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Un periódico viejo va al contenedor…",
+"opts": [
+"amarillo 🟡",
+"azul 🔵",
+"verde 🟢",
+"marrón 🟤"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Una lata de refresco va al contenedor…",
+"opts": [
+"amarillo 🟡",
+"azul 🔵",
+"verde 🟢",
+"marrón 🟤"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Un tarro de cristal va al contenedor…",
+"opts": [
+"amarillo 🟡",
+"azul 🔵",
+"verde 🟢",
+"marrón 🟤"
+],
+"a": 2,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Una piel de naranja va al contenedor…",
+"opts": [
+"amarillo 🟡",
+"azul 🔵",
+"verde 🟢",
+"marrón 🟤"
+],
+"a": 3,
+"keep": true
+},
+{
+"t": "match",
+"q": "Une cada problema con una solución:",
+"pairs": [
+[
+"demasiado plástico",
+"usar menos y reciclar"
+],
+[
+"pocos árboles",
+"plantar y proteger bosques"
+],
+[
+"un animal en peligro",
+"cuidar todo su ecosistema"
+]
+]
+},
+{
+"t": "choice",
+"q": "Alguien suelta su tortuga de otro país en un lago. ¿Por qué es mala idea?",
+"opts": [
+"puede quitarles el sitio a los de allí",
+"porque las tortugas no nadan",
+"porque el lago se seca"
+],
+"a": 0,
+"why": "Puede convertirse en una **especie invasora**."
+},
+{
+"t": "choice",
+"q": "Una botella de plástico desaparece en unos meses.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "Se calcula que tarda unos **450 años**."
+},
+{
+"t": "choice",
+"q": "El agua, la luz y el suelo forman el…",
+"opts": [
+"biotopo",
+"consumidor",
+"hábitat del pato"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Quién es el productor en hierba → ratón → lechuza?",
+"opts": [
+"la hierba",
+"el ratón",
+"la lechuza"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "La pulga y el gato son un ejemplo de…",
+"opts": [
+"parasitismo",
+"mutualismo",
+"comensalismo"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué ecosistema es acuático?",
+"opts": [
+"una charca",
+"la sabana",
+"un bosque"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Escucha y di quiénes somos:",
+"opts": [
+"los descomponedores",
+"los productores",
+"los consumidores"
+],
+"a": 0,
+"au": "au/a5f086de3bb0d243.mp3"
+},
+{
+"t": "type",
+"q": "Todos los ecosistemas de la Tierra juntos forman la…",
+"a": [
+"biosfera",
+"la biosfera",
+"biósfera"
+]
+},
+{
+"t": "choice",
+"q": "¿Cuántos linces ibéricos quedaban en 2002?",
+"opts": [
+"menos de cien",
+"unos mil",
+"más de dos mil"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Y cuántos se contaron en 2025?",
+"opts": [
+"más de dos mil seiscientos",
+"unos trescientos",
+"ninguno"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Cuál es la comida preferida del lince?",
+"opts": [
+"el conejo",
+"la hierba",
+"la miel"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿De qué nos protege la capa de ozono?",
+"opts": [
+"del Sol",
+"de la lluvia",
+"de los ruidos"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué hicieron los países para curarla?",
+"opts": [
+"dejar los gases que la dañaban",
+"taparla con nubes",
+"pintarla de azul"
+],
+"a": 0
+}
+],
+"pagesLabel": "Tema 8",
+"film": {
+"src": "films/ch85-cuidamos-el-planeta-v1.mp4",
+"dur": 130.0
+},
+"min": 10,
+"pay": 0.08,
+"subjectShort": "Medio"
 }
 ]);
