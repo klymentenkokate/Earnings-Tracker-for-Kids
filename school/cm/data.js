@@ -7089,5 +7089,310 @@ schoolRegister({"id": "cm", "name": "Conocimiento del medio", "emoji": "🌍", "
 "min": 10,
 "pay": 0.08,
 "subjectShort": "Medio"
+},
+{
+"id": "cm-u6-l5",
+"unit": 6,
+"label": "Lección 5",
+"title": "De la célula al organismo · repaso",
+"pages": "",
+"icon": "🪜",
+"intro": "**¿En qué se parece tu cuerpo a un castillo de piezas?** Primero mira el vídeo y luego practica.\n\n- **Célula** → **tejido** (células parecidas) → **órgano** (varios tejidos) → **aparato o sistema** (varios órganos) → **organismo** (todo junto).\n- Las plantas también tienen órganos: **raíz**, **tallo** y **hojas**.\n- No todos suben la escalera entera: una bacteria se queda en **célula**.\n\n**Y además, repaso** de todo el Tema 6. ¡Tú puedes! 💪",
+"sections": [
+{
+"title": "Los cinco niveles",
+"icon": "🪜",
+"from": 0,
+"n": 7
+},
+{
+"title": "Plantas y otros seres vivos",
+"icon": "🌹",
+"from": 7,
+"n": 4
+},
+{
+"title": "Repaso del Tema 6",
+"icon": "🔁",
+"from": 11,
+"n": 7
+},
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 18,
+"n": 4
+}
+],
+"items": [
+{
+"t": "order",
+"q": "Ordena de más pequeño a más grande:",
+"words": [
+"célula",
+"tejido",
+"órgano",
+"aparato",
+"organismo"
+],
+"a": [
+"célula tejido órgano aparato organismo"
+]
+},
+{
+"t": "match",
+"q": "Une cada nivel con lo que es:",
+"pairs": [
+[
+"tejido",
+"muchas células parecidas juntas"
+],
+[
+"órgano",
+"varios tejidos que trabajan juntos"
+],
+[
+"aparato",
+"varios órganos que colaboran"
+],
+[
+"organismo",
+"todos los aparatos juntos"
+]
+]
+},
+{
+"t": "choice",
+"q": "El corazón es un…",
+"opts": [
+"célula",
+"tejido",
+"órgano",
+"aparato o sistema",
+"organismo"
+],
+"a": 2,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Una neurona es una…",
+"opts": [
+"célula",
+"tejido",
+"órgano",
+"aparato o sistema",
+"organismo"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "El digestivo es un…",
+"opts": [
+"célula",
+"tejido",
+"órgano",
+"aparato o sistema",
+"organismo"
+],
+"a": 3,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Un caballo entero es un…",
+"opts": [
+"célula",
+"tejido",
+"órgano",
+"aparato o sistema",
+"organismo"
+],
+"a": 4,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Muchas células musculares juntas forman un…",
+"opts": [
+"célula",
+"tejido",
+"órgano",
+"aparato o sistema",
+"organismo"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "match",
+"q": "Une cada órgano de la planta con su trabajo:",
+"pairs": [
+[
+"raíz",
+"toma agua"
+],
+[
+"tallo",
+"sube el agua"
+],
+[
+"hoja",
+"fabrica el alimento"
+]
+]
+},
+{
+"t": "choice",
+"q": "Un rosal es un organismo.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "¿En qué nivel se queda una bacteria?",
+"opts": [
+"célula",
+"tejido",
+"órgano"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué le falta a una medusa?",
+"opts": [
+"corazón y cerebro",
+"células",
+"tejidos"
+],
+"a": 0
+},
+{
+"t": "match",
+"q": "Une cada función vital con un ejemplo:",
+"pairs": [
+[
+"nutrición",
+"un conejo come una zanahoria"
+],
+[
+"relación",
+"un gato oye un ruido y salta"
+],
+[
+"reproducción",
+"una gallina pone un huevo y nace un pollito"
+]
+]
+},
+{
+"t": "type",
+"q": "¿Qué parte de la célula guarda las instrucciones?",
+"a": [
+"núcleo",
+"el núcleo"
+]
+},
+{
+"t": "type",
+"q": "¿Qué parte rodea la célula y controla qué entra y qué sale?",
+"a": [
+"membrana",
+"la membrana"
+]
+},
+{
+"t": "choice",
+"q": "¿Qué tres cosas tiene la célula vegetal y no la animal?",
+"opts": [
+"pared celular, cloroplastos y vacuola grande",
+"membrana, citoplasma y núcleo",
+"mitocondrias, membrana y núcleo"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Ves una célula con pared y muchos cloroplastos. ¿De dónde puede ser?",
+"opts": [
+"de una hoja",
+"de un músculo",
+"de la piel de un gato"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Cuál de estos seres vivos es unicelular?",
+"opts": [
+"un paramecio",
+"una seta",
+"una mosca"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Cuál de estos es un ser inerte?",
+"opts": [
+"una piedra",
+"una seta",
+"una bacteria"
+],
+"a": 0
+},
+{
+"t": "num",
+"q": "¿Cuántos niveles tiene tu cuerpo?",
+"a": [
+5
+]
+},
+{
+"t": "choice",
+"q": "¿Dónde vive el ajolote?",
+"opts": [
+"en unos lagos de México",
+"en el desierto",
+"en el Polo Norte"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué pasa si un ajolote pierde una pata?",
+"opts": [
+"le crece otra nueva",
+"le sale una aleta",
+"se queda sin ella"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Cómo la fabrica?",
+"opts": [
+"sus células se dividen",
+"la pide prestada",
+"la hace de barro"
+],
+"a": 0
+}
+],
+"pagesLabel": "Tema 6",
+"film": {
+"src": "films/ch65-de-la-c-lula-al-organismo-v1.mp4",
+"dur": 139.6
+},
+"min": 11,
+"pay": 0.09,
+"subjectShort": "Medio"
 }
 ]);
