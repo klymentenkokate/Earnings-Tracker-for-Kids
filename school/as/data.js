@@ -550,5 +550,175 @@ schoolRegister({"id": "as", "name": "Astrofísica", "emoji": "🔭", "book": "As
 "min": 6,
 "pay": 0.05,
 "subjectShort": "Astro"
+},
+{
+"id": "as-u1-l4",
+"unit": 4,
+"label": "Lección 4",
+"title": "Dos cráteres ancianos",
+"pages": "",
+"icon": "👴",
+"intro": "**En la Luna no llueve ni hay viento. ¿Quién gasta los cráteres?** Mira el vídeo y después practica.\n\n• En tu mapa son el **número 158** (Albategnius) y el **140** (Hipparchus). Están muy cerca del centro de la Luna.\n• Los cráteres se gastan porque **caen otras rocas**, grandes y pequeñas, durante miles de millones de años.\n• **La pista:** un cráter de borde nítido suele ser joven. Si está roto y suave, suele ser viejo.\n\n🔭 **Cuándo verlos desde Tenerife**\n• **Viernes 15 de enero, de 21:00 a 22:30**, hacia el oeste, con la Luna alta.\n• Verás **media Luna**. Busca cerca del centro, junto a la línea de sombra.\n• **¿Nubes?** Prueba el sábado 16 de enero a las 20:30 (sombras más cortas) o el sábado 13 de febrero a las 20:00.\n\n**Regla de oro:** **nunca** apuntes al Sol con el telescopio **ni con el buscador**, ni un segundo. Mira siempre con un adulto, cuando el Sol ya se haya escondido del todo. ☀️🚫",
+"sections": [
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 0,
+"n": 5
+},
+{
+"title": "¿Joven o viejo?",
+"icon": "🔍",
+"from": 5,
+"n": 4
+},
+{
+"title": "Mira como Galileo",
+"icon": "🔭",
+"from": 9,
+"n": 3
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "¿Quién gasta los cráteres de la Luna?",
+"opts": [
+"las rocas que caen del espacio",
+"la lluvia",
+"el viento",
+"las olas"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Albategnius e Hipparchus. ¿Cuál está más gastado?",
+"opts": [
+"Hipparchus",
+"Albategnius"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué es Klein?",
+"opts": [
+"un cráter más joven en el borde de Albategnius",
+"un astronauta",
+"una montaña de Tenerife"
+],
+"a": 0
+},
+{
+"t": "order",
+"q": "Ordena la vida de un cráter:",
+"words": [
+"nace con el borde nítido",
+"caen rocas durante miles de millones de años",
+"los bordes se rompen",
+"casi desaparece"
+],
+"a": [
+"nace con el borde nítido caen rocas durante miles de millones de años los bordes se rompen casi desaparece"
+]
+},
+{
+"t": "choice",
+"q": "La montaña central de Albategnius ha desaparecido.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "Sigue ahí. ¡Búscala con el telescopio!"
+},
+{
+"t": "match",
+"q": "Une cada pista con lo que suele significar:",
+"pairs": [
+[
+"borde nítido",
+"cráter joven"
+],
+[
+"borde roto y suave",
+"cráter viejo"
+],
+[
+"un cráter encima de otro",
+"el de encima es más joven"
+]
+]
+},
+{
+"t": "choice",
+"q": "Las huellas de los astronautas siguen en la Luna. ¿Por qué duran tanto?",
+"opts": [
+"no hay viento ni lluvia que las borren",
+"alguien las limpia",
+"son de metal"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "En la Tierra casi no vemos cráteres. ¿Por qué?",
+"opts": [
+"el agua y el viento los borran, y las plantas los tapan",
+"nunca cayó ninguna roca",
+"la Tierra es demasiado blanda"
+],
+"a": 0
+},
+{
+"t": "num",
+"q": "Albategnius mide unos 130 km e Hipparchus, unos 150 km. ¿Cuántos kilómetros más mide Hipparchus?",
+"a": [
+20
+],
+"why": "**150 − 130 = 20** km."
+},
+{
+"t": "choice",
+"q": "¿Qué hizo Galileo en 1610?",
+"opts": [
+"publicó sus dibujos de la Luna",
+"viajó a la Luna",
+"hizo la primera foto de la Luna"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "El 15 de enero, ¿qué forma tendrá la Luna?",
+"opts": [
+"media Luna",
+"luna llena",
+"una sonrisa muy finita"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Escucha la pista y elige el cráter:",
+"opts": [
+"Hipparchus",
+"Albategnius",
+"Theophilus"
+],
+"a": 0,
+"au": "au/0e15aaa20113fb25.mp3"
+}
+],
+"pagesLabel": "Tema 1",
+"film": {
+"src": "films/ch14-albategnius-hipparchus.mp4",
+"dur": 80.9
+},
+"min": 6,
+"pay": 0.05,
+"subjectShort": "Astro"
 }
 ]);
