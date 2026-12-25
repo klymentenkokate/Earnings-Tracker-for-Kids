@@ -6540,5 +6540,280 @@ schoolRegister({"id": "cm", "name": "Conocimiento del medio", "emoji": "🌍", "
 "min": 12,
 "pay": 0.1,
 "subjectShort": "Medio"
+},
+{
+"id": "cm-u6-l3",
+"unit": 6,
+"label": "Lección 3",
+"title": "Célula animal y célula vegetal",
+"pages": "",
+"icon": "🌿",
+"intro": "**¿Por qué las plantas son verdes y tú no?** Primero mira el vídeo y luego practica.\n\n- **Las dos** tienen membrana, citoplasma, núcleo y mitocondrias.\n- **Solo la vegetal** tiene: **pared celular** (dura, le da forma de caja), **cloroplastos** (verdes, hacen la **fotosíntesis**) y una **vacuola muy grande** (almacén de agua).\n- Las células animales tienen vacuolas pequeñitas o ninguna.\n\n**Truco del día:** recuerda las tres de la vegetal con **P-C-V**: **P**ared, **C**loroplastos, **V**acuola grande 🌱.",
+"sections": [
+{
+"title": "¿Quién lo tiene?",
+"icon": "✅",
+"from": 0,
+"n": 7
+},
+{
+"title": "¿Animal o vegetal?",
+"icon": "🔎",
+"from": 7,
+"n": 5
+},
+{
+"title": "¿Para qué sirve?",
+"icon": "🛠️",
+"from": 12,
+"n": 6
+},
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 18,
+"n": 4
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "La membrana la tienen…",
+"opts": [
+"las dos",
+"solo la vegetal"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Los cloroplastos los tiene…",
+"opts": [
+"las dos",
+"solo la vegetal"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "El núcleo lo tienen…",
+"opts": [
+"las dos",
+"solo la vegetal"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "La pared celular la tiene…",
+"opts": [
+"las dos",
+"solo la vegetal"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "El citoplasma lo tienen…",
+"opts": [
+"las dos",
+"solo la vegetal"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Una vacuola muy grande la tiene…",
+"opts": [
+"las dos",
+"solo la vegetal"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Las mitocondrias las tienen…",
+"opts": [
+"las dos",
+"solo la vegetal"
+],
+"a": 0,
+"keep": true,
+"why": "¡Las plantas también necesitan **energía**!"
+},
+{
+"t": "choice",
+"q": "Ves una célula con forma de caja y bolitas verdes. Es una célula…",
+"opts": [
+"animal",
+"vegetal"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Ves una célula redondeada, sin pared y sin nada verde. Es una célula…",
+"opts": [
+"animal",
+"vegetal"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Una célula de la piel de un perro es una célula…",
+"opts": [
+"animal",
+"vegetal"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Una célula de una hoja de lechuga es una célula…",
+"opts": [
+"animal",
+"vegetal"
+],
+"a": 1,
+"keep": true
+},
+{
+"t": "choice",
+"q": "Escucha y di qué célula es:",
+"opts": [
+"animal",
+"vegetal"
+],
+"a": 1,
+"au": "au/034e8f7720f4f650.mp3"
+},
+{
+"t": "match",
+"q": "Une cada parte con su trabajo:",
+"pairs": [
+[
+"pared celular",
+"da forma y dureza"
+],
+[
+"cloroplastos",
+"fabrican azúcar con la luz"
+],
+[
+"vacuola",
+"guarda agua"
+],
+[
+"membrana",
+"controla qué entra y sale"
+]
+]
+},
+{
+"t": "type",
+"q": "¿Cómo se llama la sustancia verde de los cloroplastos?",
+"a": [
+"clorofila",
+"la clorofila"
+]
+},
+{
+"t": "type",
+"q": "Fabricar alimento con luz, agua y aire se llama…",
+"a": [
+"fotosíntesis",
+"la fotosíntesis"
+]
+},
+{
+"t": "choice",
+"q": "¿Por qué una flor sin agua se pone mustia?",
+"opts": [
+"porque sus vacuolas se vacían",
+"porque pierde los huesos",
+"porque se aburre"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Por qué las raíces casi nunca son verdes?",
+"opts": [
+"porque están a oscuras y no tienen cloroplastos",
+"porque no están vivas",
+"porque comen tierra"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Un árbol se mantiene de pie gracias a sus huesos.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "No tiene huesos: lo sujetan las **paredes duras** de sus células."
+},
+{
+"t": "choice",
+"q": "¿Con qué se comparan los cloroplastos?",
+"opts": [
+"con cocinas solares",
+"con neveras",
+"con ruedas"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué animal guarda cloroplastos en sus células?",
+"opts": [
+"una babosa de mar llamada Elysia",
+"una rana",
+"un loro verde"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿De dónde los saca?",
+"opts": [
+"de las algas que come",
+"del sol",
+"de otras babosas"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué forma acaba teniendo?",
+"opts": [
+"forma de hoja",
+"forma de estrella",
+"forma de cubo"
+],
+"a": 0
+}
+],
+"pagesLabel": "Tema 6",
+"film": {
+"src": "films/ch63-c-lula-animal-y-c-lula-vegetal-v1.mp4",
+"dur": 147.3
+},
+"min": 10,
+"pay": 0.08,
+"subjectShort": "Medio"
 }
 ]);
