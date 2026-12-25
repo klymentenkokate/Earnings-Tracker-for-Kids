@@ -155,7 +155,7 @@ function openSchoolPack(id) {
   schoolCur = { subject: p.subject, pack: p, i: 0, done: false };
   const st = schoolPackState(p);
   const dir = `school/${p.subject}/`;
-  const film = p.film ? `<div class="sch-film"><video id="sch-vid" src="${MEDIA_BASE}${dir}${p.film.src}" controls playsinline preload="auto"></video>
+  const film = p.film ? `<div class="sch-film"><video id="sch-vid" controls playsinline></video>
       <div class="sch-film-hint" id="sch-film-hint">${st.watched ? 'Ya lo has visto: puedes verlo otra vez o empezar.' : 'Mira el vídeo hasta el final y se abren los ejercicios.'}</div></div>` : '';
   const canStart = !p.film || st.watched;
   schoolShow(`<div class="sch-top"><button class="btn-quiz-back" onclick="openSchoolSubject('${p.subject}')">←</button>
@@ -170,6 +170,7 @@ function openSchoolPack(id) {
                 : `<button class="btn-quiz-retake" id="sch-go" ${canStart ? '' : 'disabled'} onclick="schoolStart(false)">▶️ Empezar</button>`}
     </div>`);
   const vid = document.getElementById('sch-vid');
+  if (vid) { const u = MEDIA_BASE + dir + p.film.src; window.filmLoad ? filmLoad(vid, u) : (vid.src = u); }   // whole film first, then play (filmload.js)
   if (vid) vid.addEventListener('ended', () => {
     st.watched = true; save();
     const go = document.getElementById('sch-go'); if (go) go.disabled = false;

@@ -1692,9 +1692,10 @@ const MEDIA_BASE = 'https://kid-films.pages.dev/';</script>
 <script src="garden/quiz-data.js?v=1"></script>
 <script src="peter/quiz-data.js?v=1"></script>
 <script src="prince/quiz-data.js?v=1"></script>
-<script src="school/school.js?v=15"></script>
+<script src="filmload.js?v=1"></script>
+<script src="school/school.js?v=16"></script>
 <script src="qi/bank.js?v=643"></script>
-<script src="qi/qi.js?v=3"></script>
+<script src="qi/qi.js?v=4"></script>
 <script src="qi/xmas.js?v=30"></script>
 <script src="ol/bank.js?v=68"></script>
 <script src="ol/voice.js?v=68"></script>
@@ -6954,7 +6955,7 @@ function openOzChapter(n) {
   document.getElementById('oz-play').style.display = 'none';
   document.getElementById('oz-done').style.display = 'none';
   const vid = document.getElementById('oz-vid');
-  vid.src = MEDIA_BASE + ozBook().dir + ch.video;
+  const ozUrl = MEDIA_BASE + ozBook().dir + ch.video; window.filmLoad ? filmLoad(vid, ozUrl) : (vid.src = ozUrl);
   const watched = !!ozState().watched[n];
   document.getElementById('oz-start').disabled = !watched;
   document.getElementById('oz-hint').textContent = watched

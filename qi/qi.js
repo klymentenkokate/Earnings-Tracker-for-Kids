@@ -112,6 +112,7 @@ function qiSpin() {
 function qiQuestion() {
   const q = qiG.cur;
   qiSound('pop');
+  if (window.filmPrefetch && QI_FILMS[q.id]) filmPrefetch(MEDIA_BASE + 'qi/films/' + QI_FILMS[q.id]);   // load the film while they think
   qiShow(`<div class="qi-stage">
     <div class="qi-qn">Pregunta ${qiG.n} de ${qiG.per} · ${q.emoji}</div>
     <div class="qi-q">${qiE(q.q)}</div><div class="qi-qes">${qiE(q.qes)}</div>
@@ -183,9 +184,9 @@ function qiTruthPlayers() {
 // ---------- the explainer film ----------
 function qiFilm() {
   const q = qiG.cur;
-  qiShow(`<div class="qi-film"><video id="qi-vid" src="${MEDIA_BASE}qi/films/${QI_FILMS[q.id]}" controls autoplay playsinline></video>
+  qiShow(`<div class="qi-film"><video id="qi-vid" controls playsinline></video>
     <button class="qi-btn big" onclick="qiBoard()">Marcador →</button></div>`, 'film');
-  const v = document.getElementById('qi-vid'); if (v) { v.play().catch(() => {}); v.onended = () => qiBoard(); }
+  const v = document.getElementById('qi-vid'); if (v) { const u = MEDIA_BASE + 'qi/films/' + QI_FILMS[q.id]; if (window.filmLoad) filmLoad(v, u, { autoplay: true }); else { v.src = u; v.play().catch(() => {}); } v.onended = () => qiBoard(); }
 }
 
 // ---------- scoreboard ----------
