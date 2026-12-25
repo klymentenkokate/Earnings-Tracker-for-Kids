@@ -720,5 +720,182 @@ schoolRegister({"id": "as", "name": "Astrofísica", "emoji": "🔭", "book": "As
 "min": 6,
 "pay": 0.05,
 "subjectShort": "Astro"
+},
+{
+"id": "as-u1-l5",
+"unit": 5,
+"label": "Lección 5",
+"title": "Copernicus, el monarca de la Luna",
+"pages": "",
+"icon": "👑",
+"intro": "**Un cráter con dos caras: una noche verás sombras y otra noche, rayos.** Mira el vídeo y después practica.\n\n• **Cómo encontrarlo:** está a la **izquierda** del centro de la Luna, un poco hacia arriba. Es redondo y muy nítido. ¿Está en tu lista? Búscalo por su nombre.\n• Es un cráter **joven** para la Luna: tiene unos **800 millones de años**.\n• Los **rayos** son polvo claro que salió volando con el choque.\n\n🔭 **Cuándo verlo desde Tenerife**\n• **Domingo 17 de enero, de 21:30 a 22:30**, hacia el oeste, con la Luna muy alta. Fíjate en las **sombras** de dentro.\n• **Jueves 21 de enero, a las 21:00**, hacia el este. Casi luna llena: busca los **rayos**. La Luna brilla mucho, así que es normal que deslumbre un poco. No daña la vista.\n• **¡Ojo!** En el cielo, la Luna se ve girada. A simple vista, Copernicus estará **por encima** del centro el día 17 y **por debajo** el día 21. Gira el mapa hasta que coincida.\n• **¿Nubes?** Prueba el lunes 18 de enero a las 20:30 (sombras más cortas) o el miércoles 17 de marzo a las 20:00.\n\n**Regla de oro:** **nunca** apuntes al Sol con el telescopio **ni con el buscador**, ni un segundo. Mira siempre con un adulto, cuando el Sol ya se haya escondido del todo. ☀️🚫",
+"sections": [
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 0,
+"n": 5
+},
+{
+"title": "Dos caras",
+"icon": "🌗",
+"from": 5,
+"n": 4
+},
+{
+"title": "Repaso de tus cráteres y montañas",
+"icon": "🏆",
+"from": 9,
+"n": 3
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "¿Cómo apodaron a Copernicus?",
+"opts": [
+"el monarca de la Luna",
+"el abuelo de la Luna",
+"el fantasma de la Luna"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué son los rayos de Copernicus?",
+"opts": [
+"polvo claro que lanzó el choque",
+"rayos de tormenta",
+"ríos de agua",
+"caminos de astronautas"
+],
+"a": 0
+},
+{
+"t": "num",
+"q": "Copernicus mide 93 km de lado a lado. Uno de sus rayos llega a 800 km. ¿Cuántos kilómetros más mide el rayo?",
+"a": [
+707
+],
+"why": "**800 − 93 = 707** km."
+},
+{
+"t": "choice",
+"q": "Copernicus es un cráter joven, comparado con otros de la Luna.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true
+},
+{
+"t": "order",
+"q": "Ordena lo que pasó:",
+"words": [
+"llega una roca muy rápida",
+"choca y explota",
+"sale polvo claro volando",
+"el polvo cae y dibuja los rayos"
+],
+"a": [
+"llega una roca muy rápida choca y explota sale polvo claro volando el polvo cae y dibuja los rayos"
+]
+},
+{
+"t": "choice",
+"q": "¿Cuándo se ven mejor los rayos?",
+"opts": [
+"casi con luna llena",
+"con luna nueva",
+"cuando la Luna es muy finita"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Cuándo se ven mejor los escalones y las sombras?",
+"opts": [
+"cuando allí está amaneciendo",
+"con luna llena",
+"con luna nueva"
+],
+"a": 0
+},
+{
+"t": "match",
+"q": "Une cada noche con lo que buscarás:",
+"pairs": [
+[
+"17 de enero",
+"sombras dentro del cráter"
+],
+[
+"21 de enero",
+"rayos claros"
+]
+]
+},
+{
+"t": "choice",
+"q": "¿Por qué el borde de Copernicus está tan nítido?",
+"opts": [
+"es joven y casi no se ha gastado",
+"lo limpia el viento",
+"lo pintaron"
+],
+"a": 0
+},
+{
+"t": "match",
+"q": "Une cada lugar con su pista:",
+"pairs": [
+[
+"Montes Tenerife",
+"islas en un mar de lava"
+],
+[
+"Langrenus",
+"cerca del borde derecho del mapa"
+],
+[
+"Theophilus",
+"le comió un trozo a Cyrillus"
+],
+[
+"Hipparchus",
+"casi ha desaparecido"
+]
+]
+},
+{
+"t": "choice",
+"q": "Escucha la pista y elige el cráter:",
+"opts": [
+"Copernicus",
+"Hipparchus",
+"Cyrillus"
+],
+"a": 0,
+"au": "au/cd50370901c941c1.mp3"
+},
+{
+"t": "type",
+"q": "¿Cómo se llaman las marcas claras que salen de Copernicus en todas direcciones?",
+"a": [
+"rayos",
+"los rayos",
+"rayo"
+]
+}
+],
+"pagesLabel": "Tema 1",
+"film": {
+"src": "films/ch15-copernicus-v2.mp4",
+"dur": 72.8
+},
+"min": 6,
+"pay": 0.05,
+"subjectShort": "Astro"
 }
 ]);
