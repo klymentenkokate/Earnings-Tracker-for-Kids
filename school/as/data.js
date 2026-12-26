@@ -2911,6 +2911,179 @@ schoolRegister({"id": "as", "name": "Astrofísica", "emoji": "🔭", "book": "As
 "min": 8,
 "pay": 0.07,
 "subjectShort": "Astro"
+},
+{
+"id": "as-u3-l13",
+"unit": 3,
+"label": "Pregunta 13",
+"title": "¿Cómo se vive en el espacio?",
+"pages": "",
+"icon": "🧑‍🚀",
+"intro": "**Antes de ver el vídeo, haz una apuesta:** ¿cuántas veces al día sale el Sol para un astronauta?\n\n• La **Estación Espacial** vuela a unos **400 kilómetros** de altura. Da una vuelta a la Tierra cada **hora y media**.\n• Siempre hay gente dentro **desde noviembre del año 2000**. ¡Ni un solo día vacía!\n• Reciclan casi toda el agua: de cada **100** gotas recuperan **98**. También las del pis y las del sudor.\n\n📰 **Lo último: Navidad de 2026**\n• **Siete personas** han pasado esta Navidad en la Estación.\n• En **Nochebuena**, dos de ellas salieron fuera con sus trajes durante **más de seis horas**, para empezar a cambiar una bomba rota.\n\n👀 **Para verla desde casa**\n• Se ve **sin telescopio**, poco después de anochecer o poco antes de amanecer. Es un punto muy brillante que cruza el cielo en unos minutos y **no parpadea**. Si parpadea, ¡es un avión!\n• No pasa todas las noches. Pide a un adulto que busque la próxima en la página de la NASA **Spot the Station**.\n\n💬 **Para contar en la cena:** «En el espacio, el pis de hoy es el café de mañana».\n\nFotos: NASA y ESA/NASA. Mapa de la Tierra: Solar System Scope (CC BY 4.0).",
+"sections": [
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 0,
+"n": 4
+},
+{
+"title": "Piensa como un científico",
+"icon": "🧠",
+"from": 4,
+"n": 4
+},
+{
+"title": "¿Lo has entendido?",
+"icon": "🚀",
+"from": 8,
+"n": 4
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "¿Cuántas veces al día amanece en la Estación Espacial?",
+"opts": [
+"16",
+"1",
+"100"
+],
+"a": 0,
+"why": "Da una vuelta a la Tierra cada hora y media. ¡Y en cada vuelta sale el Sol!"
+},
+{
+"t": "choice",
+"q": "¿Por qué atan el saco de dormir a la pared?",
+"opts": [
+"para no irse flotando",
+"para no pasar frío",
+"para no hacer ruido"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Por qué no comen pan?",
+"opts": [
+"porque las migas flotarían por todas partes",
+"porque no les gusta",
+"porque pesa mucho"
+],
+"a": 0
+},
+{
+"t": "match",
+"q": "Une cada cosa con su número:",
+"pairs": [
+[
+"Horas de deporte al día",
+"2"
+],
+[
+"Personas en la Estación",
+"7"
+],
+[
+"Kilómetros de altura",
+"400"
+]
+]
+},
+{
+"t": "choice",
+"q": "¿Por qué el váter funciona como una aspiradora?",
+"opts": [
+"porque allí nada cae hacia abajo",
+"porque es más barato",
+"para que no huela a café"
+],
+"a": 0,
+"why": "En la Estación todo flota. El aire se lleva lo que en casa **se cae solo**."
+},
+{
+"t": "order",
+"q": "Ordena el viaje del agua:",
+"words": [
+"Un astronauta bebe café.",
+"Hace pis.",
+"Una máquina limpia el pis.",
+"Con el agua limpia hace otro café."
+],
+"a": [
+"Un astronauta bebe café. Hace pis. Una máquina limpia el pis. Con el agua limpia hace otro café."
+]
+},
+{
+"t": "num",
+"q": "La Estación tarda **90 minutos** en dar una vuelta. ¿Cuántos minutos tarda en dar **dos** vueltas?",
+"a": [
+180
+],
+"why": "90 + 90 = **180** minutos. ¡Son tres horas!"
+},
+{
+"t": "choice",
+"q": "Si flotas todo el día sin hacer ejercicio, los músculos se ponen más fuertes.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "Es al revés: como casi no trabajan, **se debilitan**. Por eso hacen dos horas de deporte."
+},
+{
+"t": "choice",
+"q": "Una astronauta mide 171 centímetros en la Tierra. ¿Cuánto puede medir en el espacio?",
+"opts": [
+"unos 174 centímetros",
+"unos 160 centímetros",
+"unos 250 centímetros"
+],
+"a": 0,
+"why": "Le pasó de verdad a **Kate Rubins**. Al volver a casa, se encogió otra vez."
+},
+{
+"t": "choice",
+"q": "Ves una luz que cruza el cielo de noche y parpadea. ¿Qué es?",
+"opts": [
+"un avión",
+"la Estación Espacial",
+"la Luna"
+],
+"a": 0
+},
+{
+"t": "type",
+"q": "Allí arriba no hay pan. ¿Con qué comida de los tacos lo cambian? Una…",
+"a": [
+"tortita",
+"tortilla",
+"tortita de trigo",
+"tortilla de trigo"
+]
+},
+{
+"t": "choice",
+"q": "Escucha la frase. ¿De qué habla?",
+"opts": [
+"de la Estación Espacial",
+"de la Luna",
+"de un avión"
+],
+"a": 0,
+"au": "au/6238f9a706992e1e.mp3"
+}
+],
+"pagesLabel": "Tema 3",
+"film": {
+"src": "films/ch313-como-se-vive-en-el-espacio.mp4",
+"dur": 111.0
+},
+"min": 7,
+"pay": 0.06,
+"subjectShort": "Astro"
 }
 ]);
 
