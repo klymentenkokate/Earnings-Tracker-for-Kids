@@ -2228,6 +2228,176 @@ schoolRegister({"id": "as", "name": "Astrofísica", "emoji": "🔭", "book": "As
 "min": 6,
 "pay": 0.05,
 "subjectShort": "Astro"
+},
+{
+"id": "as-u3-l9",
+"unit": 3,
+"label": "Pregunta 9",
+"title": "¿Se puede ir al espacio en coche?",
+"pages": "",
+"icon": "🚗",
+"intro": "**Antes de ver el vídeo, haz una apuesta:** si un coche pudiera subir recto hacia arriba, a **100 kilómetros por hora**, ¿cuánto tardaría en llegar al espacio? ¿Un día? ¿Un mes? ¿Un año?\n\n• El espacio empieza a unos **100 kilómetros** de altura. Es la **línea de Kármán**.\n• Allí arriba casi **no hay aire**. Por eso el cielo se ve negro, ¡incluso de día!\n• Los cohetes llevan su propio **oxígeno** para quemar el combustible. El motor de un coche lo coge del aire.\n\n📰 **Lo último**\n• **Abril de 2026:** cuatro astronautas dieron la vuelta a la Luna en la misión **Artemis II**. Llegaron a **406.771 kilómetros** de casa. ¡Nadie había ido tan lejos!\n• **Noviembre de 2026:** por primera vez, una torre atrapó con sus brazos una nave que volvía de dar vueltas a la Tierra.\n\n🔭 **Pruébalo con tu telescopio**\n• La próxima noche con Luna, búscala y piensa: «¡Estás a ciento sesenta días en coche!».\n• **¿Nubes?** Las nubes también están muy cerca: en coche llegarías a ellas en uno o dos minutos.\n\n💬 **Para contar en la cena:** «El espacio está casi tan cerca como la otra punta de Tenerife».\n\n**Regla de oro:** **nunca** mires al Sol, ni con el telescopio **ni con el buscador**. ☀️🚫",
+"sections": [
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 0,
+"n": 4
+},
+{
+"title": "Piensa como un científico",
+"icon": "🧠",
+"from": 4,
+"n": 4
+},
+{
+"title": "¿Lo has entendido?",
+"icon": "🚀",
+"from": 8,
+"n": 4
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "¿Cuánto tardaría en llegar al espacio un coche a 100 kilómetros por hora?",
+"opts": [
+"una hora",
+"un mes",
+"cien años"
+],
+"a": 0
+},
+{
+"t": "match",
+"q": "Une cada lugar con el tiempo que tarda el coche:",
+"pairs": [
+[
+"la Estación Espacial",
+"cuatro horas"
+],
+[
+"la Luna",
+"ciento sesenta días"
+],
+[
+"el Sol",
+"ciento setenta años"
+]
+]
+},
+{
+"t": "choice",
+"q": "¿Qué hicieron cuatro astronautas en abril de 2026?",
+"opts": [
+"dar la vuelta a la Luna",
+"aterrizar en Marte",
+"viajar al Sol"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Quién atrapa ahora algunos cohetes cuando vuelven?",
+"opts": [
+"una torre con dos brazos",
+"un barco con una red",
+"un avión muy grande"
+],
+"a": 0
+},
+{
+"t": "num",
+"q": "El coche va a **100 kilómetros por hora**. ¿Cuántas horas tarda en subir **300 kilómetros**?",
+"a": [
+3
+],
+"why": "300 : 100 = **3** horas."
+},
+{
+"t": "num",
+"q": "Nuestro coche tarda **160 días** en llegar a la Luna. Los astronautas tardaron **5**. ¿Cuántas veces más tarda el coche?",
+"a": [
+32
+],
+"why": "160 : 5 = **32** veces más."
+},
+{
+"t": "choice",
+"q": "¿Por qué el motor de un coche no funciona en el espacio?",
+"opts": [
+"porque no hay aire",
+"porque hace mucho ruido",
+"porque está oscuro"
+],
+"a": 0,
+"why": "El motor necesita el **oxígeno del aire** para quemar la gasolina."
+},
+{
+"t": "choice",
+"q": "Un avión de pasajeros vuela por el espacio.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "Vuela a unos **11 kilómetros**. El espacio empieza a unos **100**."
+},
+{
+"t": "choice",
+"q": "¿Qué está más cerca de ti?",
+"opts": [
+"el espacio",
+"la Luna",
+"el Sol"
+],
+"a": 0
+},
+{
+"t": "order",
+"q": "Ordena la frase:",
+"words": [
+"El espacio",
+"está",
+"a una hora",
+"en coche."
+],
+"a": [
+"El espacio está a una hora en coche."
+]
+},
+{
+"t": "choice",
+"q": "Los astronautas de Artemis II llegaron más lejos de la Tierra que nadie.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true,
+"why": "Llegaron a **406.771 kilómetros**. ¡Es el récord!"
+},
+{
+"t": "choice",
+"q": "Escucha la frase. ¿De qué habla?",
+"opts": [
+"de la Estación Espacial",
+"de la Luna",
+"del Teide"
+],
+"a": 0,
+"au": "au/c3ca0ff95d7bc646.mp3"
+}
+],
+"pagesLabel": "Tema 3",
+"film": {
+"src": "films/ch39-espacio-en-coche.mp4",
+"dur": 90.3
+},
+"min": 7,
+"pay": 0.06,
+"subjectShort": "Astro"
 }
 ]);
 
