@@ -2740,6 +2740,177 @@ schoolRegister({"id": "as", "name": "Astrofísica", "emoji": "🔭", "book": "As
 "min": 7,
 "pay": 0.06,
 "subjectShort": "Astro"
+},
+{
+"id": "as-u3-l12",
+"unit": 3,
+"label": "Pregunta 12",
+"title": "¿Y si el sistema solar cupiera en Tenerife?",
+"pages": "",
+"icon": "🏝️",
+"intro": "**Antes de ver el vídeo, haz una apuesta:** encogemos el sistema solar hasta que quepa en Tenerife. ¿Cómo de grande sería la **Tierra**: como una canica, como un balón o como una casa?\n\n• Encogemos **todo igual**: los planetas y también las distancias. Eso se llama hacer algo **a escala**.\n• El Sol mediría unos **25 metros** de alto. Neptuno, el último planeta, estaría a **80 kilómetros**.\n• En los mapas del vídeo, los planetas son **puntitos de luz**. Con su tamaño de verdad, ¡no los verías!\n\n📰 **Lo último**\n• En **noviembre de 2026**, la nave **Voyager 1** llegó a **un día luz** de la Tierra. Si le mandas un mensaje, tarda un día entero en llegar. ¡Y la respuesta, otro día!\n\n🔭 **Mira una estrella y piensa en el balón**\n• **Sábado 9 de enero, a las 22:00**, mira hacia el **sureste**. La estrella que más brilla y parpadea es **Sirio**.\n• ¿Ves otro punto muy brillante, muy bajo hacia el **este**, que casi no parpadea? No es una estrella: ¡es **Júpiter**!\n• Sirio es una de las estrellas más cercanas. Pero en nuestro modelo estaría a casi **un millón y medio de kilómetros** de la isla.\n• Con el telescopio seguirá siendo **un punto**. ¡Así de lejos está!\n• **¿Nubes?** Prueba el sábado 16 de enero, a las 21:00.\n\n💬 **Para contar en la cena:** «Si la Tierra fuera un balón de fútbol, la Luna estaría a siete metros».\n\n**Regla de oro:** **nunca** mires al Sol, ni con el telescopio **ni con el buscador**. ☀️🚫\n\nMapas de los planetas: Solar System Scope (CC BY 4.0), con datos de la NASA. Mapa de la Luna: NASA. Relieve de Tenerife: Copernicus DEM (ESA).",
+"sections": [
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 0,
+"n": 4
+},
+{
+"title": "Piensa como un científico",
+"icon": "🧠",
+"from": 4,
+"n": 4
+},
+{
+"title": "¿Lo has entendido?",
+"icon": "🚀",
+"from": 8,
+"n": 4
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "Si el sistema solar cupiera en Tenerife, ¿cómo sería el Sol?",
+"opts": [
+"tan alto como un edificio de ocho pisos",
+"tan grande como la isla",
+"como un balón de fútbol"
+],
+"a": 0
+},
+{
+"t": "match",
+"q": "Une cada cosa con su tamaño en la isla:",
+"pairs": [
+[
+"La Tierra",
+"un balón de fútbol"
+],
+[
+"Marte",
+"un pomelo"
+],
+[
+"Júpiter",
+"más alto que una puerta"
+],
+[
+"Saturno con sus anillos",
+"tan largo como un coche"
+]
+]
+},
+{
+"t": "choice",
+"q": "¿A qué velocidad iría la luz en nuestra isla?",
+"opts": [
+"como una bici",
+"como un avión",
+"como un cohete"
+],
+"a": 0,
+"why": "Lo hemos encogido todo, ¡también el camino de la luz! Iría a unos **19 kilómetros por hora**."
+},
+{
+"t": "choice",
+"q": "¿Dónde estaría la estrella más cercana, después del Sol?",
+"opts": [
+"mucho más lejos que la Luna de verdad",
+"en la otra punta de la isla",
+"en la isla de al lado"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Un coche de juguete a escala mide la mitad de largo que otro. ¿Cómo son sus ruedas?",
+"opts": [
+"también la mitad",
+"iguales",
+"el doble"
+],
+"a": 0,
+"why": "A escala, **todo** se encoge igual."
+},
+{
+"t": "num",
+"q": "La Tierra es un balón y la Luna está a **7 metros**. ¿Cuántos metros recorres para ir **y volver**?",
+"a": [
+14
+],
+"why": "7 + 7 = **14** metros."
+},
+{
+"t": "num",
+"q": "La luz del Sol tarda **8 minutos** en llegar a la Tierra. Si el Sol se apagara de golpe, ¿cuántos minutos más lo seguiríamos viendo?",
+"a": [
+8
+],
+"why": "Durante **8 minutos** seguiría llegando la luz que salió antes. ¡Tranquilo, el Sol no se va a apagar!"
+},
+{
+"t": "order",
+"q": "Ordena desde el Sol: primero, lo que está más cerca.",
+"words": [
+"la Tierra",
+"Neptuno",
+"la Voyager 1",
+"la estrella más cercana"
+],
+"a": [
+"la Tierra Neptuno la Voyager 1 la estrella más cercana"
+]
+},
+{
+"t": "choice",
+"q": "Los planetas llenan casi todo el sistema solar.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "En fila ocupan solo **7 metros** de una isla de **80 kilómetros**. Lo demás está casi vacío."
+},
+{
+"t": "choice",
+"q": "En muchos dibujos, los planetas están muy juntos. ¿Por qué?",
+"opts": [
+"porque a escala no cabrían en la página",
+"porque en el espacio se tocan",
+"porque así se mueven menos"
+],
+"a": 0
+},
+{
+"t": "type",
+"q": "En nuestra isla, ¿qué planeta está en la otra punta, a 80 kilómetros del Sol?",
+"a": [
+"Neptuno"
+]
+},
+{
+"t": "choice",
+"q": "Escucha la frase. ¿De qué habla?",
+"opts": [
+"de la Voyager 1",
+"de la Luna",
+"de Saturno"
+],
+"a": 0,
+"au": "au/3713b53ba37e2fa8.mp3"
+}
+],
+"pagesLabel": "Tema 3",
+"film": {
+"src": "films/ch312-sistema-solar-tenerife.mp4",
+"dur": 116.2
+},
+"min": 8,
+"pay": 0.07,
+"subjectShort": "Astro"
 }
 ]);
 
