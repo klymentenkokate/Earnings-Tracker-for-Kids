@@ -2570,6 +2570,176 @@ schoolRegister({"id": "as", "name": "Astrofísica", "emoji": "🔭", "book": "As
 "min": 7,
 "pay": 0.06,
 "subjectShort": "Astro"
+},
+{
+"id": "as-u3-l11",
+"unit": 3,
+"label": "Pregunta 11",
+"title": "¿Cuál es el volcán más grande que conocemos?",
+"pages": "",
+"icon": "🌋",
+"intro": "**Antes de ver el vídeo, haz una apuesta:** el Teide mide unos **3.700 metros**. ¿Cuántos Teides habría que apilar para llegar a la cima del volcán más grande que conocemos?\n\n• Se llama **Monte Olimpo** y está en **Marte**.\n• Mide más de **21 kilómetros** de alto y unos **600 kilómetros** de ancho.\n• En la escena del cráter, el volcán y Tenerife están a la **misma escala**. Los hemos dibujado con sus medidas reales.\n\n📰 **Un descubrimiento reciente**\n• En **2024**, unos científicos contaron que por la mañana hay **escarcha** en la cima del Monte Olimpo y de otros volcanes de Marte.\n• Es finísima, pero ocupa muchísimo sitio. En total tiene agua como para llenar **60 piscinas olímpicas**.\n\n🔭 **La noche del volcán**\n• **Viernes 19 de febrero, a las 22:00**, mira hacia el **este**, a media altura. El punto **naranja** muy brillante es **Marte**.\n• Esos días Marte está **más cerca** que en todo el año. ¡Y a esa hora el Monte Olimpo estará **mirando hacia nosotros**!\n• Con el telescopio verás una bolita naranja. El volcán no se distingue, pero tú sabrás que está ahí.\n• **¿Nubes?** Prueba el sábado 20 de febrero, a la misma hora.\n\n💬 **Para contar en la cena:** «En el cráter de un volcán de Marte cabría casi toda Tenerife».\n\n**Regla de oro:** **nunca** mires al Sol, ni con el telescopio **ni con el buscador**. ☀️🚫\n\nRelieve y fotos de Marte: NASA / JPL / GSFC / USGS. Relieve de Tenerife: Copernicus DEM (ESA). Mapas de los planetas: Solar System Scope (CC BY 4.0).",
+"sections": [
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 0,
+"n": 4
+},
+{
+"title": "Piensa como un científico",
+"icon": "🧠",
+"from": 4,
+"n": 4
+},
+{
+"title": "¿Lo has entendido?",
+"icon": "🚀",
+"from": 8,
+"n": 4
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "¿Dónde está el volcán más grande que conocemos?",
+"opts": [
+"en Marte",
+"en Tenerife",
+"en la Luna"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "¿Qué cabría casi entera en su cráter?",
+"opts": [
+"la isla de Tenerife",
+"toda España",
+"la Luna"
+],
+"a": 0
+},
+{
+"t": "match",
+"q": "Une cada cosa con su medida:",
+"pairs": [
+[
+"Alto del Teide",
+"3.700 metros"
+],
+[
+"Alto del Monte Olimpo",
+"21 kilómetros"
+],
+[
+"Ancho del Monte Olimpo",
+"600 kilómetros"
+]
+]
+},
+{
+"t": "choice",
+"q": "¿Qué descubrieron en la cima del Monte Olimpo?",
+"opts": [
+"escarcha",
+"árboles",
+"un lago"
+],
+"a": 0,
+"why": "Aparece por la mañana y desaparece cuando sale el Sol."
+},
+{
+"t": "choice",
+"q": "¿Por qué creció tanto?",
+"opts": [
+"porque la lava salió siempre por el mismo sitio",
+"porque en Marte llueve mucho",
+"porque chocó con otro planeta"
+],
+"a": 0,
+"why": "En Marte el suelo no se mueve como en la Tierra. La lava se fue amontonando, capa sobre capa."
+},
+{
+"t": "order",
+"q": "Muchos científicos creen que las Canarias nacieron así. Ordena los pasos:",
+"words": [
+"Sale lava y nace un volcán.",
+"El suelo se mueve y se lo lleva.",
+"El volcán se apaga.",
+"Al lado nace otro volcán."
+],
+"a": [
+"Sale lava y nace un volcán. El suelo se mueve y se lo lleva. El volcán se apaga. Al lado nace otro volcán."
+]
+},
+{
+"t": "num",
+"q": "Un avión vuela a unos **11 kilómetros** de alto. El Monte Olimpo mide unos **21**. ¿Cuántos kilómetros más alto es?",
+"a": [
+10
+],
+"why": "21 − 11 = **10**. ¡El avión se chocaría con la montaña!"
+},
+{
+"t": "choice",
+"q": "El Monte Olimpo es muy empinado, como una pared.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "Casi toda su cuesta es **muy suave**. Por eso, si caminaras por él, no sabrías que es un volcán."
+},
+{
+"t": "choice",
+"q": "Imagina que el suelo de la Tierra no se moviera. ¿Qué pasaría con los volcanes de las Canarias?",
+"opts": [
+"quizás habría uno solo, pero gigante",
+"habría muchos más, pero pequeños",
+"no habría ninguno"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "Dos millones de años es poco tiempo para un planeta.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 0,
+"keep": true,
+"why": "Marte tiene unos **4.500 millones** de años. Para él, dos millones es casi ayer."
+},
+{
+"t": "type",
+"q": "¿En qué planeta está el Monte Olimpo?",
+"a": [
+"Marte"
+]
+},
+{
+"t": "choice",
+"q": "Escucha la frase. ¿De qué habla?",
+"opts": [
+"de la escarcha",
+"de la lava",
+"de un avión"
+],
+"a": 0,
+"au": "au/f8ec90590fc1d927.mp3"
+}
+],
+"pagesLabel": "Tema 3",
+"film": {
+"src": "films/ch311-volcan-mas-grande.mp4",
+"dur": 110.7
+},
+"min": 7,
+"pay": 0.06,
+"subjectShort": "Astro"
 }
 ]);
 
