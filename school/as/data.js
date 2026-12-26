@@ -2398,6 +2398,178 @@ schoolRegister({"id": "as", "name": "Astrofísica", "emoji": "🔭", "book": "As
 "min": 7,
 "pay": 0.06,
 "subjectShort": "Astro"
+},
+{
+"id": "as-u3-l10",
+"unit": 3,
+"label": "Pregunta 10",
+"title": "¿Cuántos años tendrías en otros planetas?",
+"pages": "",
+"icon": "🎂",
+"intro": "**Antes de ver el vídeo, haz una apuesta:** si hoy cumples **diez años** en la Tierra, ¿en qué planeta serías **mayor**? ¿Y en cuál serías todavía **un bebé**?\n\n• Un **año** es el tiempo que tarda un planeta en dar **una vuelta entera al Sol**.\n• La Tierra tarda **365 días** y unas **6 horas**. Esas horas se juntan, y por eso cada cuatro años hay un **29 de febrero**.\n• Ahora mismo viajas alrededor del Sol a unos **107.000 kilómetros por hora**. ¡Y no lo notas!\n\n📰 **Lo último**\n• **21 de noviembre de 2026:** la nave **BepiColombo** se puso a dar vueltas alrededor de **Mercurio**, después de **ocho años** de viaje.\n\n🔭 **Mira un planeta donde aún no has cumplido ni un año**\n• **Sábado 9 de enero, a las 20:00**, mira hacia el **suroeste**, bastante alto. El punto amarillento que casi no parpadea es **Saturno**.\n• Empieza con el ocular de **menos aumentos** (el número de mm más grande) y después cambia a uno de más aumentos. ¿Ves sus **anillos**? Ahora están muy de lado y parecen una rayita.\n• **¿Nubes?** Prueba el domingo 10 o el sábado 16 de enero, a la misma hora.\n\n💬 **Para contar en la cena:** «En Mercurio, ¡soplaría velas cada tres meses!».\n\n**Regla de oro:** **nunca** mires al Sol, ni con el telescopio **ni con el buscador**. ☀️🚫",
+"sections": [
+{
+"title": "Del vídeo",
+"icon": "🎬",
+"from": 0,
+"n": 4
+},
+{
+"title": "Piensa como un científico",
+"icon": "🧠",
+"from": 4,
+"n": 4
+},
+{
+"title": "¿Lo has entendido?",
+"icon": "🚀",
+"from": 8,
+"n": 4
+}
+],
+"items": [
+{
+"t": "choice",
+"q": "¿Qué es un año?",
+"opts": [
+"una vuelta entera al Sol",
+"una vuelta de la Luna",
+"una fiesta con tarta"
+],
+"a": 0
+},
+{
+"t": "match",
+"q": "Si tienes diez años en la Tierra, ¿cuántos tendrías allí?",
+"pairs": [
+[
+"Mercurio",
+"cuarenta y uno"
+],
+[
+"Venus",
+"dieciséis"
+],
+[
+"Marte",
+"cinco"
+],
+[
+"Júpiter",
+"todavía ninguno"
+]
+]
+},
+{
+"t": "choice",
+"q": "¿Cuántas vueltas completas al Sol ha dado Neptuno desde que lo descubrieron?",
+"opts": [
+"una",
+"diez",
+"ciento sesenta y cinco"
+],
+"a": 0,
+"why": "Lo descubrieron en **1846** y terminó su primera vuelta en **2011**."
+},
+{
+"t": "choice",
+"q": "¿Por qué Mercurio va tan rápido?",
+"opts": [
+"porque está cerca del Sol y su gravedad tira más fuerte",
+"porque es el más grande",
+"porque tiene motores"
+],
+"a": 0
+},
+{
+"t": "num",
+"q": "Mercurio da una vuelta al Sol en **88 días**. ¿Cuántas vueltas **completas** da en **365 días**?",
+"a": [
+4
+],
+"why": "88 × 4 = **352**. No le da tiempo a terminar la quinta."
+},
+{
+"t": "num",
+"q": "Un año de Saturno dura casi **30 años** de los nuestros. Una abuela tiene **60**. ¿Cuántas velas soplaría en Saturno?",
+"a": [
+2
+],
+"why": "60 : 30 = **2**. ¡Una abuela de dos años!"
+},
+{
+"t": "order",
+"q": "Ordena los planetas: primero, el que da la vuelta en menos tiempo.",
+"words": [
+"Mercurio",
+"la Tierra",
+"Júpiter",
+"Neptuno"
+],
+"a": [
+"Mercurio la Tierra Júpiter Neptuno"
+],
+"why": "Cuanto más lejos del Sol, más despacio van y más largo es su camino."
+},
+{
+"t": "choice",
+"q": "En Marte tendrías más años que en la Tierra.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "Marte tarda casi **dos años** en dar una vuelta. Allí tendrías más o menos **la mitad**."
+},
+{
+"t": "choice",
+"q": "Un planeta nuevo está muy lejos de su estrella. ¿Cómo serán sus años?",
+"opts": [
+"muy largos",
+"muy cortos",
+"iguales que los nuestros"
+],
+"a": 0
+},
+{
+"t": "choice",
+"q": "En otro planeta tu cuerpo cambiaría de golpe y te saldrían canas.",
+"opts": [
+"Verdadero ✔️",
+"Falso ✖️"
+],
+"a": 1,
+"keep": true,
+"why": "Tu cuerpo sería el mismo. Solo cambia **cómo contamos** los años."
+},
+{
+"t": "type",
+"q": "¿Qué planeta tiene los años más cortos?",
+"a": [
+"Mercurio"
+]
+},
+{
+"t": "choice",
+"q": "Escucha la frase. ¿De qué planeta habla?",
+"opts": [
+"de Neptuno",
+"de Venus",
+"de Mercurio"
+],
+"a": 0,
+"au": "au/eb43a04b27da2d26.mp3"
+}
+],
+"pagesLabel": "Tema 3",
+"film": {
+"src": "films/ch310-anos-otros-planetas.mp4",
+"dur": 100.4
+},
+"min": 7,
+"pay": 0.06,
+"subjectShort": "Astro"
 }
 ]);
 
