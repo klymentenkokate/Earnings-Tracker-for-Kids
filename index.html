@@ -779,6 +779,7 @@
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@0,700;1,700&family=Overlock:wght@400;700;900&display=swap">
 <link rel="stylesheet" href="letter/letter.css?v=1">
+<link rel="stylesheet" href="creator/creator.css?v=1">
 </head>
 <body>
 
@@ -1143,6 +1144,9 @@
   <div class="days-grid" id="days-grid"></div>
   <div class="cal-legend" id="cal-legend"></div>
 </div>
+
+<!-- CREATOR CALENDAR (creator/creator.js) -->
+<div id="creator-slot"></div>
 
 </div><!-- /tab-overview -->
 
@@ -3880,6 +3884,7 @@ function renderAll(){
   buildGoalCard();
   buildTimers();
   buildCalendar();
+  if (window.buildCreator) buildCreator();
   applyRoleUI();
   if (activeDashTab === 'charts') { buildChart(); buildProjections(); buildEarningsSources(); }
   else if (activeDashTab === 'quests') buildQuestsTab();
@@ -7355,5 +7360,6 @@ function showQuizQuestResults() {
 </script>
 <script src="letter/letter.js?v=1"></script>
 <script src="letter/snow.js?v=3"></script>
+<script src="creator/creator.js?v=1"></script>
 </body>
 </html>
