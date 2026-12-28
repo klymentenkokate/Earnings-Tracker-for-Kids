@@ -190,6 +190,9 @@
     catch (e) { alert('No he podido abrir esa imagen.'); }
   };
 
+  // a video fixed on YouTube keeps its day; whatever else was there goes to the next free day
+  function clear(list, it) { if (it.date > today()) list.forEach(y => { if (y.id !== it.id && y.date === it.date) y.date = freeDay(list); }); }
+
   // ── an admin fills the calendar from a private link ──
   async function importLink() {
     const m = /^#creador=([\w-]+)$/.exec(location.hash); if (!m) return; let p;
@@ -206,9 +209,9 @@
       await change(c => {
         if (okImg(p.face)) c.face = p.face;
         p.items.forEach(n => {
-          const x = c.items.find(y => y.id === n.id); if (!x) { c.items.push({ ...n }); return; }
+          const x = c.items.find(y => y.id === n.id); if (!x) { const busy = n.date > today() && c.items.some(y => y.date === n.date); c.items.push({ ...n, date: busy && n.tag !== 'sched' ? freeDay(c.items) : n.date }); if (busy && n.tag === 'sched') clear(c.items, n); return; }
           ['title', 'text', 'img', 'pic', 'yt', 'emoji'].forEach(f => { if (n[f]) x[f] = n[f]; });
-          if (RANK.indexOf(n.tag) > RANK.indexOf(x.tag)) { x.tag = n.tag; if (n.tag === 'sched' || n.tag === 'pub') { x.date = n.date; x.time = n.time; delete x.warn; } }
+          if (RANK.indexOf(n.tag) > RANK.indexOf(x.tag)) { x.tag = n.tag; if (n.tag === 'sched' || n.tag === 'pub') { x.date = n.date; x.time = n.time; delete x.warn; clear(c.items, x); } }
         });
       });
       clearTimeout(syncTimeout); syncTimeout = null; if (syncConfig && authSession) await pushToCloud();
