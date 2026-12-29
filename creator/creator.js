@@ -6,7 +6,7 @@
   const TAGS = { pub: ['Publicado', '✅'], sched: ['Programado', '⏰'], voice: ['Narración hecha', '🎙️'], video: ['Vídeo creado', '🎬'], idea: ['Idea', '💡'] };
   const RANK = ['idea', 'video', 'voice', 'sched', 'pub'];
   const DOW = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'], MON = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-  const WEEKS = 6;
+  const WEEKS = 6, SECOND = '18:00';   // hour of the second video of a day
   let view = localStorage.getItem('creator-view') || (innerWidth < 640 ? 'grid' : 'cal'), shift = 0, drag = null, lastDrag = 0, openId = null, queue = Promise.resolve();
 
   // ── dates (plain yyyy-mm-dd, local time) ──
@@ -25,13 +25,19 @@
   const movable = it => mayEdit() && tagOf(it) !== 'pub';
   const hasVoice = it => RANK.indexOf(tagOf(it)) >= 2;
   function freeDay(list, skip) { let d = add(today(), 1); while (list.some(x => x.date === d && x !== skip)) d = add(d, 1); return d; }
-  // A card can only go to a day after today. If the day is taken the two cards change places.
-  function place(list, id, date) {
-    const it = list.find(x => x.id === id); if (!it || date <= today() || it.date === date) return;
-    const other = list.find(x => x !== it && x.date === date), from = it.date;
-    it.date = date; if (it.tag === 'sched') it.warn = true;
-    if (other) { other.date = from > today() ? from : freeDay(list, other); if (other.tag === 'sched') other.warn = true; }
+  const onDay = (list, d, skip) => list.filter(x => x.date === d && x !== skip).sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+  // Where every card ends up when one is moved (only days after today). Nothing is changed here: put() writes it, so it can run twice safely.
+  // mode 'two' = second video of that day (two at most); mode 'swap' = changes places, day and hour, with the card that was there.
+  function plan(list, id, date, mode, otherId, time) {
+    const it = list.find(x => x.id === id), out = []; if (!it || date <= today()) return out;
+    const here = onDay(list, date, it), set = (x, d, t) => out.push({ id: x.id, date: d, time: t, warn: !!x.warn || (x.tag === 'sched' && (x.date !== d || (x.time || '11:00') !== t)) }), mine = time || it.time || '11:00';
+    if (!here.length || (mode === 'two' && here.length < 2)) { set(it, date, here.length && (here[0].time || '11:00') === mine ? (mine === SECOND ? '11:00' : SECOND) : mine); return out; }
+    const other = here.find(x => x.id === otherId) || here[0];
+    if (it.date === date) { set(it, date, other.time || SECOND); set(other, date, it.time || '11:00'); return out; }
+    const back = it.date > today() ? it.date : freeDay(list, other);
+    set(it, date, other.time || mine); set(other, back, back === it.date ? mine : other.time || '11:00'); return out;
   }
+  const put = (list, ps) => ps.forEach(p => { const x = list.find(y => y.id === p.id); if (x) { x.date = p.date; x.time = p.time; if (p.warn) x.warn = true; else delete x.warn; } });
 
   // Newest cloud copy first, then the change, so another device's work is not overwritten.
   async function refresh() {
@@ -69,6 +75,9 @@
     return `<button type="button" class="cr-card t-${t}${movable(it) ? ' mov' : ''}${late ? ' late' : ''}" data-cr-id="${esc(it.id)}" title="${esc(it.title)}">${thumb(it)}<span class="cr-tag">${TAGS[t][1]} <i>${TAGS[t][0]}</i></span><span class="cr-ti">${esc(it.title)}</span><span class="cr-hr">${late ? '¡No salió! Muévelo' : esc(it.time || '')}</span>${it.warn ? '<span class="cr-warn" title="Cámbialo también en YouTube">⚠️ YouTube</span>' : ''}</button>`;
   }
 
+  // shown over the lower half of a day with one video while a card is being moved
+  const slot = (d, here) => d > today() && here.length === 1 ? '<span class="cr-second">+ 2.º vídeo</span>' : '';
+
   // ── the section ──
   function build() {
     const el = $('creator-slot'); if (!el || !state || (drag && drag.on)) return;
@@ -82,46 +91,52 @@
       const start = add(T, -((D(T).getDay() + 6) % 7) - 7 + shift * 7), end = add(start, WEEKS * 7 - 1);
       body = `<div class="cal-nav"><button class="cal-nav-btn" onclick="creatorShift(-4)" aria-label="Antes">‹</button><div class="cal-month-label">${D(start).getDate()} ${MON[D(start).getMonth()]} – ${D(end).getDate()} ${MON[D(end).getMonth()]}</div><button class="cal-nav-btn" onclick="creatorShift(4)" aria-label="Después">›</button>${shift ? '<button class="cr-btn" onclick="creatorShift(0)">Hoy</button>' : ''}</div>
         <div class="cr-cal">${DOW.map(d => `<b class="cr-dow">${d}</b>`).join('')}${Array.from({ length: WEEKS * 7 }, (_, i) => {
-          const d = add(start, i), here = list.filter(x => x.date === d), c = D(d);
-          return `<div class="cr-day${d < T ? ' past' : d === T ? ' today' : ' fut'}" ${d > T ? `data-cr-day="${d}"` : ''}><span class="cr-dn">${d === T ? 'Hoy ' : ''}${c.getDate()}${c.getDate() === 1 || !i ? ' ' + MON[c.getMonth()] : ''}</span>${here.map(card).join('')}</div>`;
+          const d = add(start, i), here = onDay(list, d), c = D(d);
+          return `<div class="cr-day${d < T ? ' past' : d === T ? ' today' : ' fut'}" ${d > T ? `data-cr-day="${d}"` : ''}><span class="cr-dn">${d === T ? 'Hoy ' : ''}${c.getDate()}${c.getDate() === 1 || !i ? ' ' + MON[c.getMonth()] : ''}</span>${here.map(card).join('')}${slot(d, here)}</div>`;
         }).join('')}</div>`;
     } else {
       const days = [...new Set(list.map(x => x.date))].sort(), last = days[days.length - 1] > T ? days[days.length - 1] : T;
       for (let d = add(T, 1), z = add(last, 2); d <= z && days.length < 400; d = add(d, 1)) if (!days.includes(d)) days.push(d);
-      body = `<div class="cr-grid">${days.sort().map(d => { const here = list.filter(x => x.date === d); return (here.length ? here : [null]).map(x => `<div class="cr-day g${d < T ? ' past' : d === T ? ' today' : ' fut'}" ${d > T ? `data-cr-day="${d}"` : ''}><span class="cr-dn">${d === T ? 'Hoy · ' : ''}${nice(d)}</span>${x ? card(x) : '<span class="cr-free">Día libre</span>'}</div>`).join(''); }).join('')}</div>`;
+      body = `<div class="cr-grid">${days.sort().map(d => { const here = onDay(list, d); return (here.length ? here : [null]).map((x, i) => `<div class="cr-day g${d < T ? ' past' : d === T ? ' today' : ' fut'}" ${d > T ? `data-cr-day="${d}"` : ''}><span class="cr-dn">${d === T ? 'Hoy · ' : ''}${nice(d)}${i ? ' · 2.º' : ''}</span>${x ? card(x) + slot(d, here) : '<span class="cr-free">Día libre</span>'}</div>`).join(''); }).join('')}</div>`;
     }
     el.innerHTML = `<div class="section cr"><div class="section-title">Creador de contenido</div>
       <div class="cr-top"><div class="cr-sw" role="group" aria-label="Vista"><button class="${view === 'cal' ? 'on' : ''}" onclick="creatorView('cal')">📅 Calendario</button><button class="${view === 'grid' ? 'on' : ''}" onclick="creatorView('grid')">🔲 Cuadrícula</button></div>${mayEdit() ? '<button class="cr-btn main" onclick="creatorNew()">+ Vídeo</button>' : ''}</div>
       <div class="cr-key">${Object.keys(TAGS).filter(k => n[k]).map(k => `<span class="t-${k}">${TAGS[k][1]} ${TAGS[k][0]} <b>${n[k]}</b></span>`).join('')}</div>${body}
-      <p class="cr-help">${mayEdit() ? 'Mantén pulsada una tarjeta y arrástrala a otro día. Tócala para abrirla.' : 'Toca una tarjeta para abrirla.'}</p></div>`;
+      <p class="cr-help">${mayEdit() ? 'Mantén pulsada una tarjeta y arrástrala a otro día. Si ese día ya tiene vídeo, suéltala abajo para que sea el 2.º, o encima para cambiarlos. Tócala para abrirla.' : 'Toca una tarjeta para abrirla.'}</p></div>`;
   }
   window.buildCreator = build;
   window.creatorView = v => { view = v; localStorage.setItem('creator-view', v); build(); };
   window.creatorShift = n => { shift = n ? shift + n : 0; build(); };
 
   // ── hold and move ──
-  const cell = (x, y) => { const e = document.elementFromPoint(x, y); return e && e.closest('[data-cr-day]'); };
+  // the day under the finger, and whether it would be the second video there or change places with a card
+  function cell(x, y) {
+    const e = document.elementFromPoint(x, y), day = e && e.closest('[data-cr-day]'); if (!day) return null;
+    const c = e.closest('[data-cr-id]'), here = onDay(items(), day.dataset.crDay, byId(drag.id));
+    return { day, other: c && c.dataset.crId, mode: here.length === 1 && byId(drag.id).date !== day.dataset.crDay && !c ? 'two' : here.length ? 'swap' : 'free' };
+  }
   function begin() {
     drag.on = true; const r = drag.el.getBoundingClientRect(), g = drag.el.cloneNode(true);
     g.className += ' cr-ghost'; g.style.width = r.width + 'px'; drag.dx = drag.x - r.left; drag.dy = drag.y - r.top;
-    document.body.appendChild(g); drag.ghost = g; drag.el.classList.add('lift'); document.body.classList.add('cr-dragging');
+    document.body.appendChild(g); drag.ghost = g; drag.el.classList.add('lift'); const src = drag.el.closest('.cr-day'); src && src.classList.add('src'); document.body.classList.add('cr-dragging');
     if (navigator.vibrate) try { navigator.vibrate(25); } catch (e) {}
     move(); (function edge() { if (!drag || !drag.on) return; const v = drag.y < 70 ? -11 : drag.y > innerHeight - 70 ? 11 : 0; if (v) { scrollBy(0, v); move(); } requestAnimationFrame(edge); })();
   }
   function move() {
     drag.ghost.style.transform = `translate(${drag.x - drag.dx}px,${drag.y - drag.dy}px) rotate(2deg) scale(1.04)`;
-    const c = cell(drag.x, drag.y); if (c !== drag.over) { drag.over && drag.over.classList.remove('over'); c && c.classList.add('over'); drag.over = c; }
+    const c = cell(drag.x, drag.y), o = drag.over; if (o && (!c || c.day !== o.day || c.mode !== o.mode)) o.day.classList.remove('over', 'two', 'swap', 'free');
+    if (c) c.day.classList.add('over', c.mode); drag.over = c;
   }
   function end(drop) {
     if (!drag) return; clearTimeout(drag.timer); const d = drag; drag = null; if (!d.on) return;
-    lastDrag = Date.now(); d.ghost.remove(); d.el.classList.remove('lift'); document.body.classList.remove('cr-dragging'); d.over && d.over.classList.remove('over');
-    if (drop && d.over) moveTo(d.id, d.over.dataset.crDay); else { build(); if (drop && d.out) toast('Solo puedes moverlo a un día que todavía no ha llegado.'); }
+    lastDrag = Date.now(); d.ghost.remove(); d.el.classList.remove('lift'); document.body.classList.remove('cr-dragging'); d.over && d.over.day.classList.remove('over', 'two', 'swap', 'free'); document.querySelectorAll('.cr-day.src').forEach(x => x.classList.remove('src'));
+    if (drop && d.over) moveTo(d.id, d.over.day.dataset.crDay, d.over.mode, d.over.other); else { build(); if (drop && d.out) toast('Solo puedes moverlo a un día que todavía no ha llegado.'); }
   }
-  function moveTo(id, date) {
-    const it = byId(id); if (!it || it.date === date || date <= today() || !movable(it)) { build(); return; }
-    const was = items().map(x => [x.id, x.date, !!x.warn]);
-    change(c => place(c.items, id, date));
-    toast(`Ahora sale el ${nice(date)}.${it.tag === 'sched' ? ' Cámbialo también en YouTube.' : ''}`, () => change(c => was.forEach(([i, d, w]) => { const x = c.items.find(y => y.id === i); if (x) { x.date = d; x.warn = w; } })));
+  function moveTo(id, date, mode, other) {
+    const it = byId(id); if (!it || !movable(it) || date <= today() || (it.date === date && (!other || other === id))) { build(); return; }
+    const ps = plan(items(), id, date, mode, other), was = ps.map(p => { const x = byId(p.id); return { id: x.id, date: x.date, time: x.time, warn: !!x.warn }; }), yt = ps.some(p => byId(p.id).tag === 'sched');
+    change(c => put(c.items, ps));
+    toast(`${mode === 'two' ? `Segundo vídeo del ${nice(date)}, a las ${ps[0].time}.` : `Ahora sale el ${nice(date)}${ps.length > 1 ? `, a las ${ps[0].time}. Han cambiado de sitio` : ''}.`}${yt ? ' Cámbialo también en YouTube.' : ''}`, () => change(c => put(c.items, was)));
   }
   document.addEventListener('pointerdown', e => {
     const el = e.target.closest && e.target.closest('#creator-slot [data-cr-id]'); if (!el || e.button || drag) return;
@@ -155,7 +170,8 @@
       <div class="cr-pic">${thumb(it)}</div>
       <label class="cr-f">Título<input id="cr-title" value="${esc(it.title)}" maxlength="120" ${dis}></label>
       <div class="cr-f">Etiqueta<div class="cr-tags" id="cr-tags">${Object.keys(TAGS).map(k => `<button type="button" class="t-${k}${k === t ? ' on' : ''}" data-t="${k}" aria-pressed="${k === t}" ${dis} onclick="creatorTag('${k}')">${TAGS[k][1]} ${TAGS[k][0]}</button>`).join('')}</div></div>
-      <div class="cr-two"><label class="cr-f">Día<input type="date" id="cr-date" value="${it.date}" ${it.date > today() ? `min="${add(today(), 1)}"` : ''} ${lock ? 'disabled' : ''}></label><label class="cr-f">Hora<input type="time" id="cr-time" value="${esc(it.time || (t === 'pub' ? '' : '11:00'))}" ${lock ? 'disabled' : ''}></label></div>
+      <div class="cr-two"><label class="cr-f">Día<input type="date" id="cr-date" value="${it.date}" ${t === 'pub' ? `max="${today()}"` : it.date > today() ? `min="${add(today(), 1)}"` : ''} ${lock ? 'disabled' : ''} onchange="creatorDay()"></label><label class="cr-f">Hora<input type="time" id="cr-time" value="${esc(it.time || (t === 'pub' ? '' : '11:00'))}" ${lock ? 'disabled' : ''}></label></div>
+      <div class="cr-ask" id="cr-ask" hidden></div>
       ${it.warn ? `<div class="cr-note">⚠️ Has cambiado un vídeo programado. YouTube no lo sabe: cámbialo también allí.${ed ? '<button type="button" class="cr-btn" onclick="creatorDone()">Ya lo he cambiado</button>' : ''}</div>` : ''}
       <div class="cr-f">Texto para grabar<div class="cr-text" id="cr-text">${it.text ? esc(it.text) : '<em>Todavía no hay texto.</em>'}</div></div>
       <textarea id="cr-edit" rows="10" hidden></textarea>
@@ -165,7 +181,18 @@
     ov.classList.add('open'); ov.firstChild.scrollTop = 0; document.body.style.overflow = 'hidden';
   }
   window.creatorClose = () => { const o = $('cr-modal'); if (o) o.classList.remove('open'); creatorRead(false); document.body.style.overflow = ''; openId = null; };
-  window.creatorTag = k => { document.querySelectorAll('#cr-tags button').forEach(b => { const on = b.dataset.t === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); const l = k === 'pub'; $('cr-date').disabled = l; $('cr-time').disabled = l; };
+  window.creatorTag = k => {
+    document.querySelectorAll('#cr-tags button').forEach(b => { const on = b.dataset.t === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    const it = byId(openId), d = $('cr-date'), was = tagOf(it) === 'pub', pub = k === 'pub'; d.disabled = pub && was; $('cr-time').disabled = pub;
+    if (pub) { d.min = ''; d.max = today(); if (d.value > today()) d.value = today(); } else { d.max = ''; d.min = was || it.date > today() ? add(today(), 1) : ''; if (!was && d.value !== it.date && !(d.value > today())) d.value = it.date; }
+    creatorDay();
+  };
+  // the day picked already has a video: second of the day, or change places?
+  window.creatorDay = () => {
+    const it = byId(openId), a = $('cr-ask'), d = $('cr-date').value, on = document.querySelector('#cr-tags .on'), here = it && d > today() && d !== it.date && !(on && on.dataset.t === 'pub') ? onDay(items(), d, it) : [];
+    a.hidden = !here.length; if (!here.length) { a.innerHTML = ''; return; }
+    a.innerHTML = here.length > 1 ? `Ese día ya tiene dos vídeos. Este cambiará de sitio con «${esc(here[0].title)}».` : `Ese día ya sale «${esc(here[0].title)}».<label><input type="radio" name="cr-mode" value="two" checked> Ponerlo como 2.º vídeo del día</label><label><input type="radio" name="cr-mode" value="swap"> Cambiarlos de sitio</label>`;
+  };
   window.creatorEdit = () => { const a = $('cr-edit'); a.hidden = false; a.value = byId(openId).text || ''; $('cr-text').hidden = true; $('cr-eb').hidden = true; a.focus(); };
   window.creatorRead = on => {
     let r = $('cr-read'); if (!on) { if (r) r.remove(); return; }
@@ -177,9 +204,10 @@
     const id = openId, it = byId(id); if (!it) return;
     const title = $('cr-title').value.trim() || it.title, on = document.querySelector('#cr-tags .on'), sel = on ? on.dataset.t : it.tag, tag = sel === tagOf(it) ? it.tag : sel, date = $('cr-date').value, time = $('cr-time').value || '11:00', ed = $('cr-edit'), text = ed.hidden ? null : ed.value.trim(), raw = $('cr-yt').value.trim(), yt = ytId(raw);
     if (raw && !yt) { alert('Ese enlace de YouTube no funciona. Cópialo otra vez.'); return; }
-    if (tag !== 'pub' && date !== it.date && !(date > today())) { alert('Elige un día que todavía no ha llegado.'); return; }
-    if (tag === 'pub' && it.date > today() && it.tag !== 'pub') { alert('Ese día todavía no ha llegado. Usa «Programado».'); return; }
-    change(c => { const x = c.items.find(y => y.id === id); if (!x) return; if (tag !== 'pub') { if (x.tag === 'sched' && tag === 'sched' && (x.time || '11:00') !== time) x.warn = true; x.time = time; if (date > today()) place(c.items, id, date); } x.title = title; if (x.tag !== tag) delete x.warn; x.tag = tag; if (text !== null) x.text = text; if (yt) x.yt = yt; else delete x.yt; });
+    if (!date || (tag !== 'pub' && date !== it.date && !(date > today()))) { alert('Elige un día que todavía no ha llegado.'); return; }
+    if (tag === 'pub' && date > today()) { alert('Ese día todavía no ha llegado. Usa «Programado».'); return; }
+    const m = document.querySelector('input[name="cr-mode"]:checked'), ps = tag !== 'pub' && date !== it.date ? plan(items(), id, date, m ? m.value : 'swap', null, time) : [];
+    change(c => { const x = c.items.find(y => y.id === id); if (!x) return; if (tag !== 'pub') { if (x.tag === 'sched' && tag === 'sched' && (x.time || '11:00') !== time) x.warn = true; x.time = time; put(c.items, ps); } else if (x.tag !== 'pub') x.date = date; x.title = title; if (x.tag !== tag) delete x.warn; x.tag = tag; if (text !== null) x.text = text; if (yt) x.yt = yt; else delete x.yt; });
     creatorClose();
   };
   window.creatorDelete = () => { const id = openId; if (!confirm('¿Borrar este vídeo del calendario?')) return; change(c => { c.items = c.items.filter(x => x.id !== id); }); creatorClose(); };
@@ -190,8 +218,8 @@
     catch (e) { alert('No he podido abrir esa imagen.'); }
   };
 
-  // a video fixed on YouTube keeps its day; whatever else was there goes to the next free day
-  function clear(list, it) { if (it.date > today()) list.forEach(y => { if (y.id !== it.id && y.date === it.date) y.date = freeDay(list); }); }
+  // a video fixed on YouTube keeps its day; a third one there goes to the next free day (two a day is fine)
+  function clear(list, it) { if (it.date > today()) onDay(list, it.date, list.find(y => y.id === it.id)).filter(y => y.tag !== 'sched').slice(1).forEach(y => { y.date = freeDay(list); }); }
 
   // ── an admin fills the calendar from a private link ──
   async function importLink() {
@@ -211,7 +239,8 @@
         p.items.forEach(n => {
           const x = c.items.find(y => y.id === n.id); if (!x) { const busy = n.date > today() && c.items.some(y => y.date === n.date); c.items.push({ ...n, date: busy && n.tag !== 'sched' ? freeDay(c.items) : n.date }); if (busy && n.tag === 'sched') clear(c.items, n); return; }
           ['title', 'text', 'img', 'pic', 'yt', 'emoji'].forEach(f => { if (n[f]) x[f] = n[f]; });
-          if (RANK.indexOf(n.tag) > RANK.indexOf(x.tag)) { x.tag = n.tag; if (n.tag === 'sched' || n.tag === 'pub') { x.date = n.date; x.time = n.time; delete x.warn; clear(c.items, x); } }
+          if (n.tag === 'pub') { x.tag = 'pub'; x.date = n.date; x.time = n.time; delete x.warn; return; }   // published: the real day always wins
+          if (RANK.indexOf(n.tag) > RANK.indexOf(x.tag)) { x.tag = n.tag; if (n.tag === 'sched') { x.date = n.date; x.time = n.time; delete x.warn; clear(c.items, x); } }
         });
       });
       clearTimeout(syncTimeout); syncTimeout = null; if (syncConfig && authSession) await pushToCloud();
