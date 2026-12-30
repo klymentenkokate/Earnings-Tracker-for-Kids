@@ -1,6 +1,7 @@
 // Creador de contenido (28 Dec 2026): a video calendar at the bottom of the kid's main page. Every kid starts with an empty one.
 // This file is public and holds no videos, texts, names or faces: they live in the household's private state (kid.creator).
-// An admin can fill it from a "#creador=<deflated base64url JSON>" link; existing cards keep the day the kid chose.
+// An admin can fill it from a "#creador=<deflated base64url JSON>" link; existing cards keep the day the kid chose,
+// unless the link says replan: then its fixed days win and every other coming card closes up behind them, in the order it had, one a day.
 (function () {
   const $ = id => document.getElementById(id);
   const TAGS = { pub: ['Publicado', '✅'], sched: ['Programado', '⏰'], voice: ['Narración hecha', '🎙️'], video: ['Vídeo creado', '🎬'], idea: ['Idea', '💡'] };
@@ -232,7 +233,7 @@
       if (!isQuestAdmin()) { alert('Solo un administrador puede guardar el calendario.'); return; }
       const k = appData.kids.find(x => x.name.trim().toLowerCase().startsWith(String(p.kid).toLowerCase())) || (appData.kids.length === 1 ? appData.kids[0] : null);
       if (!k) { alert('No encuentro a ese niño en este hogar. Cambia de hogar y abre el enlace otra vez.'); return; }
-      if (!confirm(`¿Guardar ${p.items.length} vídeos en el calendario de ${k.name}?`)) return;
+      if (!confirm(`¿Guardar ${p.items.length} vídeos en el calendario de ${k.name}?${p.replan ? ' Se cambiarán las fechas al nuevo plan.' : ''}`)) return;
       state = k; appData.activeKidId = k.id;
       await change(c => {
         if (okImg(p.face)) c.face = p.face;
@@ -242,6 +243,12 @@
           if (n.tag === 'pub') { x.tag = 'pub'; x.date = n.date; x.time = n.time; delete x.warn; return; }   // published: the real day always wins
           if (RANK.indexOf(n.tag) > RANK.indexOf(x.tag)) { x.tag = n.tag; if (n.tag === 'sched') { x.date = n.date; x.time = n.time; delete x.warn; clear(c.items, x); } }
         });
+        if (p.replan) {
+          const fixed = new Set(p.items.filter(n => n.fix).map(n => n.id)), t = today();
+          p.items.filter(n => n.fix && n.tag !== 'pub').forEach(n => { const x = c.items.find(y => y.id === n.id); x.date = n.date; x.time = n.time; delete x.warn; });
+          const stay = c.items.filter(x => fixed.has(x.id) || x.date <= t || x.tag === 'sched' || x.tag === 'pub'), rest = c.items.filter(x => !stay.includes(x)).sort((x, y) => (x.date + (x.time || '')).localeCompare(y.date + (y.time || '')));
+          rest.forEach(x => { x.date = freeDay(stay); x.time = '11:00'; stay.push(x); });
+        }
       });
       clearTimeout(syncTimeout); syncTimeout = null; if (syncConfig && authSession) await pushToCloud();
       if (syncStatus === 'error') { alert('No se ha podido guardar. Comprueba internet y abre el enlace otra vez.'); return; }
